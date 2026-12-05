@@ -1,9 +1,11 @@
 {
-  "version": "20261124-152823",
-  "beijing_time": "2026-11-24 15:28:23",
-  "pages": 115,
+  "version": "v3-draft-20261205",
+  "beijing_time": "2026-12-05 20:14:06",
+  "pages": 119,
   "pdf": "Holomorphic_Feynman_diagrams_quantum_BPS_ring.pdf",
   "source": "main.tex",
-  "pdf_sha256": "25d8dbad4be23438e48abba04c5b716cb66bad6d6399779e280b992b05c70f3b",
-  "source_sha256": "3a52b0b3b0e66bd41b5f939fc68d93c6d8a1920cc06fc6bdd047c7b469185cf8"
+  "pdf_sha256": "9044ef8f960926d267598a89e576fbbe582ffeebdd789114dbbc8656c316fb11",
+  "source_sha256": "bbc5798cf7b87623f51ca000bc52eef3cd2878d8f4db2197f04b2bf37cc2c4f6",
+  "status": "submission draft",
+  "arxiv": "2611.24160"
 }
