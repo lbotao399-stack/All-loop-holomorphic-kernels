@@ -1,0 +1,656 @@
+\section{Spiders and product forests}\label{sec-forests}
+
+In a theory with at most cubic interactions, every Feynman graph contributing to the quantum supercharge $Q_n$ is a fan (Proposition~\ref{b-00210}, Corollary~\ref{b-00222}, and Section~\ref{sec-fans}). Two natural extensions require graph families beyond fans. First, nonrenormalizable or infrared-effective superpotentials $\bar W$ of degree four or higher---such as the quartic superpotential~\eqref{local-ch9-mass-ir-potential} of mass-deformed $\mathcal N=4$ Yang--Mills theory---produce \emph{spider} graphs in $Q_n$, in which several cubic paths meet at the superpotential vertex (Proposition~\ref{b-00240}). Second, even in a purely cubic theory, the marked product $A\star B$ of Section~\ref{sec-product} receives contributions from \emph{product forests} spanning the two insertions $A$ and $B$: through two loops every component tree reduces to a fan, whereas from three loops onward branched cubic trees appear with no degree-two interaction vertices accessible by series--parallel moves alone.
+
+In this section we extend the circuit reduction of Section~\ref{sec-fans}---transferring injected currents $\lambda$ forward as Schwinger resistances $t$ are eliminated, and reconstructing the edge currents $y$ backward as polynomials in dimensionless current-division ratios---to both families. Section~\ref{sec-spiders} evaluates the general spider kernel in closed form and extracts its contribution to $Q_n$. Section~\ref{sec-dressed-definition} proves that every nonzero marked product graph decomposes into rooted trees between $A$ and $B$. Section~\ref{sec-forest-graphs} introduces the single and paired source-free star--triangle moves, proving that every cubic product forest reduces to polynomial interval and simplex integrals, and Section~\ref{sec-product-four-loops} illustrates both star--triangle reductions explicitly on the three-loop product forests.
+
+\subsection{Spider kernels and supercharges}\label{sec-spiders}
+\rthm{Definition}{b-00380}{Spiders}
+A \emph{spider} $\Gamma$ with $a\ge 1$ arms of lengths $\ell_1,\ldots,\ell_a\ge 1$ consists of $a$ disjoint paths meeting at a hub vertex $A$, together with a second vertex $B$ joined by a spoke to every arm vertex and to $A$ (Figure~\ref{fig-spider}; at $a=1$ it reduces to an $\ell_1$-loop fan).
+For the supercharge $Q_n\mathcal O$, $A$ carries a superpotential vertex $\bar W$ and $B$ carries the local insertion $\mathcal O$.
+Arm $i$ has vertices $v_{i,1},\ldots,v_{i,\ell_i}$, ordered towards $v_{i,\ell_i+1}=A$.
+Its edge set and loop number are
+\begin{equation}\label{eq-1-47}
+\begin{gathered}
+I=\bigcup_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}
+\bigcup_{j=1}^{\ell_i}\{(v_{i,j},v_{i,j+1}),(v_{i,j},B)\}\cup\{(A,B)\},\\
+n=\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}\ell_i,
+\end{gathered}
+\end{equation}
+so $|V|=n+2$ and $|I|=2n+1=2|V|-3$. Order the edges arm by arm, placing $(v_{i,j},v_{i,j+1})$ before $(v_{i,j},B)$, and $(A,B)$ last.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{figures/spider-channels-20261116.pdf}
+\caption{One- and two-loop spider contractions. The insertion at $B$ and the surviving vertex factors are displayed; blue and ochre edges contract $\beta$--$\gamma$ and $b$--$c$, respectively.}\label{fig-spider}
+\end{figure}
+
+\rthm{Theorem}{thm-spider-kernel}{Spider kernel}
+We keep the sources at $A$ and each of $v_{i,1},\ldots,v_{i,\ell_i}$ arbitrary, with total current conservation fixing $\lambda_B=-\lambda_A-\sum_{i=1}^a\sum_{j=1}^{\ell_i}\lambda_{v_{i,j}}$. The $2n$ current-division ratios range over the product of $(0,1)^{2n-a}$ with the $a$-simplex $\Delta^a$:
+\begin{equation}
+0<r_{i,j}<1\quad(j<2\ell_i),\qquad
+r_{i,2\ell_i}>0,\qquad
+\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}r_{i,2\ell_i}<1.
+\label{eq-spiderdomain}
+\end{equation}
+Here $r_{i,2j-1}$ transfers the source at $v_{i,j}$ towards $A$, while
+$r_{i,2j}$ is the current fraction carried by the newly created parallel branch along spoke $(v_{i,j+1},B)$.
+The sources collected by the successive eliminations are
+\begin{equation}
+\begin{aligned}
+\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}
+&=\sum_{\substack{h\in\{1,\ldots,j\}\\\mathrm{arm\ vertices}}}
+\left(\prod_{k=h}^{j-1}r_{i,2k-1}\right)
+\lambda_{v_{i,h},+\dot a},\\
+y_{AB,+\dot a}^{\mathrm{red}}
+&=\lambda_{A,+\dot a}
++\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}
+r_{i,2\ell_i-1}\lambda_{v_{i,\ell_i},+\dot a}^{\mathrm{red}}.
+\end{aligned}
+\label{eq-spider-reduced}
+\end{equation}
+Starting from $y_{v_{i,\ell_i+1}B}^{\mathrm{red}}=y_{AB}^{\mathrm{red}}$,
+reconstruct the edge currents backward along each arm by
+\begin{equation}
+\begin{aligned}
+y_{v_{i,j}B,+\dot a}^{\mathrm{red}}
+&=(1-r_{i,2j-1})\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}
++r_{i,2j}y_{v_{i,j+1}B,+\dot a}^{\mathrm{red}},\\
+y_{v_{i,j}v_{i,j+1},+\dot a}
+&=\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}
+-y_{v_{i,j}B,+\dot a}^{\mathrm{red}},\\
+y_{v_{i,1}B,+\dot a}&=y_{v_{i,1}B,+\dot a}^{\mathrm{red}},\\
+y_{v_{i,j}B,+\dot a}
+&=(1-r_{i,2j-2})y_{v_{i,j}B,+\dot a}^{\mathrm{red}}\quad(j\ge2),\\
+y_{AB,+\dot a}
+&=\left(1-\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}
+r_{i,2\ell_i}\right)y_{AB,+\dot a}^{\mathrm{red}}.
+\end{aligned}
+\label{eq-1-51}
+\end{equation}
+With the spokes and $(A,B)$ chosen as spanning tree, the spider kernel is
+\begin{equation}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+&=\int_{\eqref{eq-spiderdomain}}
+e^{-\sum_{e\in I\,\mathrm{(edges)}}y_{e,+\dot a}z_e^{+\dot a}}
+\bigwedge_{i=1}^a\bigwedge_{j=1}^{\ell_i}
+(-d^2y_{v_{i,j}v_{i,j+1}})\\
+&=\int_{\eqref{eq-spiderdomain}}
+\prod_{i=1}^a\prod_{j=1}^{2\ell_i}dr_{i,j}\,
+\left(1-\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}r_{i,2\ell_i}\right)\\
+&\quad\times\prod_{i=1}^a
+\left[\left(\lambda_{v_{i,\ell_i},+\dot a}^{\mathrm{red}}
+y_{AB,+}^{\mathrm{red}}{}^{\dot a}\right)
+\prod_{j=1}^{\ell_i-1}
+\left((1-r_{i,2j})\lambda_{v_{i,j},+\dot b}^{\mathrm{red}}
+y_{v_{i,j+1}B,+}^{\mathrm{red}}{}^{\dot b}\right)\right]\\
+&\quad\times
+e^{-\sum_{e\in I\,\mathrm{(edges)}}y_{e,+\dot c}(r)z_e^{+\dot c}}.
+\end{aligned}
+\label{eq-1-54-general}
+\end{equation}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=.96\linewidth]{figures/figures-circuits-spider_reduction.pdf}
+\caption{Step-by-step series--parallel circuit reduction of a three-loop, two-arm spider ($\ell_1=2,\ell_2=1$), illustrating forward source transfer to $y_{AB}^{\mathrm{red}}=\lambda_A+r_{1,1}r_{1,3}\lambda_{v_{1,1}}+r_{2,1}\lambda_{v_{2,1}}$ in~\eqref{eq-spider-reduced}.}\label{fig-spider-reduction}
+\end{figure}
+
+\begin{proofbox}
+\textbf{Proof.} Apply the series--parallel move~\eqref{eq-kernel-series-parallel} inward along each arm (Figure~\ref{fig-spider-reduction}), setting $(r_1,r_2)=(r_{i,2j-1},1-r_{i,2j})$ at step $j<\ell_i$.
+At a nonterminal vertex $v_{i,j}$ ($1\le j<\ell_i$), keep the earlier fractions fixed; $\equiv$ denotes equality modulo the retained loop-current differentials:
+\begin{equation}\label{eq-spider-arm-step}
+\begin{aligned}
+\lambda_{v_{i,j+1}}^{\mathrm{red}}
+&=\lambda_{v_{i,j+1}}+r_{i,2j-1}\lambda_{v_{i,j}}^{\mathrm{red}},\\
+dy_{v_{i,j+1}B,+\dot a}^{\mathrm{red}}
+&\equiv\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}\,dr_{i,2j-1},\\
+dy_{v_{i,j}v_{i,j+1},+\dot a}
+&\equiv(1-r_{i,2j})\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}\,dr_{i,2j-1}
+-y_{v_{i,j+1}B,+\dot a}^{\mathrm{red}}\,dr_{i,2j},\\
+-d^2y_{v_{i,j}v_{i,j+1}}
+&\equiv(1-r_{i,2j})
+\bigl(\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}
+y_{v_{i,j+1}B,+}^{\mathrm{red}}{}^{\dot a}\bigr)
+dr_{i,2j-1}\wedge dr_{i,2j}.
+\end{aligned}
+\end{equation}
+The last line is the current-area Jacobian of this elimination, with $d^2y=dy_{+\dot+}\wedge dy_{+\dot-}$.
+
+After these $n-a$ eliminations, a single arm edge $(v_{i,\ell_i},A)$ remains on each arm, forming $a$ series branches in parallel with $(A,B)$.
+With all earlier fractions fixed, \eqref{eq-spider-reduced} gives
+\begin{equation}\label{eq-spider-terminal-arms}
+\begin{aligned}
+y_{v_{i,\ell_i}A,+\dot a}
+&=r_{i,2\ell_i-1}\lambda_{v_{i,\ell_i},+\dot a}^{\mathrm{red}}
+-r_{i,2\ell_i}y_{AB,+\dot a}^{\mathrm{red}},\\
+dy_{AB,+\dot a}^{\mathrm{red}}
+&=\sum_{\substack{k\in\{1,\ldots,a\}\\\mathrm{arms}}}
+\lambda_{v_{k,\ell_k},+\dot a}^{\mathrm{red}}\,dr_{k,2\ell_k-1},\\
+dy_{v_{i,\ell_i}A,+\dot a}
+&=\lambda_{v_{i,\ell_i},+\dot a}^{\mathrm{red}}\,dr_{i,2\ell_i-1}
+-y_{AB,+\dot a}^{\mathrm{red}}\,dr_{i,2\ell_i}\\
+&\quad-r_{i,2\ell_i}
+\sum_{\substack{k\in\{1,\ldots,a\}\\\mathrm{arms}}}
+\lambda_{v_{k,\ell_k},+\dot a}^{\mathrm{red}}\,dr_{k,2\ell_k-1}.
+\end{aligned}
+\end{equation}
+Each $dr_{i,2\ell_i}$ occurs only in its own arm's differential, so the top-degree wedge is
+\begin{equation}\label{eq-spider-terminal-wedge}
+\begin{aligned}
+&\bigwedge_{i=1}^a(-d^2y_{v_{i,\ell_i}A})\\
+&=\bigwedge_{i=1}^a\Bigg\{\Bigg[
+\bigl(\lambda_{v_{i,\ell_i},+\dot a}^{\mathrm{red}}
+y_{AB,+}^{\mathrm{red}}{}^{\dot a}\bigr)dr_{i,2\ell_i-1}\\
+&\hspace{65pt}-r_{i,2\ell_i}
+\sum_{\substack{k\in\{1,\ldots,a\}\\\mathrm{arms}}}
+\bigl(\lambda_{v_{k,\ell_k},+\dot b}^{\mathrm{red}}
+y_{AB,+}^{\mathrm{red}}{}^{\dot b}\bigr)dr_{k,2\ell_k-1}
+\Bigg]\wedge dr_{i,2\ell_i}\Bigg\}\\
+&=\Bigg[
+\prod_{i=1}^a\bigl(\lambda_{v_{i,\ell_i},+\dot a}^{\mathrm{red}}
+y_{AB,+}^{\mathrm{red}}{}^{\dot a}\bigr)\\
+&\hspace{28pt}-\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}
+r_{i,2\ell_i}
+\prod_{k=1}^a\bigl(\lambda_{v_{k,\ell_k},+\dot b}^{\mathrm{red}}
+y_{AB,+}^{\mathrm{red}}{}^{\dot b}\bigr)
+\Bigg]\bigwedge_{i=1}^a(dr_{i,2\ell_i-1}\wedge dr_{i,2\ell_i})\\
+&=\left(1-\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}
+r_{i,2\ell_i}\right)
+\prod_{i=1}^a\bigl(\lambda_{v_{i,\ell_i},+\dot a}^{\mathrm{red}}
+y_{AB,+}^{\mathrm{red}}{}^{\dot a}\bigr)
+\bigwedge_{i=1}^a(dr_{i,2\ell_i-1}\wedge dr_{i,2\ell_i}).
+\end{aligned}
+\end{equation}
+Terms selecting the summed one-form from two different arms vanish because that one-form is repeated in the wedge; for a term selecting it only from arm $i$, only its $k=i$ summand survives, giving the factor $-r_{i,2\ell_i}$.
+
+Equation~\eqref{eq-spider-terminal-wedge} supplies the measure of the $a$ terminal arm edges, while the full measure in~\eqref{eq-1-54-general} combines it with the $n-a$ preceding eliminations:
+\begin{equation}\label{eq-spider-full-measure}
+\begin{aligned}
+&\bigwedge_{i=1}^a\bigwedge_{j=1}^{\ell_i}
+(-d^2y_{v_{i,j}v_{i,j+1}})\\
+&=\prod_{i=1}^a\prod_{j=1}^{\ell_i-1}
+\Bigl[(1-r_{i,2j})\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}
+y_{v_{i,j+1}B,+}^{\mathrm{red}}{}^{\dot a}\Bigr]\\
+&\quad\times\left[\bigwedge_{i=1}^a\bigwedge_{j=1}^{\ell_i-1}
+(dr_{i,2j-1}\wedge dr_{i,2j})\right]
+\wedge\left.\bigwedge_{i=1}^a(-d^2y_{v_{i,\ell_i}A})\right|_{\substack{\text{earlier fractions fixed}}}.
+\end{aligned}
+\end{equation}
+Substituting~\eqref{eq-spider-terminal-wedge} yields~\eqref{eq-1-54-general}; reordering the two-form factors introduces no sign.~\hfill\qedsymbol
+\end{proofbox}
+
+In a spider diagram contributing to $Q_n\mathcal O$ (Proposition~\ref{b-00240}), every inner arm vertex $v_{i,j}$ ($j>1$) is cubic of full graph degree three and therefore has no uncontracted field, whereas each outer arm vertex $v_{i,1}$ has degree two and retains one surviving field (and $A:\bar W$ retains $\deg\bar W-a-1$ surviving fields):
+\begin{equation}\label{eq-spider-qn-sources}
+\begin{gathered}
+\lambda_{v_{i,j},+\dot a}=0\quad(j>1),\qquad
+\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}
+=\left(\prod_{k=1}^{j-1}r_{i,2k-1}\right)\lambda_{v_{i,1},+\dot a},\\
+y_{AB,+\dot a}^{\mathrm{red}}
+=\lambda_{A,+\dot a}+\sum_{i=1}^a\left(\prod_{k=1}^{\ell_i}r_{i,2k-1}\right)\lambda_{v_{i,1},+\dot a}.
+\end{gathered}
+\end{equation}
+Because $\lambda_{v_{i,j},+\dot a}^{\mathrm{red}}$ is then proportional to $\lambda_{v_{i,1},+\dot a}$ along arm $i$, only the $(\prod_{m=j+1}^{\ell_i}r_{i,2m})y_{AB,+\dot a}^{\mathrm{red}}$ part of $y_{v_{i,j+1}B,+\dot a}^{\mathrm{red}}$ survives its antisymmetric spinor contraction in~\eqref{eq-1-54-general}. Consequently, the specialized spider kernel takes the factorized form
+\begin{equation}
+\begin{aligned}
+\left.\mathcal I_\Gamma(\lambda;z)\right|_{\lambda_{v_{i,j}}=0\,(j>1)}
+={}&\int_{\eqref{eq-spiderdomain}}
+\prod_{i=1}^a\prod_{j=1}^{2\ell_i}dr_{i,j}\,
+\left(1-\sum_{\substack{i\in\{1,\ldots,a\}\\\mathrm{arms}}}
+r_{i,2\ell_i}\right)\\
+&\times\prod_{i=1}^a\left[
+r_{i,2\ell_i}^{\ell_i-1}
+\prod_{j=1}^{\ell_i-1}
+r_{i,2j-1}^{\ell_i-j}r_{i,2j}^{j-1}(1-r_{i,2j})
+\left(\lambda_{v_{i,1},+\dot a}
+y_{AB,+}^{\mathrm{red}}{}^{\dot a}\right)^{\ell_i}
+\right]\\
+&\times e^{-\sum_{e\in I\,\mathrm{(edges)}}y_{e,+\dot c}(r)z_e^{+\dot c}}.
+\end{aligned}
+\label{eq-1-54}
+\end{equation}
+
+\rthm{\chg{Corollary}}{rev-s57-sp-cor}{\chg{Chamber form of the spider supercharge kernel}}
+\chg{\emph{In~\eqref{eq-1-54}, set $\lambda_i=\lambda_{v_{i,1}}$, $p_i=r_{i,2\ell_i}$, $p_0=1-\sum_{i=1}^a p_i$ and $\tau_i=\prod_{j=1}^{\ell_i}r_{i,2j-1}$, so that $J:=y_{AB}^{\mathrm{red}}=\lambda_A+\sum_{k=1}^a\tau_k\lambda_k$ by~\eqref{eq-spider-qn-sources}, and define $\alpha_i,\beta_i\in\Delta^{\ell_i-1}$ by the spoke and arm currents~\eqref{eq-1-51}:}}
+\begin{equation}\label{rev-s57-sp-eq1}
+\chg{\begin{gathered}
+y_{v_{i,j}B,+\dot a}=(1-\tau_i)\alpha_{ij}\lambda_{i,+\dot a}+p_i\beta_{ij}J_{+\dot a},\qquad
+y_{AB,+\dot a}=p_0J_{+\dot a},\\
+y_{v_{i,j}v_{i,j+1},+\dot a}=\lambda_{i,+\dot a}-\sum_{m\le j}y_{v_{i,m}B,+\dot a}.
+\end{gathered}}
+\end{equation}
+\chg{\emph{Then $r\mapsto(p,\tau,\alpha,\beta)$ maps~\eqref{eq-spiderdomain} bijectively onto $\Delta^a\times(0,1)^a\times\prod_{i=1}^a\mathcal C_{\ell_i-1}$, where $\mathcal C_m$ is the fan chamber~\eqref{rev-s57-eq1} ($\mathcal C_0=\{(1,1)\}$), and}}
+\begin{equation}\label{rev-s57-sp-eq2}
+\chg{\begin{aligned}
+\left.\mathcal I_\Gamma(\lambda;z)\right|_{\lambda_{v_{i,j}}=0\,(j>1)}
+={}&\int_{\Delta^a\times(0,1)^a\times\prod_{i=1}^a\mathcal C_{\ell_i-1}}
+d^ap\,d^a\tau\prod_{i=1}^a d^{\ell_i-1}\alpha_i\,d^{\ell_i-1}\beta_i\\
+&\times p_0\prod_{i=1}^a\bigl[p_i(1-\tau_i)\bigr]^{\ell_i-1}
+\bigl(\lambda_{i,+\dot a}J_+{}^{\dot a}\bigr)^{\ell_i}\;
+e^{-\sum_{e\in I\,\mathrm{(edges)}}y_{e,+\dot c}z_e^{+\dot c}}.
+\end{aligned}}
+\end{equation}
+
+\begin{v3proofbox}
+\textbf{Proof.} On arm $i$, let $L_j=\prod_{k<j}r_{i,2k-1}$ and $R_j=\prod_{k=j}^{\ell_i-1}r_{i,2k}$ ($L_{\ell_i+1}=\tau_i$, $R_{\ell_i}=1$, $r_{i,0}=0$). The recursion~\eqref{eq-1-51} at the endpoint sources~\eqref{eq-spider-qn-sources} gives
+\begin{equation*}
+\begin{gathered}
+\beta_{ij}=(1-r_{i,2j-2})R_j,\qquad
+\alpha_{ij}=\frac{\beta_{ij}}{1-\tau_i}\sum_{k=j}^{\ell_i}\frac{L_k-L_{k+1}}{R_k},\qquad
+\frac{\alpha_{ij}}{\beta_{ij}}-\frac{\alpha_{i,j+1}}{\beta_{i,j+1}}=\frac{L_j-L_{j+1}}{(1-\tau_i)R_j}>0,\\[3pt]
+\begin{aligned}
+(1-\tau_i)^{\ell_i-1}d\tau_i\,d^{\ell_i-1}\alpha_i\,d^{\ell_i-1}\beta_i
+&=\prod_{j=1}^{\ell_i}L_j\prod_{j=2}^{\ell_i}\beta_{ij}\prod_{k=1}^{2\ell_i-1}dr_{i,k}\\
+&=\prod_{j=1}^{\ell_i-1}r_{i,2j-1}^{\ell_i-j}r_{i,2j}^{j-1}(1-r_{i,2j})\prod_{k=1}^{2\ell_i-1}dr_{i,k},
+\end{aligned}
+\end{gathered}
+\end{equation*}
+whose Jacobian is the product of the three triangular Jacobians in the proof of Proposition~\ref{rev-s57-prop} with $R$ in place of $B$. Conversely, $L_j-L_{j+1}=(1-\tau_i)R_j(\alpha_{ij}/\beta_{ij}-\alpha_{i,j+1}/\beta_{i,j+1})$ ($\alpha_{i,\ell_i+1}=0$) sums by parts to $(1-\tau_i)\sum_{j=1}^{\ell_i}\alpha_{ij}=1-\tau_i$, so each point of $(0,1)\times\mathcal C_{\ell_i-1}$ has a unique preimage with all $r_{i,k}\in(0,1)$. With $r_{i,2\ell_i}^{\ell_i-1}=p_i^{\ell_i-1}$, $d^ap=\prod_{i=1}^a dr_{i,2\ell_i}$ and $\lambda_{v_{i,1},+\dot a}y_{AB,+}^{\mathrm{red}}{}^{\dot a}=\lambda_{i,+\dot a}J_+{}^{\dot a}$, equation~\eqref{eq-1-54} becomes~\eqref{rev-s57-sp-eq2}.\hfill\qedsymbol
+\end{v3proofbox}
+At zero displacement ($z=0$), $y_{AB}^{\mathrm{red}}$ depends only on the $n$ odd-indexed source-transfer ratios $r_{i,2j-1}$. Integrating out the parallel fractions $r_{i,2j}\in(0,1)$ ($1\le j<\ell_i$) via $\int_0^1 r^{j-1}(1-r)\,dr=\frac{1}{j(j+1)}$ gives $\prod_{j=1}^{\ell_i-1}\frac{1}{j(j+1)}=\frac{1}{(\ell_i-1)!\,\ell_i!}$ on each arm, while integrating $(r_{1,2\ell_1},\ldots,r_{a,2\ell_a})$ over $\Delta^a$ via~\eqref{eq-Dirichlet} gives $\frac{\prod_{i=1}^a(\ell_i-1)!}{(n+1)!}$. Cancelling $\prod_{i=1}^a(\ell_i-1)!$ leaves an $n$-cube integral over the source-transfer ratios alone:
+\begin{equation}\label{eq-spider-zero-displacement}
+\left.\mathcal I_\Gamma(\lambda;0)\right|_{\lambda_{v_{i,j}}=0\,(j>1)}
+=\frac{1}{(n+1)!\,\prod_{i=1}^a\ell_i!}
+\int_{(0,1)^n}\prod_{i=1}^a\left[
+\left(\prod_{j=1}^{\ell_i}dr_{i,2j-1}\,r_{i,2j-1}^{\ell_i-j}\right)
+\bigl(\lambda_{v_{i,1},+\dot a}y_{AB,+}^{\mathrm{red}}{}^{\dot a}\bigr)^{\ell_i}
+\right].
+\end{equation}
+\chg{Integrating~\eqref{rev-s57-sp-eq2} at $z=0$ instead over $p\in\Delta^a$ by~\eqref{eq-Dirichlet} and over $(\alpha_i,\beta_i)\in\mathcal C_{\ell_i-1}$ by $\operatorname{vol}\mathcal C_{\ell_i-1}=((\ell_i-1)!)^{-2}/\ell_i!$ (Proposition~\ref{rev-s57-prop}) collapses the $n$-cube directly to the $a$-cube of arm products $\tau_i$; expanding with $\lambda_{i,+\dot a}\lambda_{i,+}{}^{\dot a}=0$ and $\int_0^1(1-\tau)^{\ell-1}\tau^M\,d\tau=M!\,(\ell-1)!/(M+\ell)!$ over multinomial exponents $m_{is}\ge0$ ($s\in\{A,1,\ldots,a\}\setminus\{i\}$, $\sum_{s\ne i}m_{is}=\ell_i$) with $M_k=\sum_{i\ne k}m_{ik}$ yields the closed finite factorial sum}
+\begin{equation}\label{rev-s57-sp-eq3}
+\chg{\begin{aligned}
+\left.\mathcal I_\Gamma(\lambda;0)\right|_{\lambda_{v_{i,j}}=0\,(j>1)}
+&=\frac{1}{(n+1)!\prod_{i=1}^a(\ell_i-1)!\,\ell_i!}
+\int_{(0,1)^a}\prod_{i=1}^a d\tau_i\,(1-\tau_i)^{\ell_i-1}\\
+&\qquad\times\prod_{i=1}^a\Bigl(\lambda_{i,+\dot a}\bigl(\lambda_A+\textstyle\sum_{k\ne i}\tau_k\lambda_k\bigr)_+{}^{\dot a}\Bigr)^{\ell_i}\\
+&=\frac{1}{(n+1)!}\sum_{(m_{is})}\prod_{i=1}^a\prod_{s\ne i}
+\frac{(\lambda_{i,+\dot a}\lambda_{s,+}{}^{\dot a})^{m_{is}}}{m_{is}!}
+\prod_{k=1}^a\frac{M_k!}{(M_k+\ell_k)!}.
+\end{aligned}}
+\end{equation}
+At $a=1$ and $\ell_1=n$, the pairing $\lambda_{v_{1,1},+\dot a}y_{AB,+}^{\mathrm{red}}{}^{\dot a}=\lambda_{v_{1,1},+\dot a}\lambda_{A,+}{}^{\dot a}$ is independent of $r$, and the remaining cube integral $\prod_{j=1}^n\int_0^1 r^{n-j}\,dr=\frac{1}{n!}$ reproduces the all-loop fan value~\eqref{eq-1-42}, $\frac{(\lambda_{v_{1,1},+\dot a}\lambda_{A,+}{}^{\dot a})^n}{(n!)^3(n+1)}$. At $a=2$ and $\ell_1=\ell_2=1$ ($n=2$), \eqref{eq-spider-zero-displacement} evaluates directly to
+\begin{equation}\label{eq-spider-two-arm-value}
+\left.\mathcal I_\Gamma(\lambda;0)\right|_{a=2,\,\ell_1=\ell_2=1}
+=\frac{1}{24}
+\bigl(\lambda_{v_{1,1},+\dot a}(\lambda_{v_{2,1}}+2\lambda_A)_+{}^{\dot a}\bigr)
+\bigl(\lambda_{v_{2,1},+\dot b}(\lambda_{v_{1,1}}+2\lambda_A)_+{}^{\dot b}\bigr),
+\end{equation}
+which simplifies to $-\frac{1}{24}(\lambda_{v_{1,1},+\dot a}\lambda_{v_{2,1},+}{}^{\dot a})^2$ when all four legs of a quartic superpotential vertex at $A$ are contracted ($\lambda_A=0$).
+
+Inserting~\eqref{eq-1-54} into the general supercharge formula~\eqref{eq-2-3}, a labelled spider $\Gamma$ of arm lengths $(\ell_1,\ldots,\ell_a)$ with $\sum_{i=1}^a\ell_i=n$ contributes to $Q_n\mathcal O(x)$ the local operator
+\begin{equation}\label{eq-spider-supercharge}
+(Q_n\mathcal O)_{\mathrm{spider},\,\Gamma}(x)
+=\frac{(-1)^n}{(n+1)!\,(8\pi^2)^n}
+\left.\Bigl[\mathcal I_\Gamma(\lambda;z)\right|_{\lambda_{v_{i,j}}=0\,(j>1)}
+W_\Gamma[\mathcal I_1,\ldots,\mathcal I_{n+1},\mathcal O]\Bigr]_{\mathrm{jets},\,x_v=x,\,z=0},
+\end{equation}
+where only the spoke displacements $z_{v_{i,j}B}$ and $z_{AB}$ act on the differentiated letters of $\mathcal O$, while $\lambda_{v_{i,1}}$ and $\lambda_A$ act as holomorphic derivatives on the surviving interaction fields at $v_{i,1}$ ($1\le i\le a$) and $A$.
+
+\subsection{Product forests}\label{sec-dressed-definition}
+\rthm{Theorem}{b-00249}{Product forests}
+For the interaction~\eqref{eq-B-10}, a nonzero connected marked graph $\Gamma$ contributing
+to $A\star B$ at order $\hbar^n$ has $n$ interaction vertices,
+$2n$ physical edges and the marked edge $(A,B)$. Its interaction subgraph decomposes into trees,
+\begin{equation}
+\begin{gathered}
+\Gamma\setminus\{A,B\}=\coprod_jT_j,\qquad
+T_j\text{ a tree},\qquad
+\#(\bar W\text{ vertices in }T_j)\le1,\\
+|I_j|=|T_j|-1,\qquad |E_j|=|T_j|+1.
+\end{gathered}
+\label{eq-1-19}
+\end{equation}
+Here $I_j$ denotes the internal edges of $T_j$ and $E_j$ the spokes connecting $T_j$ to
+the insertions $A,B$. Every tree $T_j$ meets both insertions and carries at least one nonzero source.
+The antifield count is
+\begin{equation}\label{eq-product-antifield-loss}
+\#(b,\beta)_{\mathrm{out}}
+=\#(b,\beta)_A+\#(b,\beta)_B
+-n-\#(\bar W\text{ vertices}).
+\end{equation}
+In particular, a tree composed solely of cubic vertices retains exactly one uncontracted field, located at its unique vertex of full graph degree two, while all its remaining vertices have full degree three.
+For a tree containing one superpotential monomial $\bar W$, where $\deg_\Gamma\bar W$ counts its contracted fields and $\deg\bar W$ counts all its fields,
+\begin{equation}
+\begin{aligned}
+\#(\text{degree-two cubic vertices in }T_j)&=\deg_\Gamma\bar W-2,\\
+\#(\text{fields surviving at }\bar W)&=\deg\bar W-\deg_\Gamma\bar W,\\
+\#(\text{fields surviving in }T_j)&=\deg\bar W-2.
+\end{aligned}
+\label{eq-1-23}
+\end{equation}
+Quadratic superpotential terms give no loop graph.
+
+\begin{proofbox}
+\textbf{Proof.} Connectedness of each component $T_j$ of $\Gamma\setminus\{A,B\}$ and the antifield-terminal bound give
+\begin{equation}
+|T_j|-1\le|I_j|\le|T_j|-\#(\bar W\text{ vertices in }T_j).
+\end{equation}
+A physical edge directly between $A$ and $B$ would be parallel to the marked edge $(A,B)$ and hence vanishes by Corollary~\ref{b-00188}.
+Applying the subgraph Laman bound to $T_j\cup\{A,B\}$ together with the total physical edge count $2n$ gives
+\begin{equation}
+\begin{aligned}
+|I_j|+|E_j|+1&\le2(|T_j|+2)-3,\\
+\sum_{j\,\mathrm{(components)}}(|I_j|+|E_j|)
+&=2n=2\sum_{j\,\mathrm{(components)}}|T_j|,
+\end{aligned}
+\qquad\Longrightarrow\qquad |I_j|+|E_j|=2|T_j|.
+\end{equation}
+Suppose a component $T_j$ carries no external source ($\lambda_v=0$ for all $v\in T_j$). Then $T_j$ is a passive resistor network driven solely by the total current $J$ flowing through it from $A$ to $B$, so every edge current in $T_j\cup E_j$ is proportional to $J$, $y_e=c_e(t)\,J$ (Figure~\ref{fig-sourceless}). Its two-forms therefore satisfy
+\begin{equation}\label{eq-sourceless-component}
+\begin{aligned}
+d^2y_e
+&=c_e^2\,dJ_{+\dot+}\wedge dJ_{+\dot-}
++c_e\,dc_e\wedge
+(J_{+\dot+}dJ_{+\dot-}-J_{+\dot-}dJ_{+\dot+}),\\
+d^2y_e\wedge d^2y_f&=0.
+\end{aligned}
+\end{equation}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{figures/sourceless-compact-20261116.pdf}
+\caption{A source-free component is driven by the voltage between $A$ and $B$; its currents are collinear, so its current-area form vanishes.}\label{fig-sourceless}
+\end{figure}
+
+For $|T_j|\ge2$, choosing a spanning tree assigns $|I_j|+|E_j|-|T_j|=|T_j|\ge2$ chord currents to this component, whose wedge product vanishes by~\eqref{eq-sourceless-component}; for $|T_j|=1$, the series--parallel reduction~\eqref{eq-kernel-series-parallel} gives $r_2\lambda_{v,+\dot a}y_{AB,+}^{\mathrm{red}}{}^{\dot a}=0$. Every nonzero component must therefore carry a source.
+
+An internal cycle in $T_j$ would force $|I_j|=|T_j|$, no $\bar W$ vertex, and $|E_j|=|T_j|$; its cubic vertices would then have $2|I_j|+|E_j|=3|T_j|$ contracted terminals and hence no surviving field to supply a source. Thus every nonzero component $T_j$ is a tree, proving~\eqref{eq-1-19}. Since no vertex can carry two parallel spokes to the same insertion, $|E_j|=|T_j|+1$ implies that $T_j$ meets both $A$ and $B$.
+
+Each physical contraction consumes one antifield. There are $n-\#(\bar W\text{ vertices})$ interaction antifields and $2n$ physical contractions, giving~\eqref{eq-product-antifield-loss}. Finally, summing full graph degrees over $T_j$ gives
+\begin{equation}
+\sum_{v\in T_j\,\mathrm{(vertices)}}\deg_\Gamma v
+=2|I_j|+|E_j|=2(|T_j|-1)+(|T_j|+1)=3|T_j|-1.
+\end{equation}
+Every surviving vertex has $\deg_\Gamma v\ge2$. When all vertices of $T_j$ are cubic ($\deg_\Gamma v\le3$), exactly one vertex has $\deg_\Gamma v=2$ and all others have $\deg_\Gamma v=3$, leaving a single surviving field at the degree-two vertex. With one $\bar W$ vertex, the same degree sum gives~\eqref{eq-1-23}; for $\deg\bar W=2$, all terminals are contracted and the passive-network vanishing applies.~\hfill\qedsymbol
+\end{proofbox}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.94\linewidth]{figures/figures-circuits-forest_components.pdf}
+\caption{A seven-loop product graph with three trees between $A$ and $B$; the marked edge $AB$ is blue. Each tree has one source, at its unique vertex of degree two.}\label{fig-forest-components}
+\end{figure}
+
+\subsection{Reduction of product forests}\label{sec-forest-graphs}
+
+In a cubic product forest (Figure~\ref{fig-forest-components}), root each component tree $T_j$ at its unique vertex of full graph degree two (which carries the tree's surviving source $\lambda_{\mathrm{root}}$). Every non-root leaf $v$ of $T_j$ has one internal edge $(v,u)$ to its parent $u$ and two spokes $(v,A)$ and $(v,B)$, so $v$ is source-free of full graph degree three. Consequently, $v$ cannot be removed by a series--parallel move, which requires degree two. Instead, two local configurations arise when eliminating leaves from the bottom up (Figure~\ref{fig-ch7-rooted-tree-idea}):
+\begin{enumerate}
+\item if the parent $u$ has a single child $v$ in $T_j$, then $u$ already carries one insertion spoke $(u,x)$ ($x\in\{A,B\}$), so eliminating the source-free star at $v$ merges two triangle edges in parallel with $(u,x)$ and $(A,B)$ and creates the missing spoke $(u,w)$ (Theorem~\ref{b-01159});
+\item if $u$ has two leaf children $v_1,v_2$ in $T_j$ and hence no insertion spoke, eliminating both stars at $v_1,v_2$ simultaneously creates both spokes $(u,A)$ and $(u,B)$ and merges their $(A,B)$ branches in parallel with $(A,B)$ (Theorem~\ref{b-01173}).
+\end{enumerate}
+In both reductions below, $T^{\mathrm{red}}$ denotes a chosen spanning tree of the reduced graph $\Gamma^{\mathrm{red}}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{figures/ch7-rooted-tree-idea.pdf}
+\caption{Bottom-up reduction of a rooted cubic product tree $T_j$. (a) Rooting $T_j$ at its unique degree-two vertex ($\lambda_{\mathrm{root}}$) and eliminating descendants upward leaves source-free degree-three leaves joined to $A$ and $B$. (b) When the parent $u$ carries a spoke, a single star--triangle move at $v$ (Theorem~\ref{b-01159}) creates the missing spoke on $u$. (c) When $u$ carries no spoke, a paired star--triangle move on its two leaf children $(v_1,v_2)$ (Theorem~\ref{b-01173}) creates both spokes on $u$.}\label{fig-ch7-rooted-tree-idea}
+\end{figure}
+
+\rthm{Theorem}{b-01159}{Star--triangle}
+In a Laman graph, let $v$ be a source-free vertex of degree three with neighbours $u,w,x$, with $ux,wx$ present
+and $uw$ absent. The star--triangle move and the two parallel merges
+remove one vertex and one loop, leaving a Laman graph (Figure~\ref{fig-star-triangle-free}). Order the local edges as $(vu,vw,vx,ux,wx)$ before the move and $(uw,ux,wx)$ after it, followed by the other edges in their original order.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{figures/star-triangle-source-free-20261117.pdf}
+\caption{A source-free star followed by two parallel merges; $r_1,r_2$ are the original-edge current fractions.}\label{fig-star-triangle-free}
+\end{figure}
+If $r_1,r_2\in(0,1)$ are the current
+fractions carried by the original edges $ux,wx$, the reverse current map is
+\begin{equation}
+\begin{aligned}
+y_{vu}&=-y_{uw}^{\mathrm{red}}-(1-r_1)y_{ux}^{\mathrm{red}},\\
+y_{vw}&=y_{uw}^{\mathrm{red}}-(1-r_2)y_{wx}^{\mathrm{red}},\\
+y_{vx}&=(1-r_1)y_{ux}^{\mathrm{red}}+(1-r_2)y_{wx}^{\mathrm{red}},\\
+y_{ux}&=r_1y_{ux}^{\mathrm{red}},\qquad
+y_{wx}=r_2y_{wx}^{\mathrm{red}}.
+\end{aligned}
+\label{b-01166}
+\end{equation}
+Choose $T^{\mathrm{red}}$ containing $ux,wx$. Then
+\begin{equation}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&\int_0^1dr_1\int_0^1dr_2
+\int_{\substack{y^{\mathrm{red}}\in\Delta_{\Gamma^{\mathrm{red}}}\\
+\mathrm{current\ conservation\ at}\ \lambda}}
+r_1r_2y_{ux,+\dot a}^{\mathrm{red}}y_{wx,+}^{\mathrm{red}}{}^{\dot a}\\
+&\quad\times
+e^{-\sum_{e\in I\,\mathrm{(edges)}}y_{e,+\dot b}z_e^{+\dot b}}
+\bigwedge_{e\in I^{\mathrm{red}}\setminus T^{\mathrm{red}}}
+(-d^2y_e^{\mathrm{red}}).
+\end{aligned}
+\label{eq-kernel-star-triangle}
+\end{equation}
+
+\begin{proofbox}
+\textbf{Proof.} Only vertex subsets $S$ containing $u,w$ gain an edge, and
+\begin{equation}\label{eq-star-laman-count}
+|I_S^{\mathrm{red}}|
+\le |I_{S\cup\{v,x\}}|-2|\{v,x\}\setminus S|
+\le2|S|-3.
+\end{equation}
+The total counts decrease by one vertex and two edges.
+With $S_v=t_{vu}t_{vw}+t_{vu}t_{vx}+t_{vw}t_{vx}$, the star--triangle resistance transformation replaces the star $(t_{vu},t_{vw},t_{vx})$ by triangle resistances $(S_v/t_{vx},S_v/t_{vw},S_v/t_{vu})$ on $(uw,ux,wx)$, and the parallel merges~\eqref{eq-1-63} with the original edges $ux,wx$ yield~\eqref{b-01166}. Taking $T=(T^{\mathrm{red}}\setminus\{ux,wx\})\cup\{vu,vw,vx\}$ as spanning tree before the move, current conservation at fixed sources implies
+\begin{equation}
+dy_{ux,+\dot a}
+\equiv y_{ux,+\dot a}^{\mathrm{red}}dr_1
+-r_1dy_{uw,+\dot a}^{\mathrm{red}},\qquad
+dy_{wx,+\dot a}
+\equiv y_{wx,+\dot a}^{\mathrm{red}}dr_2
++r_2dy_{uw,+\dot a}^{\mathrm{red}},
+\end{equation}
+modulo the other retained chord differentials. Hence
+\begin{equation}
+\begin{aligned}
+(-d^2y_{ux})\wedge(-d^2y_{wx})
+\equiv{}&-r_1r_2
+(y_{ux,+\dot a}^{\mathrm{red}}y_{wx,+}^{\mathrm{red}}{}^{\dot a})\\
+&\quad\times dr_1\wedge dr_2\wedge(-d^2y_{uw}^{\mathrm{red}}).
+\end{aligned}
+\label{eq-star-current-wedge}
+\end{equation}
+In projective Schwinger gauge $t_{wx}=1$, the forward resistance map $(t_{vu},t_{vw},t_{vx},t_{ux})\mapsto(r_1,r_2,t_{uw}^{\mathrm{red}}/t_{wx}^{\mathrm{red}},t_{ux}^{\mathrm{red}}/t_{wx}^{\mathrm{red}})$---with $r_1=S_v/(S_v+t_{vw}t_{ux})$, $r_2=S_v/(S_v+t_{vu})$, $t_{uw}^{\mathrm{red}}/t_{wx}^{\mathrm{red}}=(S_v+t_{vu})/t_{vx}$, and $t_{ux}^{\mathrm{red}}/t_{wx}^{\mathrm{red}}=t_{ux}(S_v+t_{vu})/(S_v+t_{vw}t_{ux})$---has Jacobian determinant
+\begin{equation*}
+\det\frac{\partial\bigl(r_1,r_2,t_{uw}^{\mathrm{red}}/t_{wx}^{\mathrm{red}},t_{ux}^{\mathrm{red}}/t_{wx}^{\mathrm{red}}\bigr)}{\partial(t_{vu},t_{vw},t_{vx},t_{ux})}=-\frac{t_{ux}S_v^2}{t_{vx}^2(S_v+t_{vw}t_{ux})^3}<0\qquad\text{on }\mathbb R_{>0}^4,
+\end{equation*}
+so the resistance change reverses orientation and cancels the minus sign in~\eqref{eq-star-current-wedge}.~\hfill\qedsymbol
+\end{proofbox}
+
+\rthm{Theorem}{b-01173}{Paired star--triangle}
+In a Laman graph, let source-free vertices $v_1,v_2$ each have degree three and be joined to $u,A,B$, with $AB$
+present and $uA,uB$ absent. The two star--triangle moves and three parallel
+merges remove two vertices and two loops, leaving a Laman graph (Figure~\ref{fig-ch7-paired-reduction}). The local edge orders are $(v_1u,v_1A,v_1B,v_2u,v_2A,v_2B,AB)$ and $(uA,uB,AB)$ before and after the move, followed by the other edges in their original order.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{figures/b3-two-stars-resistors-20261107.pdf}
+\caption{Two source-free stars followed by three parallel merges.}\label{fig-ch7-paired-reduction}
+\end{figure}
+Let $r_1,r_2$ be the current
+fractions contributed by the $v_1$ star to $uA,uB$, and $r_3,r_4$ the
+fractions contributed by $v_1,v_2$ to $AB$. Their domain is
+$0<r_1,r_2<1$, $r_3,r_4>0$, $r_3+r_4<1$, and
+\begin{equation}
+\begin{aligned}
+y_{v_1u}&=-r_1y_{uA}^{\mathrm{red}}-r_2y_{uB}^{\mathrm{red}},&
+y_{v_2u}&=-(1-r_1)y_{uA}^{\mathrm{red}}-(1-r_2)y_{uB}^{\mathrm{red}},\\
+y_{v_1A}&=r_1y_{uA}^{\mathrm{red}}-r_3y_{AB}^{\mathrm{red}},&
+y_{v_2A}&=(1-r_1)y_{uA}^{\mathrm{red}}-r_4y_{AB}^{\mathrm{red}},\\
+y_{v_1B}&=r_2y_{uB}^{\mathrm{red}}+r_3y_{AB}^{\mathrm{red}},&
+y_{v_2B}&=(1-r_2)y_{uB}^{\mathrm{red}}+r_4y_{AB}^{\mathrm{red}},\\
+y_{AB}&=(1-r_3-r_4)y_{AB}^{\mathrm{red}}.
+\end{aligned}
+\label{b-01180}
+\end{equation}
+Choose $T^{\mathrm{red}}$ containing $uA,uB$. The reduced chord $AB$
+remains in the area wedge, and
+\begin{equation}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&\int_0^1dr_1\int_0^1dr_2
+\int_{\substack{r_3,r_4>0\\r_3+r_4<1}}dr_3\,dr_4
+\int_{\substack{y^{\mathrm{red}}\in\Delta_{\Gamma^{\mathrm{red}}}\\
+\mathrm{current\ conservation\ at}\ \lambda}}
+(r_1-r_2)(1-r_3-r_4)\\
+&\quad\times
+(y_{uA,+\dot a}^{\mathrm{red}}y_{AB,+}^{\mathrm{red}}{}^{\dot a})
+(y_{uB,+\dot b}^{\mathrm{red}}y_{AB,+}^{\mathrm{red}}{}^{\dot b})\\
+&\quad\times
+e^{-\sum_{e\in I\,\mathrm{(edges)}}y_{e,+\dot c}z_e^{+\dot c}}
+\bigwedge_{e\in I^{\mathrm{red}}\setminus T^{\mathrm{red}}}
+(-d^2y_e^{\mathrm{red}}).
+\end{aligned}
+\label{eq-kernel-two-leaves}
+\end{equation}
+
+\begin{proofbox}
+\textbf{Proof.} Every vertex subset $S$ containing a newly created edge satisfies
+\begin{equation}\label{eq-paired-laman-count}
+|I_S^{\mathrm{red}}|
+\le |I_{S\cup\{v_1,v_2,A,B\}}|-2|\{v_1,v_2,A,B\}\setminus S|
+\le2|S|-3.
+\end{equation}
+Other subsets are unchanged, and the total counts decrease by two vertices and four edges.
+Applying the star--triangle transformation independently at $v_1$ and $v_2$ followed by the parallel merges on $(uA,uB,AB)$ gives~\eqref{b-01180}.
+Taking $T=(T^{\mathrm{red}}\setminus\{uA,uB\})\cup\{v_1u,v_1A,v_2u,v_2B\}$ before the move leaves local chords $(v_1B,v_2A,AB)$; modulo the other retained chord differentials, conservation gives
+\begin{equation}
+\begin{aligned}
+dy_{AB}
+&=(1-r_3-r_4)dy_{AB}^{\mathrm{red}}
+-y_{AB}^{\mathrm{red}}(dr_3+dr_4),\\
+dy_{v_1B}
+&\equiv y_{uB}^{\mathrm{red}}dr_2+y_{AB}^{\mathrm{red}}dr_3
++(r_3-r_2)dy_{AB}^{\mathrm{red}},\\
+dy_{v_2A}
+&\equiv-y_{uA}^{\mathrm{red}}dr_1-y_{AB}^{\mathrm{red}}dr_4
++(1-r_1-r_4)dy_{AB}^{\mathrm{red}}.
+\end{aligned}
+\end{equation}
+Wedging $(-d^2y_{v_1B})\wedge(-d^2y_{v_2A})\wedge(-d^2y_{AB})$ produces $(y_{uA,+\dot a}^{\mathrm{red}}y_{AB,+}^{\mathrm{red}}{}^{\dot a})(y_{uB,+\dot b}^{\mathrm{red}}y_{AB,+}^{\mathrm{red}}{}^{\dot b})\,dr_1\wedge dr_2\wedge dr_3\wedge dr_4\wedge(-d^2y_{AB}^{\mathrm{red}})$ multiplied by the scalar factor
+\begin{equation}
+\begin{aligned}
+&(1-r_3-r_4)^2
+-(1-r_3-r_4)(1-r_1-r_4)
++(1-r_3-r_4)(r_3-r_2)\\
+&\qquad=(r_1-r_2)(1-r_3-r_4).
+\end{aligned}
+\end{equation}
+Since the two star--triangle maps on $(v_1u,v_1A,v_1B)$ and $(v_2u,v_2A,v_2B)$ each reverse orientation once and the three parallel merges preserve orientation, the composite resistance map $(t_{v_1u},t_{v_1A},t_{v_1B},t_{v_2u},t_{v_2A},t_{v_2B})\mapsto(r_1,r_2,r_3,r_4,t_{uA}^{\mathrm{red}}/t_{AB}^{\mathrm{red}},t_{uB}^{\mathrm{red}}/t_{AB}^{\mathrm{red}})$ at $t_{AB}=1$ has strictly positive Jacobian determinant, preserving orientation.~\hfill\qedsymbol
+\end{proofbox}
+
+\rthm{Theorem}{b-00405}{Cubic product kernels}
+Every cubic product forest reduces to the marked resistor by the
+series--parallel move~\eqref{eq-kernel-series-parallel} and the two source-free star--triangle moves~\eqref{eq-kernel-star-triangle} and~\eqref{eq-kernel-two-leaves}.
+The inverse maps reconstruct all currents polynomially in $2n$ interval
+and simplex coordinates. The current-area density is polynomial, and
+every displacement coefficient is a finite sum of interval and simplex
+moments.
+
+\begin{proofbox}
+\textbf{Proof.} Root each tree $T_j$ at its unique vertex of full degree two and eliminate descendants from the leaves upward. A non-root vertex $v$, once its descendants have been removed, is source-free and joined to its parent $u$ and to both insertions $A,B$.
+If $u$ already carries an insertion spoke, the single star--triangle move (Theorem~\ref{b-01159}) removes $v$ and supplies the second spoke on $u$. If $u$ has no insertion spoke, it has two children in $T_j$; once their descendants are removed, the paired star--triangle move (Theorem~\ref{b-01173}) removes both children at once and supplies $(u,A)$ and $(u,B)$. In either case $u$ becomes joined to both $A$ and $B$. Once all non-root vertices of $T_j$ are removed, the root is joined to $A$ and $B$ and is eliminated by~\eqref{eq-kernel-series-parallel} (with the terminal parallel merge across all trees performed as in~\eqref{eq-spider-terminal-wedge}).
+
+Each move removes one loop and introduces two coordinates, or removes two loops and introduces four coordinates, with inverse current map linear in the retained currents and polynomial in the new fractions. At the final marked edge $(A,B)$, total current conservation fixes the current in terms of the sources. Composing the inverse maps therefore expresses every original current and the full Jacobian density as polynomials in $2n$ interval and simplex variables. Expanding the displacement exponential reduces every jet coefficient to standard simplex integrals, evaluated for $k_j\in\mathbb Z_{\ge0}$ by
+\begin{equation}\label{eq-Dirichlet}
+\int_{\substack{r_j>0\\\sum_{j\,\mathrm{(coordinates)}}r_j<1}}
+\prod_{j=1}^{\dim\Delta}r_j^{k_j}\,dr_j
+=\frac{\prod_{j=1}^{\dim\Delta}k_j!}
+{\left(\dim\Delta+\sum_{j\,\mathrm{(coordinates)}}k_j\right)!}.
+\end{equation}
+This completes the reduction.~\hfill\qedsymbol
+\end{proofbox}
+
+Higher-degree superpotentials can leave several sources in one tree, as counted in~\eqref{eq-1-23}.
+Appendix~\ref{app-sourced-star} gives the sourced star--triangle move; it reconstructs the currents rationally in the remaining resistances.
+
+\subsection{Three-loop product forests and star--triangle examples}\label{sec-product-four-loops}
+
+Through two loops, every tree in $\Gamma\setminus\{A,B\}$ has at most two interaction vertices and therefore reduces to a fan kernel: the resulting one-loop triangle and three two-loop graphs ($\Gamma_{\mathrm{fan}}$, $\Gamma_A$, $\Gamma_B$) for $A\star B$ in $\mathcal N=4$ Yang--Mills theory are displayed in~\eqref{eq-2-34} and~\eqref{eq-product2A} of Section~\ref{sec-product-loops}.
+
+Three loops ($n=3$) is the first order at which Theorems~\ref{b-01159} and~\ref{b-01173} become essential. Ordering the interaction vertices $1,2,3$ depth-first and setting $A=4$, $B=5$ with lexicographic edge order (and marked edge $(4,5)$ last, matching the companion tables~\cite{Repo}), there are eight connected three-loop product-forest topologies: three multi-tree forests assembled from one- and two-loop fan trees, and five single-tree graphs with a single surviving source $\lambda_1$ at the degree-two root $1$ (Table~\ref{tab-ch7-three-loop-forests}).
+
+{\footnotesize\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{3.8pt}
+\newcommand{\forestcell}[1]{\rule{0pt}{10.5mm}\raisebox{-.45\height}{#1}\rule[-9.5mm]{0pt}{0pt}}
+\begin{xltabular}{\linewidth}{|l|c|l|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.6cm}|}
+\caption{The eight three-loop cubic product-forest topologies (bold black: internal tree edges; grey: spokes to $A,B$; blue: marked edge $(A,B)$; orange arrows: surviving root sources), their symmetry factors $|\operatorname{Aut}F|$ fixing $A,B$, reduction moves, and zero-displacement kernels $\mathcal I_\Gamma(\lambda;0)$ in lexicographic edge order (with $\langle u,v\rangle=u_{+\dot a}v_+^{\dot a}$).}\label{tab-ch7-three-loop-forests}\\
+\hline
+$F$ & Diagram & Trees in $\Gamma\setminus\{A,B\}$ & $|\operatorname{Aut}F|$ & Reduction moves & Zero-displacement $\mathcal I_\Gamma(\lambda;0)$\\
+\hline\endfirsthead
+\hline
+$F$ & Diagram & Trees in $\Gamma\setminus\{A,B\}$ & $|\operatorname{Aut}F|$ & Reduction moves & Zero-displacement $\mathcal I_\Gamma(\lambda;0)$\\
+\hline\endhead
+$3.1$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-1.pdf}} & $(A,B),\,(A,B),\,(A,B)$ & $6$ & Three series--parallel moves~\eqref{eq-kernel-series-parallel} & Three-root polynomial in $\lambda_1,\lambda_2,\lambda_3,\lambda_A$\\
+\hline
+$3.2$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-2.pdf}} & $(A,B),\,(A,(A,B))$ & $1$ & Fan + series--parallel~\eqref{eq-kernel-series-parallel} & Two-root polynomial in $\lambda_1,\lambda_2,\lambda_A$\\
+\hline
+$3.3$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-3.pdf}} & $(A,B),\,(B,(A,B))$ & $1$ & Fan + series--parallel~\eqref{eq-kernel-series-parallel} & Two-root polynomial in $\lambda_1,\lambda_2,\lambda_A$\\
+\hline
+$3.4$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-4.pdf}} & $(A,(A,(A,B)))$ & $1$ & Three-loop fan (Theorem~\ref{thm-spider-kernel}, $a=1$) & $+\frac{1}{864}\langle\lambda_1,\lambda_A\rangle^3$\\
+\hline
+$3.5$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-5.pdf}} & $(A,(B,(A,B)))$ & $1$ & Two single star--triangle moves (Theorem~\ref{b-01159}) & $-\frac{1}{576}\langle\lambda_1,\lambda_A\rangle^3$\\
+\hline
+$3.6$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-6.pdf}} & $(B,(A,(A,B)))$ & $1$ & Two single star--triangle moves (Theorem~\ref{b-01159}) & $-\frac{1}{576}\langle\lambda_1,\lambda_A\rangle^3$\\
+\hline
+$3.7$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-7.pdf}} & $(B,(B,(A,B)))$ & $1$ & Three-loop fan (Theorem~\ref{thm-spider-kernel}, $a=1$) & $+\frac{1}{864}\langle\lambda_1,\lambda_A\rangle^3$\\
+\hline
+$3.8$ & \forestcell{\includegraphics[width=2.55cm]{figures/ch7-forest-3-8.pdf}} & $((A,B),(A,B))$ & $2$ & Paired star--triangle move (Theorem~\ref{b-01173}) & $0$ (first nonvanishing at $O(z)$)\\
+\hline
+\end{xltabular}}
+
+We evaluate the two genuinely non-fan single-tree topologies explicitly, together with their step-by-step circuit reductions, to illustrate Theorems~\ref{b-01159} and~\ref{b-01173}:
+\begin{enumerate}
+\item \emph{Alternating three-vertex chain $(A,(B,(A,B)))$ via Theorem~\ref{b-01159} (Figure~\ref{fig-ch7-case1-circuit}).} The ordered edge list is $(12,1A,23,2B,3A,3B,AB)$, with root $1$ carrying $\lambda_1$ and vertices $2,3$ source-free. Eliminating leaf $3$ (joined to $u=2$, $w=A$, $x=B$) by Theorem~\ref{b-01159} with fractions $(r_1,r_2)\in(0,1)^2$ creates edge $2A$, and eliminating vertex $2$ (now joined to $u=1$, $w=B$, $x=A$) by Theorem~\ref{b-01159} with fractions $(r_3,r_4)\in(0,1)^2$ reduces the graph to the one-loop triangle $(1A,1B,AB)$ with simplex coordinates $(r_5,r_6)\in\Delta^2$ as in~\eqref{eq-triangle-current}--\eqref{eq-1-25} ($y_{1A}^{(2)}=r_5\lambda_1-r_6\lambda_A$, $y_{1B}^{(2)}=(1-r_5)\lambda_1+r_6\lambda_A$, $y_{AB}^{(2)}=r_5\lambda_1+(1-r_6)\lambda_A$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.96\linewidth]{figures/ch7-case1-circuit.pdf}
+\caption{Circuit reduction of the alternating three-loop chain $(A,(B,(A,B)))$ (forest $3.5$): two successive source-free star--triangle moves at $v=3$ and $v=2$ (orange stars, merged against blue edges) leave the reduced one-loop triangle $(1,A,B)$ (purple), followed by series--parallel elimination of root $1$.}\label{fig-ch7-case1-circuit}
+\end{figure}
+
+Tracking the two edge-order transpositions (whose minus signs cancel) and multiplying the two star--triangle Jacobians $r_1r_2(y_{2B,+\dot a}^{(1)}y_{AB,+}^{(1)\dot a})=r_1r_2r_4(1-r_5-r_6)(\lambda_{1,+\dot a}\lambda_{A,+}{}^{\dot a})$ and $r_3r_4(y_{1A,+\dot b}^{(2)}y_{BA,+}^{(2)\dot b})=-r_3r_4r_5(\lambda_{1,+\dot b}\lambda_{A,+}{}^{\dot b})$ with the triangle area $(\lambda_{1,+\dot c}\lambda_{A,+}{}^{\dot c})\,dr_5\wedge dr_6$ yields
+\begin{equation}\label{eq-ch7-alt-chain-kernel}
+\begin{aligned}
+\mathcal I_{(A,(B,(A,B)))}(\lambda;z)
+={}&-(\lambda_{1,+\dot a}\lambda_{A,+}{}^{\dot a})^3
+\int_{(0,1)^4}dr_1\,dr_2\,dr_3\,dr_4
+\int_{\substack{r_5,r_6>0\\r_5+r_6<1}}dr_5\,dr_6\\
+&\quad\times r_1r_2r_3r_4^2\,r_5(1-r_5-r_6)\,
+e^{-\sum_{e\in I}y_{e,+\dot d}(r)z_e^{+\dot d}},
+\end{aligned}
+\end{equation}
+where the external spoke currents reconstructed by~\eqref{b-01166} are $y_{1A}=r_3y_{1A}^{(2)}$, $y_{2B}=r_1\bigl(y_{1B}^{(2)}+(1-r_4)y_{AB}^{(2)}\bigr)$, $y_{3A}=(1-r_3)y_{1A}^{(2)}-(1-r_2r_4)y_{AB}^{(2)}$, and $y_{3B}=(1-r_1)y_{1B}^{(2)}+\bigl(1-r_1-(1-r_1-r_2)r_4\bigr)y_{AB}^{(2)}$. At $z=0$, integrating $(r_1,r_2,r_3,r_4)$ gives $\frac12\cdot\frac12\cdot\frac12\cdot\frac13=\frac{1}{24}$ and~\eqref{eq-Dirichlet} gives $\int_{\Delta^2}r_5(1-r_5-r_6)\,dr_5\,dr_6=\frac{1}{24}$, producing a rational denominator outside the fan sequence $\frac{1}{(n!)^3(n+1)}$:
+\begin{equation}\label{eq-product-four-loop-evaluated}
+\mathcal I_{(A,(B,(A,B)))}(\lambda;0)
+=-\frac{1}{576}(\lambda_{1,+\dot a}\lambda_{A,+}{}^{\dot a})^3,\qquad
+\mathcal I_{((A,B),(A,B))}(\lambda;0)=0.
+\end{equation}
+
+\item \emph{Symmetric three-vertex fork $((A,B),(A,B))$ via Theorem~\ref{b-01173} (Figure~\ref{fig-ch7-case2-circuit}).} Here the root $1$ (carrying $\lambda_1$) has two source-free leaf children $2,3$, with ordered edge list $(12,13,2A,2B,3A,3B,AB)$. Moving $13$ past $(2A,2B)$ is an even permutation and brings the graph directly into the local edge order of Theorem~\ref{b-01173} at $(v_1,v_2,u)=(2,3,1)$, reducing it in a single step to the triangle $(1A,1B,AB)$ with simplex coordinates $(r_5,r_6)\in\Delta^2$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.98\linewidth]{figures/ch7-case2-circuit.pdf}
+\caption{Circuit reduction of the symmetric three-loop fork $((A,B),(A,B))$ (forest $3.8$): the paired star--triangle move eliminates both source-free leaf stars at $2$ (orange) and $3$ (teal) simultaneously to form the one-loop triangle $(1,A,B)$ (purple), followed by series--parallel elimination of root $1$.}\label{fig-ch7-case2-circuit}
+\end{figure}
+
+Since $y_{1A,+\dot a}^{\mathrm{red}}y_{AB,+}^{\mathrm{red}}{}^{\dot a}=r_5(\lambda_{1,+\dot a}\lambda_{A,+}{}^{\dot a})$ and $y_{1B,+\dot b}^{\mathrm{red}}y_{AB,+}^{\mathrm{red}}{}^{\dot b}=(1-r_5-r_6)(\lambda_{1,+\dot b}\lambda_{A,+}{}^{\dot b})$, equation~\eqref{eq-kernel-two-leaves} gives the six-parameter representation
+\begin{equation}\label{eq-ch7-fork-kernel}
+\begin{aligned}
+\mathcal I_{((A,B),(A,B))}(\lambda;z)
+={}&(\lambda_{1,+\dot a}\lambda_{A,+}{}^{\dot a})^3
+\int_{(0,1)^2}dr_1\,dr_2
+\int_{\substack{r_3,r_4>0\\r_3+r_4<1}}dr_3\,dr_4
+\int_{\substack{r_5,r_6>0\\r_5+r_6<1}}dr_5\,dr_6\\
+&\quad\times (r_1-r_2)(1-r_3-r_4)\,r_5(1-r_5-r_6)\,
+e^{-\sum_{e\in I}y_{e,+\dot d}(r)z_e^{+\dot d}},
+\end{aligned}
+\end{equation}
+with spoke currents $y_{2A}=r_1y_{1A}^{\mathrm{red}}-r_3y_{AB}^{\mathrm{red}}$, $y_{2B}=r_2y_{1B}^{\mathrm{red}}+r_3y_{AB}^{\mathrm{red}}$, $y_{3A}=(1-r_1)y_{1A}^{\mathrm{red}}-r_4y_{AB}^{\mathrm{red}}$, and $y_{3B}=(1-r_2)y_{1B}^{\mathrm{red}}+r_4y_{AB}^{\mathrm{red}}$. At zero displacement ($z=0$), the factor $(r_1-r_2)$ is odd under $r_1\leftrightarrow r_2$ (reflecting the orientation reversal under exchanging the two identical leaves $2\leftrightarrow 3$), so $\mathcal I_{((A,B),(A,B))}(\lambda;0)=0$ identically as recorded in~\eqref{eq-product-four-loop-evaluated}. The symmetric fork first contributes when the inputs carry at least one holomorphic derivative; for example, differentiating with respect to $z_{2A}^{+\dot c}$ at $z=0$ inserts $-y_{2A,+\dot c}$ and gives
+\begin{equation}\label{eq-ch7-fork-first-jet}
+\left.-\frac{\partial}{\partial z_{2A}^{+\dot c}}
+\mathcal I_{((A,B),(A,B))}(\lambda;z)\right|_{z=0}
+=\frac{1}{8640}(\lambda_{1,+\dot a}\lambda_{A,+}{}^{\dot a})^3\,
+\bigl(2\lambda_{1,+\dot c}-\lambda_{A,+\dot c}\bigr).
+\end{equation}
+\end{enumerate}
+The complete polynomial tree charts and assembled forest moments for $A\star B$ through seven loops ($1,3,8,23,65,194,576$ product forests at $n=1,\ldots,7$), together with explicit Leibniz-rule verifications of~\eqref{eq-chain} through four loops, are archived in the companion repository~\cite{KernelRepo}.
+

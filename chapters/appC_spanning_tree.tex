@@ -1,0 +1,22 @@
+\section{The spanning-tree solution of the circuit}\label{sec-B-spanning}
+
+The reductions of Section~\ref{sec-B-local-reduction} do not use the global solution of the circuit. We recall it here for comparison with earlier work. A formalism already exists for computing all integrals of the form \eqref{eq-operatope} \cite[Theorem 4 and Corollary 2]{Wang}, which solves the discrete Laplace equation on the circuit exactly and expresses all edge currents in terms of the external currents $\lambda$ and the resistances $t_e$. The expanded formula has one term per spanning tree. At fixed resistances one can instead solve the reduced Laplacian system for the vertex potentials.
+
+To compute the edge currents from the spanning trees, first solve the conservation law on each spanning tree $T$: deleting $e\in T$ gives its current as the source sum on the component containing $e(0)$. Then sum over the spanning trees with the weights in \eqref{eq-1-24}; the result automatically satisfies the loop voltage equation and solves the full network \cite{Wang},
+\begin{equation}\label{eq-1-24}
+\begin{aligned}
+y^T_{e,+\dot a}
+&=\begin{cases}
+\displaystyle\sum_{\substack{v\text{ connected to }e(0)\\
+\text{in }T\setminus\{e\}}}\lambda_{v,+\dot a},&e\in T,\\[3pt]
+0,&e\notin T,
+\end{cases}\\[4pt]
+y_{e,+\dot a}(t)
+&=\frac{\displaystyle\sum_{\substack{T\\\mathrm{spanning\ trees}}}
+\left(\prod_{h\in I\setminus T}t_h\right)y^T_{e,+\dot a}}
+{\displaystyle\sum_{\substack{T\\\mathrm{spanning\ trees}}}\prod_{h\in I\setminus T}t_h}.
+\end{aligned}
+\end{equation}
+
+A common rescaling of the resistances does not affect the formula, so we may impose $\sum_{e\in I}t_e=1$. Then the integral is just the Jacobian of the change of variables from the $y$'s to the independent $t$'s. The moves of Section~\ref{sec-B-local-reduction} replace this global solution by local changes of the resistances, in which the spanning-tree denominator of \eqref{eq-1-24} cancels.
+

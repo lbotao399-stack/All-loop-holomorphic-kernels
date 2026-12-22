@@ -1,0 +1,73 @@
+\section{Star--triangle reduction with a source}\label{app-sourced-star}
+
+Theorem~\ref{b-01159} gave the star--triangle move at a source-free degree-three vertex; when the eliminated vertex $v$ carries an external current source $\lambda_v$, the transformation redistributes $\lambda_v$ across its three neighbours with resistance-dependent weights before merging the parallel edges (Figure~\ref{fig-sourced-star}).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=\linewidth]{figures/star-triangle-sourced-20261117.pdf}
+\caption{Star--triangle reduction with source $\lambda_v$: the source is redistributed to $u,w,x$ by \eqref{local-B-sourced-current-map}, and the original $ux,wx$ branches merge with the new triangle edges.}
+\label{fig-sourced-star}
+\end{figure}
+
+\rthm{Theorem}{thm-sourced-star}{Star--triangle with a source} \emph{In a Laman graph, let $v$ have degree three and neighbours $u,w,x$, with $ux,wx$ present and $uw$ absent, ordered as in Theorem~\ref{b-01159}. After the star--triangle change and the two parallel merges, let $r_1,r_2\in(0,1)$ be the current fractions of the original edges $ux,wx$, and set}
+\begin{equation}\label{eq-sourced-Sigma}
+\Sigma=t_{uw}^{\mathrm{red}}
++\frac{t_{ux}^{\mathrm{red}}}{1-r_1}
++\frac{t_{wx}^{\mathrm{red}}}{1-r_2}
+\end{equation}
+\emph{for the sum of the triangle resistances prior to merging. The reduced sources and original currents are}
+\begin{equation}\label{local-B-sourced-current-map}
+\begin{aligned}
+\lambda_u^{\mathrm{red}}
+&=\lambda_u+\frac{t_{wx}^{\mathrm{red}}}{(1-r_2)\Sigma}\lambda_v,&
+\lambda_w^{\mathrm{red}}
+&=\lambda_w+\frac{t_{ux}^{\mathrm{red}}}{(1-r_1)\Sigma}\lambda_v,\\
+\lambda_x^{\mathrm{red}}
+&=\lambda_x+\frac{t_{uw}^{\mathrm{red}}}{\Sigma}\lambda_v,\\
+y_{vu}
+&=\frac{t_{wx}^{\mathrm{red}}}{(1-r_2)\Sigma}\lambda_v
+-y_{uw}^{\mathrm{red}}-(1-r_1)y_{ux}^{\mathrm{red}},\\
+y_{vw}
+&=\frac{t_{ux}^{\mathrm{red}}}{(1-r_1)\Sigma}\lambda_v
++y_{uw}^{\mathrm{red}}-(1-r_2)y_{wx}^{\mathrm{red}},\\
+y_{vx}
+&=\frac{t_{uw}^{\mathrm{red}}}{\Sigma}\lambda_v
++(1-r_1)y_{ux}^{\mathrm{red}}+(1-r_2)y_{wx}^{\mathrm{red}},\\
+y_{ux}&=r_1y_{ux}^{\mathrm{red}},&y_{wx}&=r_2y_{wx}^{\mathrm{red}}.
+\end{aligned}
+\end{equation}
+\emph{Choosing a spanning tree $T^{\mathrm{red}}$ containing $ux$ and $wx$, the $n$-loop kernel is the full current-area pullback}
+\begin{equation}\label{local-B-sourced-operator}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&-\int_{(0,1)^2\times\mathbb{RP}_{>0}^{2n-2}}
+e^{-\sum_{e\in I\,\mathrm{(edges)}}y_{e,+\dot a}z_e^{+\dot a}}\\
+&\quad\times[-d(r_1y_{ux,+\dot+}^{\mathrm{red}})
+\wedge d(r_1y_{ux,+\dot-}^{\mathrm{red}})]\\
+&\quad\wedge[-d(r_2y_{wx,+\dot+}^{\mathrm{red}})
+\wedge d(r_2y_{wx,+\dot-}^{\mathrm{red}})]
+\wedge\bigwedge_{\substack{e\in I^{\mathrm{red}}\setminus T^{\mathrm{red}}\\e\ne uw}}
+(-d^2y_e^{\mathrm{red}}),
+\end{aligned}
+\end{equation}
+\emph{where $d$ varies $(r_1,r_2)$ and the positive reduced resistance ratios at fixed original sources, with reduced currents evaluated at the resistance-dependent sources in \eqref{local-B-sourced-current-map}.}
+
+\begin{proofbox}
+\textbf{Proof.} The subset count in Theorem~\ref{b-01159} proves that the reduced graph is Laman. The star--triangle change divides $\lambda_v$ in proportion to the incident star conductances $(1/t_{vu},1/t_{vw},1/t_{vx})$, whose normalized values equal the unmerged opposite triangle resistances $(S_v/t_{vu},S_v/t_{vw},S_v/t_{vx})$ divided by their sum $\Sigma$, and parallel merging supplies the factors $1-r_1,1-r_2$ and the current maps \eqref{local-B-sourced-current-map}. Replacing $ux,wx$ in $T^{\mathrm{red}}$ by $vu,vw,vx$ gives a spanning tree of $\Gamma$ whose chords are $ux,wx$ together with the retained chords other than $uw$; their area wedge is the integrand in \eqref{local-B-sourced-operator}, with the overall minus sign from orientation reversal.~\hfill\qedsymbol
+\end{proofbox}
+
+For higher-degree superpotentials, the output count \eqref{eq-1-23} permits multiple source vertices inside a single interaction tree: iterating Theorem~\ref{thm-sourced-star} then yields rational currents and current-area densities whose source transfers and reverse maps require only polynomially many arithmetic operations in the graph size at fixed resistance ratios.
+
+\paragraph{\chg{Scalar periods of wheel cores.}}
+\chg{When circuit reduction of a higher-valence graph leaves a scalar wheel core, the same star--triangle change of resistances determines the rational span of its periods at all loop orders~\cite{WheelPeriods}. Let $W_n$ be the wheel with $n\ge3$ spokes and a cyclic rim of $n$ edges. For positive integers $\alpha_e$ ($e\in E(W_n)$) of total degree $\sum_{e\in E(W_n)}\alpha_e=nq$ and the Kirchhoff spanning-tree polynomial $U_{W_n}(t)$ of Appendix~\ref{sec-B-spanning}, consider the projective parametric Feynman integral
+\begin{equation*}
+I_q(W_n;\alpha)=\int_{t_e>0,\ \sum_{e\in E(W_n)}t_e=1}
+\frac{\prod_{e\in E(W_n)}t_e^{\alpha_e-1}}{U_{W_n}(t)^q}\,dt_1\cdots dt_{2n-1}.
+\end{equation*}
+Writing $h(S)$ for the cycle rank of a nonempty proper edge subset $S\subsetneq E(W_n)$, absolute convergence holds if and only if $\sum_{e\in S}\alpha_e>q\,h(S)$ for every such $S$. For every integer $q\ge\max(3,n-1)$, the $\mathbb Q$-linear span of all convergent wheel integrals is the odd-zeta space}
+\begin{equation}\label{eq-v3-wheel-span}
+\chg{\operatorname{span}_{\mathbb Q}\bigl\{I_q(W_n;\alpha):\alpha\ \text{convergent}\bigr\}
+=\mathbb Q+\sum_{\substack{2\le j\le n-1\\\text{odd zeta weights}}}\mathbb Q\,\zeta(2j-1).}
+\end{equation}
+\chg{Every direction in~\eqref{eq-v3-wheel-span} is realized~\cite{WheelPeriods}. At the opposite extreme, purely rational convergent periods exist at every $n\ge3$: for example, at $q=n$, assigning exponent $q-1$ to the first and last spokes, $q-2$ to the remaining $n-2$ spokes, $1$ to the $n-1$ edges of the open rim path, and $q-1$ to its closing rim edge, successive positive star--triangle and parallel reductions contribute $1/((n-2)!)^3$ and leave a single triangle contributing $\Gamma(n-2)/\Gamma(n)$, yielding $I_n(W_n;\alpha)=1/\bigl[(n-1)(n-2)((n-2)!)^3\bigr]$ (equal to $\tfrac12$ at $n=3$). Which odd-zeta directions survive in a complete physical operator coefficient also depends on numerator kinematics and Lie-algebra contractions: in the three-loop quartic-superpotential product with inputs $\beta^{1i_1}(\partial_{+\dot a}\beta^{2i_2})\gamma_5$ and $b_A\beta^{3i_3}$ (with $\gamma_5$ a free neutral spectator), the $\zeta(3)$ spinor coefficient multiplies the representation-commutator defects $[t_A,t_B]-iC^C{}_{AB}t_C$ on the first two matter slots, which vanish identically in every representation~\cite{WheelPeriods}. By contrast, the single-insertion cubic supercharge $Q_n$ involves only open-rim fans (Section~\ref{sec-only-fans}), whose periods are purely rational at all loop orders.}
+

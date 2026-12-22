@@ -1,0 +1,930 @@
+\section{Review of holomorphic twist}\label{sec-BV}
+
+This section is a self-contained review designed solely for readers unfamiliar with the holomorphic twist~\cite{semichiral,BK} and its perturbative graph operations~\cite{Costello,Wang,operatope,higher}. Its final goal is to derive the $d^2y_e$ operatope current integral~\eqref{eq-C-current-delta-integral} (and its independent-current form~\eqref{eq-operatope}), which serves as the starting point for all loop computations in the remainder of the paper. Readers already familiar with the holomorphic twist and the operatope integral~\eqref{eq-C-current-delta-integral}--\eqref{eq-operatope} may skip directly to Section~\ref{sec-restrictions}.
+
+The starting point is the \chg{Euclidean} BV formulation of the physical theory \chg{(with path-integral weight $e^{-S_{\mathrm{BV}}/\hbar}$)}, in which the fields, ghosts, and their antifields carry the differential $(S_{\mathrm{BV}},\,\cdot\,)$\chg{, combining the equations-of-motion and gauge BRST differentials}. Without the supercharge, its cohomology on local operators consists of gauge-invariant operators modulo the equations of motion; including one nilpotent supercharge $Q_-$ in $S_{\mathrm{BV}}$ yields a complex whose cohomology consists of gauge-invariant operators annihilated by $Q_-$ modulo $Q_-$-exact ones, namely the physical BPS sector~\eqref{eq-twist-cohomology}.
+
+The holomorphic twist simplifies this complex in three steps. First, canonical changes of BV variables remove the $Q_-$-exact part of the action and pair most fields into contractible doublets $(u,v)$ with $(S_{\mathrm{BV}},u)\propto v$---explicitly $u=\{\chg{A_{+\dot a}^A},\lambda_+^A,\phi^i,\psi_+^i\}$ and $v=\{\bar\lambda_{\dot a}^{\prime A},D^{\prime A},\psi_-^{\prime i},\mathcal F^{\prime i}\}$ (Table~\ref{b-00904})---leaving the \chg{reduced BV} action \chg{$S_{\mathrm{BV}}|_{\mathcal S}$} on a small retained subcomplex $\mathcal S$ (Section~\ref{canonical-changes-of-variables}). Second, the retained fields and antifields assemble into four Dolbeault forms $c,b,\gamma,\beta$ on $\mathbb C^2$, in terms of which \chg{$S_{\mathrm{BV}}$} is first order with a polynomial interaction (Section~\ref{the-retained-fields}), while their zero-form components reproduce the BV-completed BPS letters of~\cite{ChangYin} (Section~\ref{bv-completion-of-the-changyin-letters}). Third, passing to the cohomology of the free differential $\bar\partial$ leaves polynomials in the zero-form letters and their holomorphic derivatives (Section~\ref{dolbeault-contraction-and-wick-derivatives}), on which the interaction acts quantum-mechanically through higher brackets built from heat-kernel and Bochner--Martinelli graph integrals (Sections~\ref{sec-brackets} and~\ref{sec-brackets-origin}), culminating in the $d^2y_e$ operatope integral of Section~\ref{positive-schwinger-times-and-the-operatope}.
+
+\subsection{Canonical changes of variables and the \chg{reduced BV} action}\label{canonical-changes-of-variables}
+
+We use the Euclidean spinor and Lie-algebra conventions~\eqref{eq-sum-spinor-conventions} of Section~\ref{sec-summary}, obtained under $x^0=ix_E^0$ via $x^{a\dot a}=x_E^\mu\bar\sigma_\mu^{\dot a a}$ ($\partial_\mu=\partial/\partial x_E^\mu$, $\partial_{a\dot a}=\sigma^\mu_{a\dot a}\partial_\mu=-2\,\partial/\partial x^{a\dot a}$, $\epsilon^{+-}=1=-\epsilon_{+-}$, and $dx^-_{\dot a}=\epsilon_{\dot a\dot b}dx^{-\dot b}$). In the untwisted off-shell $\mathcal N=1$ gauge theory~\cite[Chapters 26--27]{Weinberg}, the vector multiplet and BRST sector comprise the 0-form gauge ghost $c_{\mathrm{gh}}^A$, gauge field $\chg{A_\mu^A}$, gauginos $\lambda_a^A,\bar\lambda_{\dot a}^A$, and auxiliary field $D^A$, with field strength $f_{\mu\nu}^A=\partial_\mu\chg{A_\nu^A}-\partial_\nu\chg{A_\mu^A}+\chg{C^A{}_{BC}A_\mu^BA_\nu^C}$ and self-dual component $f_{++}^A=\partial_{+\dot a}\chg{A_+^{A\dot a}}+\chg{\tfrac12C^A{}_{BC}A_{+\dot a}^BA_+^{C\dot a}}$; a chiral matter multiplet has components $(\phi^i,\psi_a^i,\mathcal F^i)$ with $\mathcal F^i$ auxiliary, and $\bar W_{\dot a}^A(x,\theta,\bar\theta)$ denotes the antichiral field-strength superfield~\cite[Eqs.~(27.2.12), (27.3.16)]{Weinberg}. Starting from this physical action, we perform two BV canonical transformations (``adding $Q_-$-exact terms to the action'') to obtain the \chg{reduced BV} action \chg{$S_{\mathrm{BV}}|_{\mathcal S}$} in~\eqref{eq-B-5} and the cohomology isomorphism~\eqref{eq-twist-cohomology}.
+
+Write $\Phi^{\mathcal A}$ for all component fields and gauge ghosts, $\Phi^\ddagger_{\mathcal A}$ for their antifields, and $s$ for the gauge BRST differential. The BV antibracket is
+\begin{equation}\label{eq-A-8}
+(F,G)=\int d^4x\left[
+\frac{\delta_RF}{\delta\Phi^\ddagger_{\mathcal A}}
+\frac{\delta_LG}{\delta\Phi^{\mathcal A}}
+-\frac{\delta_RF}{\delta\Phi^{\mathcal A}}
+\frac{\delta_LG}{\delta\Phi^\ddagger_{\mathcal A}}\right].
+\end{equation}
+Let $K(\bar\Phi,\Phi)$ be the K\"ahler potential and $W(\Phi,W_a)$ the chiral superpotential including the gauge kinetic term, where $\nabla_a,\bar\nabla_{\dot a}$ are gauge-covariant superspace derivatives and a vertical bar evaluates at $\theta=\bar\theta=0$. Define the odd gauge-fixing functional
+\begin{equation}\label{eq-Psi}
+\Psi=\int d^4x\left[\frac18\nabla_+\bar\nabla^2K(\bar\Phi,\Phi)
++\frac12\nabla_+W(\Phi,W_a)\right]\Big|_{\theta=\bar\theta=0}.
+\end{equation}
+For the chosen nilpotent supercharge $Q_-$, the physical action equals $Q_-\Psi$ up to the antichiral superpotential:
+\begin{equation*}
+\begin{aligned}
+S_{\mathrm{phys}}
+&=\int d^4x\,\Bigl[
+\frac18\nabla_-\nabla_+\bar\nabla^2K(\bar\Phi,\Phi)
++\frac12\nabla_-\nabla_+W(\Phi,W_a)
++\frac14\bar\nabla^2\bar W(\bar\Phi,\bar W_{\dot a})
+\Bigr]\Big|_{\theta=\bar\theta=0},\\[4pt]
+Q_-\Psi
+&=\int d^4x\,\nabla_-\!\left[
+\frac18\nabla_+\bar\nabla^2K(\bar\Phi,\Phi)
++\frac12\nabla_+W(\Phi,W_a)
+\right]\Big|_{\theta=\bar\theta=0}\\
+&=S_{\mathrm{phys}}-\frac14\int d^4x\,
+\bar\nabla^2\bar W(\bar\Phi,\bar W_{\dot a})\Big|_{\theta=\bar\theta=0}.
+\end{aligned}
+\end{equation*}
+Writing $S_{\mathrm{free}}$ for the free quadratic kinetic action and $[\bar W]_{\bar{\mathcal F}}=\tfrac14\bar\nabla^2\bar W|_{\theta=\bar\theta=0}$ for the antichiral top component, the physical and BV actions decompose as
+\begin{equation}\label{eq-B-1}
+\begin{aligned}
+S_{\mathrm{phys}}
+&=Q_-\Psi+\int d^4x\,[\bar W(\bar\Phi,\bar W_{\dot a})]_{\bar{\mathcal F}},\\
+S_{\mathrm{BV}}
+&=S_{\mathrm{phys}}+\int d^4x\,((s+Q_-)\Phi^{\mathcal A})\Phi_{\mathcal A}^{\ddagger},\\
+Q_{\mathrm{BV}}&=(S_{\mathrm{free}},\,\cdot),\qquad
+s\Psi=0,\qquad(s+Q_-)^2=0.
+\end{aligned}
+\end{equation}
+
+Performing the BV canonical transformation generated by $\Psi$,
+\begin{equation}\label{eq-B-2}
+\begin{aligned}
+\Phi_{\mathcal A,\mathrm{new}}^{\ddagger}
+&=\Phi_{\mathcal A,\mathrm{old}}^{\ddagger}
++\frac{\delta_L\Psi}{\delta\Phi^{\mathcal A}},\qquad \Phi^{\mathcal A}_{\mathrm{new}}=\Phi^{\mathcal A}_{\mathrm{old}},\\
+S_{\mathrm{BV,new}}
+&=S_{\mathrm{BV,old}}\left(\Phi,
+\Phi_{\mathrm{new}}^{\ddagger}-\frac{\delta_L\Psi}{\delta\Phi}\right)
+=\int d^4x\left([
+\bar W(\bar\Phi,\bar W_{\dot a})]_{\bar{\mathcal F}}
++((s+Q_-)\Phi^{\mathcal A})\Phi_{\mathcal A,\mathrm{new}}^{\ddagger}\right),
+\end{aligned}
+\end{equation}
+cancels $Q_-\Psi$ from the action, leaving only the antichiral superpotential term $[\bar W]_{\bar{\mathcal F}}$ alongside the $(s+Q_-)$ variations.
+
+Most component fields now arrange into the four upper-triangular pairs $(u,v)$ of Table~\ref{b-00904}, satisfying $(S_{\mathrm{BV}},u)=av$ for a nonzero constant $a$ and $(S_{\mathrm{BV}},v)=0$ by nilpotence. Changing coordinates via $(\bar\lambda,D,\psi_-,\mathcal F)\mapsto(\bar\lambda',D',\psi_-',\mathcal F')$ has unit Jacobian. Let $\mathcal T$ collect these pairs $(u,v)$ together with all their spacetime derivatives and antifields, and let $\mathcal S=\{c_{\mathrm{gh}},\chg{A_-},\lambda_-;\bar\phi,\bar\psi,\bar{\mathcal F}\}$ denote the remaining fields, which transform solely among themselves.
+
+\needspace{8\baselineskip}
+{\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\caption{Contractible pairs of the BV complex.}\label{b-00904}\\
+\toprule
+$u$ & $v$ & $(S_{\mathrm{BV}},u)=av$\\
+\midrule\endfirsthead
+\toprule
+$u$ & $v$ & $(S_{\mathrm{BV}},u)=av$\\
+\midrule\endhead
+$\chg{A_{+\dot a}^A}$ & $\bar\lambda_{\dot a}^{\prime A} =\bar\lambda_{\dot a}^A\chg{+}\tfrac12\nabla_{+\dot a}c_{\mathrm{gh}}^A$ & $a=-2$\\
+$\lambda_+^A$ & $D^{\prime A} =D^A\chg{-C^A{}_{BC}}c_{\mathrm{gh}}^B\lambda_+^C-if_{+-}^A$ & $a=-1$\\
+$\phi^i$ & $\psi_-^{\prime i} =\psi_-^i\chg{+\tfrac1{\sqrt2}}c_{\mathrm{gh}}^A(t_A)^i{}_j\phi^j$ & $a=-i\sqrt2$\\
+$\psi_+^i$ & $\mathcal F^{\prime i} =\mathcal F^i\chg{-\tfrac1{\sqrt2}}c_{\mathrm{gh}}^A(t_A)^i{}_j\psi_+^j$ & $a=i\sqrt2$\\
+\bottomrule
+\end{xltabular}}
+
+\rthm{Remark}{rem-ch3-S-vs-CY}{Retained fields versus physical BPS letters}
+Eliminating the contractible subcomplex $\mathcal T$ retains $\mathcal S$ and its antifields. Note that the bare fields in $\mathcal S$ are not directly the physical BPS letters $\{\bar\phi_i,\psi_+^i,f_{++}^A,\bar\lambda_{\dot a}^A\}$ and $\nabla_{+\dot a}$ of~\cite{ChangYin}: instead, $\psi_+^i$ and $f_{++}^A$ survive inside the shifted zero-form antifields $\beta^{(0)i}$ and $b_A^{(0)}$, as made explicit in~\eqref{eq-B-13} and~\eqref{eq-B-14}.
+
+On field functionals, the contracting homotopy $h_{\mathcal T}$ of the pairs $(u,v)$ (summed over all spacetime derivatives) defines a second antifield translation $\Psi'$ that eliminates the $\mathcal T$-dependence of $[\bar W]_{\bar{\mathcal F}}$:
+\begin{equation}\label{eq-B-4}
+\begin{aligned}
+h_{\mathcal T}\mathcal O
+&=\int_0^1\frac{dt}{t}
+\left.\left(\sum_{(u,v)}\frac ua\frac{\partial_L\mathcal O}{\partial v}\right)
+\right|_{(u,v)\mapsto(tu,tv)},\\
+\Psi'&=h_{\mathcal T}\int d^4x\,[\bar W(\bar\Phi,\bar W_{\dot a})]_{\bar{\mathcal F}},\\
+(s+Q_-)\Psi'
+&=\int d^4x\,[\bar W]_{\bar{\mathcal F}}
+-\left.\int d^4x\,[\bar W]_{\bar{\mathcal F}}\right|_{\mathcal T=0}.
+\end{aligned}
+\end{equation}
+Applying the canonical transformation generated by $\Psi'$ as in~\eqref{eq-B-2} splits the BV action into two decoupled pieces:
+\begin{equation}\label{eq-B-5}
+\begin{gathered}
+S_{\mathrm{BV,new}}=\chg{S_{\mathrm{BV}}\big|_{\mathcal S}}+S_{\mathcal T},\qquad
+S_{\mathcal T}=\int d^4x\sum_{(u,v)}av\,u^\ddagger,\\
+(\chg{S_{\mathrm{BV}}\big|_{\mathcal S}},S_{\mathcal T})=0,\qquad
+(\chg{S_{\mathrm{BV}}\big|_{\mathcal S}},\chg{S_{\mathrm{BV}}\big|_{\mathcal S}})=(S_{\mathcal T},S_{\mathcal T})=0,
+\end{gathered}
+\end{equation}
+where \chg{$S_{\mathrm{BV}}|_{\mathcal S}$} depends only on the retained fields $\mathcal S$ and their antifields (written out in~\eqref{eq-B-8}), and $S_{\mathcal T}$ is the trivial quadratic action of the contractible pairs.
+
+\begin{proofbox}
+\textbf{Derivation of the $\mathcal T$-contraction~\eqref{eq-T-representative}.} Extending $h_{\mathcal T}$ to the antifields $(u^\ddagger,v^\ddagger)$ and all spacetime derivatives gives
+\begin{equation}\label{eq-B-6}
+\begin{aligned}
+(S_{\mathrm{BV}},v^\ddagger)&=(-1)^{|u|}a u^\ddagger,
+&(S_{\mathrm{BV}},u^\ddagger)&=0,\\
+h_{\mathcal T}\mathcal O
+&=\int_0^1\frac{dt}{t}\left.
+\sum_{(u,v)}\left(\frac ua\frac{\partial_L}{\partial v}
++\frac{(-1)^{|u|}v^\ddagger}{a}
+\frac{\partial_L}{\partial u^\ddagger}\right)\mathcal O
+\right|_{\mathcal T\mapsto t\mathcal T},\\
+(S_{\mathrm{BV}},h_{\mathcal T}\mathcal O)
++h_{\mathcal T}(S_{\mathrm{BV}},\mathcal O)
+&=\mathcal O-\mathcal O|_{\mathcal T=0},\qquad [h_{\mathcal T},\partial_\mu]=0.
+\end{aligned}
+\end{equation}
+Consequently, every $(S_{\mathrm{BV}},\,\cdot\,)$-cocycle $\mathcal O$ is cohomologous to its restriction to $\mathcal T=0$:
+\begin{equation}\label{eq-T-representative}
+\mathcal O=\mathcal O|_{\mathcal T=0}
++(S_{\mathrm{BV}},h_{\mathcal T}\mathcal O),
+\end{equation}
+whose representative $\mathcal O|_{\mathcal T=0}$ depends only on the retained complex $\mathcal S$.~\hfill\qedsymbol
+\end{proofbox}
+
+In particular, setting $\chg{A_{+\dot a}^A}=0$ and $\bar\lambda^{\prime A}_{\dot a}=0$ in Table~\ref{b-00904} projects
+\begin{equation}\label{eq-T-projection}
+\nabla_{+\dot a}\longmapsto\partial_{+\dot a},\qquad
+\bar\lambda_{\dot a}^A\longmapsto
+\chg{-}\frac12\partial_{+\dot a}c_{\mathrm{gh}}^A
+=\chg{\frac{\partial c_{\mathrm{gh}}^A}{\partial x^{+\dot a}}}.
+\end{equation}
+Classically, the \chg{retained} complex computes the physical $Q_-$-cohomology: on local operators invariant under constant gauge transformations and independent of the undifferentiated ghost $c_{\mathrm{gh}}^A$, in each finite-dimensional $2(E+J_L)$ eigenspace we have
+\begin{equation}\label{eq-twist-cohomology}
+H\bigl((\chg{S_{\mathrm{BV}}\big|_{\mathcal S}},\,\cdot\,)\bigr)
+\;\cong\;H\bigl((S_{\mathrm{BV}},\,\cdot\,)\bigr)
+\;\cong\;H\Bigl(Q_-\,;\ \frac{\text{gauge-invariant local operators}}{\text{equations of motion}}\Bigr).
+\end{equation}
+The first isomorphism follows from~\eqref{eq-T-representative}; the second identifies the cohomology of the combined BRST--Koszul--Tate--$Q_-$ differential with $Q_-$-cohomology on physical gauge-invariant operators modulo equations of motion~\cite{CostelloTwist,SaberiWilliams,ESW,semichiral,BK} (proved in Proposition~\ref{prop-twist-cohomology} and its perturbative counterpart Proposition~\ref{prop-twist-cohomology-quantum} in Appendix~\ref{app-twist-cohomology}).
+
+\subsection{The retained fields as Dolbeault forms}\label{the-retained-fields}
+
+In the retained complex $\mathcal S$, the fields and antifields assemble into four superfields in $\bar\theta^{\dot a}$, equivalently Dolbeault forms in $dx^{-\dot a}=4\bar\theta^{\dot a}$ on $\mathbb C^2$:
+\begin{equation}\label{eq-B-7}
+\begin{aligned}
+c^A&=c_{\mathrm{gh}}^A\chg{+2\bar\theta_{\dot a}A_-^{A\dot a}}
+\chg{-}2i\bar\theta_{\dot a}\bar\theta^{\dot a}\lambda_-^A,\\
+\gamma_i&=\bar\phi_i-\sqrt2\bar\theta_{\dot a}\bar\psi_i^{\dot a}
++\bar\theta_{\dot a}\bar\theta^{\dot a}\bar{\mathcal F}_i,\\
+\beta^i&=\bar{\mathcal F}^{\ddagger i}
++\sqrt2\bar\theta_{\dot a}\bar\psi^{\ddagger\dot ai}
++\bar\theta_{\dot a}\bar\theta^{\dot a}\bar\phi^{\ddagger i},\\
+b_A&=\chg{\frac i2}\lambda_A^{\ddagger-}
+\chg{-\bar\theta_{\dot a}A_A^{\ddagger-\dot a}}
++\bar\theta_{\dot a}\bar\theta^{\dot a}c_{\mathrm{gh},A}^{\ddagger},\\
+\bar\partial&=2\bar\theta_{\dot a}\partial_-{}^{\dot a},
+\qquad dx^{-\dot a}=4\bar\theta^{\dot a}.
+\end{aligned}
+\end{equation}
+Here $\bar\psi^\ddagger_{\dot a}{}^i$ is BV-dual to $\bar\psi_i^{\dot a}$, with dotted index raised as in~\eqref{eq-sum-spinor-conventions} so that $\bar\psi^\ddagger_{\dot a}{}^i((s+Q_-)\bar\psi_i^{\dot a})=-((s+Q_-)\bar\psi_{i\dot a})\bar\psi^{\ddagger\dot a i}$ and $\sqrt2\bar\theta_{\dot a}\bar\psi^{\ddagger\dot a i}=-\sqrt2\bar\psi^\ddagger_{\dot a}{}^i\bar\theta^{\dot a}$. With $dx^{-\dot a}=4\bar\theta^{\dot a}$, we have $\bar\partial=-\frac12dx^{-\dot a}\partial_{-\dot a}=2\bar\theta_{\dot a}\partial_-{}^{\dot a}$, and the relative coefficients in~\eqref{eq-B-7} are fixed so that the free BV differential acts on all four forms simply as $\bar\partial$ (for instance, $s\chg{A_-^{A\dot a}=-\partial_-{}^{\dot a}}c_{\mathrm{gh}}^A+\cdots$ gives $(S_{\mathrm{BV}},\chg{2\bar\theta_{\dot a}A_-^{A\dot a}})=2\bar\theta_{\dot a}\partial_-{}^{\dot a}c_{\mathrm{gh}}^A+\cdots$, matching the $(0,1)$-form part of $\bar\partial c^A$).
+
+Using $dx^{-\dot a}=4\bar\theta^{\dot a}$ together with the Euclidean volume relation
+\begin{equation}\label{b-00919}
+\Omega\wedge dx^{-\dot+}\wedge dx^{-\dot-}=-8\,d^4x_E,
+\qquad d^4x_E=dx_E^0\wedge dx_E^1\wedge dx_E^2\wedge dx_E^3,
+\end{equation}
+rewrites \chg{$S_{\mathrm{BV}}|_{\mathcal S}$} of~\eqref{eq-B-5} \chg{(denoted simply $S_{\mathrm{BV}}$ once $S_{\mathcal T}$ is decoupled)} as a holomorphic--Dolbeault action on $\mathbb C^2$:
+
+\rthm{Proposition}{b-00164}{\chg{Holomorphic--Dolbeault BV} action and interaction density~\cite{semichiral,BK}} With $(t_A)^j{}_i$ the matter-representation generators, the \chg{Euclidean BV} action of the holomorphic twist is
+\begin{equation}\label{eq-B-8}
+\begin{aligned}
+\chg{S_{\mathrm{BV}}=-}\int_{\mathbb C^2}\Omega\wedge\Big[
+&b_A\left(\bar\partial c^A
+\chg{+\frac12}C^A{}_{BC}c^Bc^C\right)\\
+&+\left(\bar\partial\gamma_i\chg{+i\gamma_j(t_A)^j{}_ic^A}\right)\beta^i
++\bar W(\gamma,w)\Big]_{(0,2)},
+\end{aligned}
+\end{equation}
+where $[\cdot]_{(0,2)}$ projects onto antiholomorphic form degree two, $\Omega=2\,dx^{+\dot+}\wedge dx^{+\dot-}$, and $\bar W(\gamma,w)$ collects the antichiral superpotential and gauge kinetic terms restricted to $\mathcal T=0$.
+
+In the main text, $\bar W$ is a polynomial (or formal power series read coefficientwise); superpotentials with covariant derivatives are treated in Appendix~\ref{app-covariant-derivatives}. Separating \chg{$S_{\mathrm{BV}}=S_{\mathrm{free}}+I$}, the free action and the interaction density $\mathcal I$ entering the higher brackets are
+\begin{equation}\label{eq-BV-free-action}
+\begin{aligned}
+S_{\mathrm{free}}&=\chg{-}\int_{\mathbb C^2}\Omega\wedge
+[b_A\bar\partial c^A+(\bar\partial\gamma_i)\beta^i]_{(0,2)},\\
+Q_{\mathrm{BV}}&=(S_{\mathrm{free}},\cdot)=\bar\partial,
+\qquad (\chg{S_{\mathrm{BV}}},\cdot)=Q_{\mathrm{BV}}+(I,\cdot),
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq-B-10}
+\mathcal I=\chg{\frac12b_AC^A{}_{BC}}c^Bc^C
+\chg{+i\gamma_j(t_A)^j{}_ic^A}\beta^i
++\bar W(\gamma,w),\qquad
+I=\chg{-}\int_{\mathbb C^2}\Omega\wedge[\mathcal I]_{(0,2)}.
+\end{equation}
+Note that $\mathcal I$ in~\eqref{eq-B-10} is viewed as a polynomial in the full inhomogeneous Dolbeault fields $(c,b,\gamma,\beta)$: in the higher brackets~\eqref{eq-A-28}, Wick contractions act before the final projection onto $H(\bar\partial)$, so the propagator and heat-kernel forms supply the $(0,2)$ antiholomorphic top degree at each integrated vertex while uncontracted fields reduce to their zero-form holomorphic Taylor jets.
+
+Writing a superscript $(0)$ for the $dx^{-\dot a}=0$ zero-form part, the two antifield shifts~\eqref{eq-B-2} generated by $\Psi$ and $\Psi'$ relate $\beta^{(0)i}$ and $b_A^{(0)}$ to the original physical fields and antifields by
+\begin{equation}\label{eq-B-11}
+\begin{aligned}
+\beta^{(0)i}
+&=\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}
++\frac{\delta_L(\Psi+\Psi')}{\delta\bar{\mathcal F}_i},\\
+b_A^{(0)}
+&=\chg{\frac i2}\left(
+\lambda_{A,\mathrm{old}}^{\ddagger-}
++\frac{\delta_L(\Psi+\Psi')}{\delta\lambda_-^A}\right).
+\end{aligned}
+\end{equation}
+For canonical matter and quadratic gauge kinetic terms, the combined generator is
+\begin{equation}\label{eq-B-12}
+\begin{aligned}
+\Psi+\Psi'=\int d^4x\,\Big[
+&-\frac1{\sqrt2}\phi^i\nabla_{+\dot a}\bar\psi_i^{\dot a}
++\chg{\bar\phi_j}(t_A)^j{}_i\phi^i\lambda_+^A\\
+&-\frac i{\sqrt2}\bar{\mathcal F}_i\psi_+^i
+-\frac i{\sqrt2}\psi_+^i\frac{\partial W(\phi,0)}{\partial\phi^i}\\
+&+\frac i{\chg{2g^2}}\delta_{AB}f_{++}^A\lambda_-^B
+-\frac1{\chg{2g^2}}\delta_{AB}(D^A+if_{+-}^A)\lambda_+^B\Big],
+\end{aligned}
+\end{equation}
+which yields
+\begin{equation}\label{eq-B-13}
+\beta^{(0)i}
+=\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}
+-\frac i{\sqrt2}\psi_+^i,\qquad
+ b_A^{(0)}
+=\chg{-\frac1{4g^2}}\delta_{AB}f_{++}^B
+\chg{+\frac i2}\lambda_{A,\mathrm{old}}^{\ddagger-}.
+\end{equation}
+Combining~\eqref{eq-B-7} and~\eqref{eq-B-13} gives the full component dictionary.
+
+\rthm{Proposition}{b-00159}{Component dictionary} \emph{For canonical matter and quadratic gauge kinetic terms, the Dolbeault fields and the untwisted antichiral field-strength form $\bar W_{\dot a}^A|_{\theta=0,\bar\theta=dx^-/4}$ expand in physical components as}
+\begin{equation}\label{eq-field-form-dictionary}
+\begin{aligned}
+c^A={}&c_{\mathrm{gh}}^A\chg{+\frac12dx^-_{\dot a}A_-^{A\dot a}}
+ \chg{-}\frac i4dx^{-\dot+}\wedge dx^{-\dot-}\lambda_-^A,\\
+\gamma_i={}&\bar\phi_i-\frac1{2\sqrt2}dx^-_{\dot a}\bar\psi_i^{\dot a}
+ +\frac18dx^{-\dot+}\wedge dx^{-\dot-}\bar{\mathcal F}_i,\\
+\beta^i={}&\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}
+ -\frac i{\sqrt2}\psi_+^i
+ +\frac1{2\sqrt2}dx^-_{\dot a}\bar\psi^{\ddagger\dot a i}
+ +\frac18dx^{-\dot+}\wedge dx^{-\dot-}\bar\phi^{\ddagger i},\\
+b_A={}&\chg{-\frac1{4g^2}}\delta_{AB}f_{++}^B
+ \chg{+\frac i2}\lambda_{A,\mathrm{old}}^{\ddagger-}
+ \chg{-\frac14dx^-_{\dot a}A_A^{\ddagger-\dot a}}
+ +\frac18dx^{-\dot+}\wedge dx^{-\dot-}c_{\mathrm{gh},A}^\ddagger,\\
+\left.\bar W_{\dot a}^A\right|_{\substack{\theta=0\\
+ \bar\theta^{\dot b}=dx^{-\dot b}/4}}={}&\bar\lambda_{\dot a}^A+\frac i4dx^-_{\dot a}D^A
+ +\frac18dx^{-\dot b}\epsilon^{de}
+ \sigma^\mu_{d\dot a}\sigma^\nu_{e\dot b}f_{\mu\nu}^A
+ -\frac i8dx^{-\dot+}\wedge dx^{-\dot-}
+ \nabla^d{}_{\dot a}\lambda_d^A.
+\end{aligned}
+\end{equation}
+
+Upon restricting $\bar W_{\dot a}^A|_{\theta=0,\bar\theta=dx^-/4}$ to $\mathcal T=0$ via Table~\ref{b-00904} (setting $\chg{A_{+\dot a}^A}=0$, $\bar\lambda_{\dot a}^A=\chg{-}\tfrac12\partial_{+\dot a}c_{\mathrm{gh}}^A$, $\lambda_+^A=0$, and $D^A=if_{+-}^A=\tfrac i2\partial_{+\dot b}\chg{A_-^{A\dot b}}$), all surviving components collapse into the holomorphic derivative of $c^A$:
+\begin{equation}\label{footnote-16--eq3.4}
+\begin{aligned}
+w_{\dot a}^A
+:=\left.\bar W_{\dot a}^A\right|_{\substack{\theta=0,\;\bar\theta^{\dot b}=dx^{-\dot b}/4\\\mathcal T=0}}
+&=\chg{-}\frac12\partial_{+\dot a}c_{\mathrm{gh}}^A
+-\frac14dx^-_{\dot b}\partial_{+\dot a}\chg{A_-^{A\dot b}}
++\frac i8dx^{-\dot+}\wedge dx^{-\dot-}
+ \partial_{+\dot a}\lambda_-^A\\
+&=\chg{-}\frac12\partial_{+\dot a}c^A
+=\chg{\frac{\partial c^A}{\partial x^{+\dot a}}}.
+\end{aligned}
+\end{equation}
+In particular, on zero-forms $[\bar\lambda_{\dot a}^A]=[w_{\dot a}^{A(0)}]=\chg{-}\tfrac12[\partial_{+\dot a}c^{A(0)}]$, and for a constant quadratic gauge kinetic term in $\bar W(\gamma,w)$ (since $c^A$ is odd and $\epsilon^{\dot a\dot b}$ is antisymmetric),
+\begin{equation}\label{b-00931}
+-\frac1{\chg{4g^2}}\delta_{AB}w_{\dot a}^Aw^{B\dot a}
+=-\frac1{\chg{16g^2}}\delta_{AB}(\partial_{+\dot a}c^A)(\partial_+{}^{\dot a}c^B)
+=-\frac1{\chg{16g^2}}\delta_{AB}\partial_{+\dot a}
+  (c^A\partial_+{}^{\dot a}c^B),
+\end{equation}
+which is a holomorphic total derivative and therefore drops out of \chg{$S_{\mathrm{BV}}$}.
+
+\subsection{BV completion of the Chang--Yin letters}\label{bv-completion-of-the-changyin-letters}
+
+For the canonical kinetic terms of~\eqref{eq-B-12}, the physical BPS letters of Chang and Yin~\cite[Section 2]{ChangYin} are $\bar\phi_i$, $\psi_+^i$, $f_{++}^A$, and $\bar\lambda_{\dot a}^A$, modulo the auxiliary $\bar{\mathcal F}$ and gaugino $\lambda^-$ equations of motion:
+\begin{equation}\label{eq-CY-component-equations}
+\mathcal F^i+\frac{\partial\bar W(\bar\phi,0)}{\partial\bar\phi_i}=0,
+\qquad
+\nabla_{+\dot a}\bar\lambda^{A\dot a}
+-\sqrt2\chg{g^2}\delta^{AB}\bar\phi_j(t_B)^j{}_i\psi_+^i=0.
+\end{equation}
+Within the BV complex, the original antifields implement these equations via
+\begin{equation}\label{eq-CY-antifield-equations}
+\begin{aligned}
+(S_{\mathrm{BV}},\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i})
+&=\chg{-i}c_{\mathrm{gh}}^A(t_A)^i{}_j\bar{\mathcal F}_{\mathrm{old}}^{\ddagger j}
+-\mathcal F^i-\frac{\partial\bar W(\bar\phi,0)}{\partial\bar\phi_i},\\
+(S_{\mathrm{BV}},\lambda_{A,\mathrm{old}}^{\ddagger-})
+&=\chg{C^B{}_{AC}}c_{\mathrm{gh}}^C\lambda_{B,\mathrm{old}}^{\ddagger-}
++\chg{\frac{i}{g^2}}\delta_{AB}\nabla_{+\dot a}\bar\lambda^{B\dot a}
+\chg{-i\sqrt2}\bar\phi_j(t_A)^j{}_i
+ \left(\psi_+^i+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}\right).
+\end{aligned}
+\end{equation}
+The BV-completed fermion and self-dual curvature are precisely the zero-form fields~\eqref{eq-B-13}:
+\begin{equation}\label{eq-CY-completed-letters}
+\psi_+^i+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}
+=i\sqrt2\beta^{(0)i},\qquad
+f_{++}^A-2i\chg{g^2}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-}
+=\chg{-4g^2}\delta^{AB}b_B^{(0)}.
+\end{equation}
+Combining $Q_-\psi_+^i=i\sqrt2\mathcal F^i$ and $Q_-f_{++}^A=-2\nabla_{+\dot a}\bar\lambda^{A\dot a}$ with~\eqref{eq-CY-antifield-equations} cancels both $\mathcal F^i$ and $\nabla_{+\dot a}\bar\lambda^{A\dot a}$ identically, keeping the retained complex $\mathcal S$ closed under $(S_{\mathrm{BV}},\,\cdot\,)$:
+\begin{equation}\label{eq-CY-completion-images}
+\begin{aligned}
+(S_{\mathrm{BV}},
+ \psi_+^i+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i})
+&=\chg{-i}c_{\mathrm{gh}}^A(t_A)^i{}_j\left(\psi_+^j+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger j}\right)
+-i\sqrt2\frac{\partial\bar W(\bar\phi,0)}{\partial\bar\phi_i},\\
+(S_{\mathrm{BV}},f_{++}^A-2i\chg{g^2}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-})
+&=-4\chg{g^2}\delta^{AB}C^C{}_{BD}c_{\mathrm{gh}}^Db_C^{(0)}
+-4i\chg{g^2}\delta^{AB}\bar\phi_j(t_B)^j{}_i\beta^{(0)i}.
+\end{aligned}
+\end{equation}
+
+At an insertion point $x=0$, physical operators are gauge-invariant polynomials independent of the undifferentiated ghost $c^{A(0)}(0)=c_{\mathrm{gh}}^A(0)$. Writing $\longleftrightarrow$ for the image under the $\mathcal T=0$ contraction~\eqref{eq-T-representative} followed by projection onto zero-forms and their holomorphic derivatives (with parentheses denoting weight-one symmetrization of dotted indices, $n\ge0$), the complete letter dictionary is
+\begin{equation}\label{eq-B-14}
+\begin{aligned}
+\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_n)}\bar\phi_i
+&\longleftrightarrow
+\partial_{+\dot a_1}\cdots\partial_{+\dot a_n}\gamma_i^{(0)},\\
+\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_n)}
+\left(\psi_+^i+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}\right)
+&\longleftrightarrow
+ i\sqrt2\partial_{+\dot a_1}\cdots\partial_{+\dot a_n}\beta^{(0)i},\\
+\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_n)}
+\left(f_{++}^A-2i\chg{g^2}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-}\right)
+&\longleftrightarrow
+ \chg{-4g^2}\delta^{AB}\partial_{+\dot a_1}\cdots\partial_{+\dot a_n}b_B^{(0)},\\
+\chg{-}2\nabla_{+(\dot a_1}\cdots\nabla_{+\dot a_n}\bar\lambda_{\dot a_0)}^A
+&\longleftrightarrow
+\partial_{+\dot a_0}\cdots\partial_{+\dot a_n}c^{A(0)}.
+\end{aligned}
+\end{equation}
+
+\begin{proofbox}
+\textbf{Derivation of unsymmetrized covariant-derivative transfers.} Ordered covariant derivatives decompose into symmetrized derivatives plus $f_{++}^A$ curvature commutators, which require BV completion by $\lambda_{B,\mathrm{old}}^{\ddagger-}$ to lie in $\mathcal S$. Using $\nabla_{+\dot a}\bar\phi_i=\partial_{+\dot a}\bar\phi_i+\chg{iA_{+\dot a}^A}(t_A)^j{}_i\bar\phi_j$, we compute
+\begin{equation}\label{eq-ordered-scalar-variation}
+\begin{aligned}
+(S_{\mathrm{BV}},\nabla_{+\dot a}\nabla_+{}^{\dot b}\bar\phi_i)
+={}&\chg{i}c_{\mathrm{gh}}^A(t_A)^j{}_i\nabla_{+\dot a}\nabla_+{}^{\dot b}\bar\phi_j\\
+&\chg{-2i}\Big[
+ \frac12\left(\nabla_{+\dot a}\bar\lambda^{A\dot b}
+ +\nabla_+{}^{\dot b}\bar\lambda_{\dot a}^A\right)\bar\phi_j
+ +\bar\lambda_{\dot a}^A\nabla_+{}^{\dot b}\bar\phi_j
+ +\bar\lambda^{A\dot b}\nabla_{+\dot a}\bar\phi_j
+ \Big](t_A)^j{}_i\\
+&\chg{-i}\delta_{\dot a}{}^{\dot b}
+ (\nabla_{+\dot c}\bar\lambda^{A\dot c})
+ (t_A)^j{}_i\bar\phi_j,
+\end{aligned}
+\end{equation}
+whose gaugino-divergence term cancels against the variation of $\chg{g^2}\delta_{\dot a}{}^{\dot b}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-}(t_A)^j{}_i\bar\phi_j$:
+\begin{equation}\label{eq-ordered-scalar-complement}
+\begin{aligned}
+&\left(S_{\mathrm{BV}},
+\chg{g^2}\delta_{\dot a}{}^{\dot b}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-}
+ (t_A)^j{}_i\bar\phi_j\right)
+=\chg{i}g^2\delta_{\dot a}{}^{\dot b}\delta^{AB}c_{\mathrm{gh}}^C
+\lambda_{B,\mathrm{old}}^{\ddagger-}(t_C)^j{}_i(t_A)^k{}_j\bar\phi_k\\
+&\qquad+\chg{i}\delta_{\dot a}{}^{\dot b}
+ (\nabla_{+\dot c}\bar\lambda^{A\dot c})(t_A)^j{}_i\bar\phi_j
+-i\sqrt2g^2\delta_{\dot a}{}^{\dot b}\delta^{AB}
+ \bar\phi_k(t_B)^k{}_\ell
+ \left(\psi_+^\ell+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger\ell}\right)
+ (t_A)^j{}_i\bar\phi_j.
+\end{aligned}
+\end{equation}
+Adding the two gives the transferred representative
+\begin{equation}\label{eq-B-16}
+\begin{aligned}
+&\nabla_{+\dot a}\nabla_+{}^{\dot b}\bar\phi_i
++\chg{g^2}\delta_{\dot a}{}^{\dot b}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-}
+ (t_A)^j{}_i\bar\phi_j\\
+&\quad=\frac12\left(\nabla_{+\dot a}\nabla_+{}^{\dot b}
++\nabla_+{}^{\dot b}\nabla_{+\dot a}\right)\bar\phi_i
++\frac{\chg{i}}{2}\delta_{\dot a}{}^{\dot b}
+ \left(f_{++}^A-2i\chg{g^2}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-}\right)
+ (t_A)^j{}_i\bar\phi_j\\
+&\quad\longleftrightarrow
+\partial_{+\dot a}\partial_+{}^{\dot b}\gamma_i^{(0)}
+\chg{-2ig^2}\delta_{\dot a}{}^{\dot b}\delta^{AB}b_B^{(0)}
+ (t_A)^j{}_i\gamma_j^{(0)}.
+\end{aligned}
+\end{equation}
+Likewise, for the antisymmetric derivative of the gaugino~\cite[Eq.~(2.4)]{ChangYin}, equation~\eqref{eq-CY-antifield-equations} supplies the explicit BV coboundary
+\begin{equation}\label{eq-B-17}
+\begin{aligned}
+&\nabla_{+\dot a}\bar\lambda^{A\dot b}
+\chg{-\frac{ig^2}{2}}\delta_{\dot a}{}^{\dot b}\delta^{AB}
+ C^C{}_{BD}c_{\mathrm{gh}}^D\lambda_{C,\mathrm{old}}^{\ddagger-}\\
+&\quad-\left[\frac12\left(\nabla_{+\dot a}\bar\lambda^{A\dot b}
++\nabla_+{}^{\dot b}\bar\lambda_{\dot a}^A\right)
++\frac{\chg{g^2}}{\sqrt2}\delta_{\dot a}{}^{\dot b}\delta^{AB}
+ \bar\phi_j(t_B)^j{}_i
+ \left(\psi_+^i+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}\right)\right]\\
+&=\left(S_{\mathrm{BV}},
+ -\frac{i\chg{g^2}}2\delta_{\dot a}{}^{\dot b}\delta^{AB}\lambda_{B,\mathrm{old}}^{\ddagger-}\right),
+\end{aligned}
+\end{equation}
+so the bracketed representative transfers to
+\begin{equation}\label{eq-CY-gaugino-transferred}
+\begin{aligned}
+&\frac12\left(\nabla_{+\dot a}\bar\lambda^{A\dot b}
++\nabla_+{}^{\dot b}\bar\lambda_{\dot a}^A\right)
++\frac{\chg{g^2}}{\sqrt2}\delta_{\dot a}{}^{\dot b}\delta^{AB}
+\bar\phi_j(t_B)^j{}_i
+\left(\psi_+^i+i\sqrt2\bar{\mathcal F}_{\mathrm{old}}^{\ddagger i}\right)\\
+&\qquad\longleftrightarrow
+\chg{-}\frac12\partial_{+\dot a}\partial_+{}^{\dot b}c^{A(0)}
++i\chg{g^2}\delta_{\dot a}{}^{\dot b}\delta^{AB}(t_B)^j{}_i
+\gamma_j^{(0)}\beta^{(0)i}.\quad\qedsymbol
+\end{aligned}
+\end{equation}
+\end{proofbox}
+
+On the four zero-form fields (suppressing the superscript $(0)$ from here on), the induced classical differential $Q_0$ acts by
+\begin{equation}\label{eq-B-15}
+\begin{aligned}
+Q_0c^A&=\chg{\frac12}C^A{}_{BC}c^Bc^C,
+&Q_0\gamma_i&=\chg{i\gamma_j(t_A)^j{}_ic^A},\\
+Q_0\beta^i&=\chg{-ic^A(t_A)^i{}_j\beta^j}
+-\frac{\partial\bar W(\gamma,0)}{\partial\gamma_i},
+&Q_0b_A&=\chg{b_BC^B{}_{AC}c^C+i\gamma_j(t_A)^j{}_i\beta^i},
+\end{aligned}
+\end{equation}
+extended to arbitrary holomorphic derivatives via $[Q_0,\partial_{+\dot a}]=0$.
+
+\subsection{Holomorphic local operators}\label{dolbeault-contraction-and-wick-derivatives}
+
+The free differential of \chg{$S_{\mathrm{BV}}$} is $Q_{\mathrm{BV}}=\bar\partial$~\eqref{eq-BV-free-action}. Passing to $\bar\partial$-cohomology on local operators---one step prior to $\mathrm{BPS}_{\hbar^0}=H(Q_0)$ in the homotopy-transfer sequence of Section~\ref{sec-homotopy-transfer}---eliminates all antiholomorphic derivatives $\partial_{-\dot a}$ and form differentials $dx^{-\dot a}$ from the jet algebra at the insertion point.
+
+Viewing local jets at the origin as polynomial differential forms in $(x^{+\dot a},x^{-\dot a},dx^{-\dot a})$, let $\iota$ include the purely holomorphic zero-form polynomials, $\pi$ project onto $x^{-\dot a}=dx^{-\dot a}=0$, and $\iota_{-\dot a}$ contract with $\partial/\partial x^{-\dot a}$. By Cartan's magic formula, the operator $N$ counting total degree in $(x^{-\dot a},dx^{-\dot a})$ is $\bar\partial$-exact:
+\begin{equation}\label{eq-B-20}
+\begin{gathered}
+\{\bar\partial,\iota_{-\dot a}\}=\frac{\partial}{\partial x^{-\dot a}},
+\qquad
+N=\{\bar\partial,\iota_{x^{-\dot a}\partial/\partial x^{-\dot a}}\}
+=x^{-\dot a}\frac{\partial}{\partial x^{-\dot a}}
++dx^{-\dot a}\iota_{-\dot a},\\
+\pi X=X\big|_{x^{-\dot a}=dx^{-\dot a}=0},
+\qquad
+h_{\bar\partial}=\begin{cases}
+\iota_{x^{-\dot a}\partial/\partial x^{-\dot a}}N^{-1},&N>0,\\
+0,&N=0,
+\end{cases}\\
+\bar\partial h_{\bar\partial}+h_{\bar\partial}\bar\partial=1-\iota\pi,
+\qquad h_{\bar\partial}^2=h_{\bar\partial}\iota=\pi h_{\bar\partial}=0.
+\end{gathered}
+\end{equation}
+Thus $H(\bar\partial)$ consists precisely of polynomials in the zero-form letters and their holomorphic derivatives $\partial_{+\dot a}$, and for any $\bar\partial$-closed surviving output field $X$, spacetime translation projects onto purely holomorphic Taylor shifts:
+\begin{equation}\label{eq-B-21}
+\pi X(x_v+x)
+=\pi\exp\!\left(x_v^{+\dot a}\frac{\partial}{\partial x^{+\dot a}}
++x_v^{-\dot a}\frac{\partial}{\partial x^{-\dot a}}\right)X(x)
+=\exp\!\left(x_v^{+\dot a}\frac{\partial}{\partial x^{+\dot a}}\right)\pi X(x).
+\end{equation}
+
+\subsection{Perturbative quantization and scale transport}\label{sec-brackets}\label{sec-setup}
+
+Following~\cite{Costello,CostelloBV,Wang,semichiral,operatope,higher,BK}, we now quantize the \chg{Euclidean BV} action \chg{$S_{\mathrm{BV}}=S_{\mathrm{free}}+I$} on $\mathbb C^2$ using heat-kernel regularization; Appendix~\ref{app-twist-cohomology} relates the resulting complex to the quantum supercharge on physical local operators.
+
+\paragraph{BV pairing, $\bar\partial^*$ gauge fixing, and propagator.}
+Let $e=(c,b,\gamma,\beta)$ denote the collective Dolbeault BV fields on $E$. The odd symplectic pairing $\omega_E$ pairs $b_A$ with $c^A$ and $\beta^i$ with $\gamma_i$ under \chg{$-\int_{\mathbb C^2}\Omega\wedge[\cdot]_{(0,2)}$} \chg{(matching $d^4x_E=-\tfrac18\Omega\wedge dx^{-\dot+}\wedge dx^{-\dot-}$~\eqref{b-00919})}, so that
+\begin{equation}\label{eq-C-quadratic-action}
+S_{\mathrm{free}}(e)
+=\frac12\omega_E(e,Q_{\mathrm{BV}}e)
+=\chg{-}\int_{\mathbb C^2}\Omega\wedge
+\bigl[b_A\bar\partial c^A
++(\bar\partial\gamma_i)\beta^i\bigr]_{(0,2)},
+\qquad (S_{\mathrm{free}},\,\cdot\,)=Q_{\mathrm{BV}}=\bar\partial,
+\end{equation}
+in the \chg{Euclidean $e^{-S_{\mathrm{BV}}/\hbar}$ convention\footnote{References~\cite{Costello,CostelloBV} write the path-integral weight as $e^{S/\hbar}$, identifying their action functional with $-S_{\mathrm{BV}}$.}}. The inverse pairing \chg{$\omega_E^{-1}=-[K_0(x_v,x_w)]_\Omega\,\Delta_{vw}$} factors into the $(0,2)$-form Dirac distribution satisfying $\int_{\mathbb C^2}\Omega_{x_v}\wedge[K_0(x_v,x_w)]_\Omega\,f(x_v)=f(x_w)$ and the field-space contraction
+\begin{equation}\label{eq-A-20}
+\Delta_{vw}=
+\frac{\partial_L}{\partial b_{A,v}}
+\frac{\partial_L}{\partial c_w^A}
++\frac{\partial_L}{\partial c_v^A}
+\frac{\partial_L}{\partial b_{A,w}}
+-\frac{\partial_L}{\partial\beta_v^i}
+\frac{\partial_L}{\partial\gamma_{i,w}}
+-\frac{\partial_L}{\partial\gamma_{i,v}}
+\frac{\partial_L}{\partial\beta_w^i}.
+\end{equation}
+Here the subscript $\Omega$ on any kernel strips off \chg{$-\Delta_{vw}$ (normalizing against $+\Omega$ as in~\eqref{eq-C-heat-spatial})}; for an odd smoothed kernel $K_t$ we write $\Delta_t=\partial_{K_t}$ for the associated signed BV Laplacian, and for an even propagator $P$ we write $\partial_P$ for unordered-pair Wick contraction.\footnote{In the raw symmetric-tensor convention of~\cite[Sections 6.4 and 10]{CostelloBV}, $\Delta_t=-\partial_{K_t}$; our signed convention writes $\Delta_t=\partial_{K_t}$, leaving $\partial_P$ unchanged.} On a local functional, contracting two fields at the same point via $\Delta=\partial_{K_0}$ hits $K_0(x,x)$ on the diagonal, which heat-kernel regularization resolves.
+
+On flat $\mathbb C^2\cong\mathbb R^4$ with Euclidean metric $\delta_{\mu\nu}$, we choose the degree-$-1$ gauge-fixing operator $Q^{\mathrm{GF}}=\bar\partial^*$ so that $(Q^{\mathrm{GF}})^2=0$, $H=\{\bar\partial,\bar\partial^*\}$ is elliptic, and on nonzero modes $e=Q_{\mathrm{BV}}Q^{\mathrm{GF}}H^{-1}e+Q^{\mathrm{GF}}Q_{\mathrm{BV}}H^{-1}e$ splits $E$ into isotropic subspaces with Lagrangian gauge-fixing subspace $\mathcal L=\operatorname{im}\bar\partial^*$:
+\begin{equation}\label{eq-dbar-star}
+\begin{aligned}
+Q^{\mathrm{GF}}=\bar\partial^*
+&=-2\,\epsilon^{\dot a\dot b}\,\iota_{-\dot a}
+\frac{\partial}{\partial x^{+\dot b}},\\
+H=\{\bar\partial,\bar\partial^*\}
+&=-2\,\epsilon^{\dot a\dot b}
+\frac{\partial}{\partial x^{-\dot a}}
+\frac{\partial}{\partial x^{+\dot b}}
+=-\frac12\delta^{\mu\nu}
+\frac{\partial}{\partial x_E^\mu}
+\frac{\partial}{\partial x_E^\nu}.
+\end{aligned}
+\end{equation}
+With Schwinger proper-time cutoffs $0<\varepsilon<L$ ($\varepsilon=\Lambda_{\mathrm{UV}}^{-2}$, where $\sqrt\varepsilon$ and $\sqrt L$ are the ultraviolet and effective resolution lengths), $H$ has regulated inverse
+\begin{equation}\label{eq-C-proper-time-inverse}
+\int_\varepsilon^L e^{-tH}\,dt
+=H^{-1}(e^{-\varepsilon H}-e^{-LH}),\qquad
+\int_\varepsilon^L e^{-tp_E^2/2}\,dt
+=\frac{2}{p_E^2}\bigl(e^{-\varepsilon p_E^2/2}-e^{-Lp_E^2/2}\bigr)\quad(p_E^2>0).
+\end{equation}
+Smoothing $\omega_E^{-1}$ by $e^{-tH}$ yields the heat kernel $K_t=(e^{-tH}\otimes1)\omega_E^{-1}$. Using the Gaussian Fourier integral $\int_{\mathbb R^4}\frac{d^4p}{(2\pi)^4}e^{ip\cdot x_E-tp_E^2/2}=\frac{e^{-|x_E|^2/(2t)}}{(2\pi t)^2}$ and~\eqref{b-00919}, its $(0,2)$-form kernel and the regulated propagator $P_{\varepsilon,L}$ read~\cite{Costello,Wang}
+\begin{equation}\label{eq-C-heat-spatial}
+[K_t(x_1,x_2)]_\Omega
+=-\frac{e^{-|x_1-x_2|_E^2/(2t)}}{32\pi^2t^2}
+ d(x_1-x_2)^{-\dot+}\wedge d(x_1-x_2)^{-\dot-},
+\qquad\int_{\mathbb C^2}\Omega\wedge[K_t]_\Omega=1,
+\end{equation}
+\begin{equation}\label{eq-C-heat-homotopy}
+\begin{aligned}
+P_{\varepsilon,L}
+&=\int_\varepsilon^L(\bar\partial^*\otimes1)K_t\,dt
+=\bigl(\bar\partial^*H^{-1}(e^{-\varepsilon H}-e^{-LH})\otimes1\bigr)\omega_E^{-1},\\
+(\bar\partial\otimes1+1\otimes\bar\partial)P_{\varepsilon,L}
+&=-\int_\varepsilon^L\partial_tK_t\,dt
+=K_\varepsilon-K_L.
+\end{aligned}
+\end{equation}
+Concretely, in terms of free gauge-fixed two-point contractions~\eqref{eq-A-20} on zero-form fields, $[P_{\varepsilon,L}]_\Omega$ is the regulated propagator and~\eqref{eq-C-heat-homotopy} is its $\bar\partial$ Green identity:
+\begin{equation}\label{eq-C-free-two-point}
+\begin{aligned}
+\bigl\langle c^A(x_1)\,b_B(x_2)\bigr\rangle_{\varepsilon,L}
+&=\chg{-}\hbar\,\delta_B{}^A\,[P_{\varepsilon,L}(x_1,x_2)]_\Omega,\\
+\bigl\langle\gamma_i(x_1)\,\beta^j(x_2)\bigr\rangle_{\varepsilon,L}
+&=\chg{+}\hbar\,\delta_i{}^j\,[P_{\varepsilon,L}(x_1,x_2)]_\Omega,\\
+(\bar\partial_{x_1}+\bar\partial_{x_2})\bigl\langle c^A(x_1)\,b_B(x_2)\bigr\rangle_{\varepsilon,L}
+&=\chg{-}\hbar\,\delta_B{}^A\bigl([K_\varepsilon(x_1,x_2)]_\Omega-[K_L(x_1,x_2)]_\Omega\bigr)\\
+&\xrightarrow{\;\varepsilon\downarrow0,\,L\to\infty\;}
+\chg{-}\hbar\,\delta_B{}^A\,[K_0(x_1,x_2)]_\Omega.
+\end{aligned}
+\end{equation}
+Here $[P_{\varepsilon,L}]_\Omega$ has antiholomorphic form degree $1$ and approaches the Bochner--Martinelli kernel $[P_{0,\infty}]_\Omega$ as $\varepsilon\downarrow0,L\to\infty$, which satisfies $\bar\partial[P_{0,\infty}(x_1,x_2)]_\Omega=0$ away from the diagonal ($x_1\ne x_2$) and obeys the distributional contact identity~\cite{Wang}
+\begin{equation}\label{eq-C-contact-boundary}
+(\bar\partial\otimes1+1\otimes\bar\partial)P_{0,\infty}=K_0,
+\end{equation}
+whereas $[K_t]_\Omega$ has antiholomorphic form degree $2$.
+
+\paragraph{Comparison with the formal unregularized path integral and Ward identity.}
+Before imposing cutoffs, it is instructive to recall the formal path-integral identities that our regulated formulas refine. Generating unordered Wick contractions by $e^{\hbar\partial_P}=\sum_{m\ge0}\frac{\hbar^m}{m!}\partial_P^m$ (where each edge contributes $\hbar P$ and each interaction vertex contributes \chg{$-I/\hbar=\tfrac1\hbar\int_{\mathbb C^2}\Omega\wedge[\mathcal I]_{(0,2)}$}), the finite-dimensional Gaussian integral on nonzero modes~\cite[Section 6.6]{CostelloBV} gives the formal unregularized correspondence
+\begin{equation}\label{eq-C-Gaussian-Wick}
+\frac{\displaystyle\int_{\mathcal L}\mathcal O(e)\,
+ e^{\chg{-}(S_{\mathrm{free}}(e)+I(e))/\hbar}\,\mathcal D e}
+ {\displaystyle\int_{\mathcal L}e^{\chg{-}S_{\mathrm{free}}(e)/\hbar}\,\mathcal D e}
+=\left.e^{\hbar\partial_{P_{0,\infty}}}
+ \bigl(\mathcal O\,e^{\chg{-}I/\hbar}\bigr)\right|_{e=0},
+\qquad
+P_{0,\infty}=\bigl(Q^{\mathrm{GF}}H^{-1}\otimes1\bigr)\omega_E^{-1},
+\end{equation}
+where leaving $e$ unevaluated retains external legs, and dividing by the $\mathcal O=1$ partition function removes vacuum bubbles. Writing \chg{$S_{\mathrm{BV}}=S_{\mathrm{free}}+I$}, the formal BV Laplacian $\Delta=\partial_{K_0}$ satisfies
+\begin{equation}\label{eq-C-formal-QME}
+\hbar^2\Delta e^{\chg{-S_{\mathrm{BV}}}/\hbar}
+=\left[\frac12(\chg{S_{\mathrm{BV}}},\chg{S_{\mathrm{BV}}})\chg{-}\hbar\Delta \chg{S_{\mathrm{BV}}}\right]e^{\chg{-S_{\mathrm{BV}}}/\hbar},\qquad
+\int_{\mathcal L}\Delta\bigl(\mathcal O e^{\chg{-S_{\mathrm{BV}}}/\hbar}\bigr)\,\mathcal D e=0,
+\end{equation}
+where the second identity is the formal BV Stokes theorem on the Lagrangian subspace $\mathcal L$. Expanding \chg{$-\hbar\Delta(\mathcal O e^{-S_{\mathrm{BV}}/\hbar})$} yields the formal Ward identity with a possible anomaly insertion:
+\begin{equation}\label{eq-C-naive}
+\begin{aligned}
+0&=\chg{-}\hbar\int_{\mathcal L}\Delta\bigl(\mathcal O e^{\chg{-S_{\mathrm{BV}}}/\hbar}\bigr)\,\mathcal D e\\
+&=\int_{\mathcal L}\left[
+ (\chg{S_{\mathrm{BV}}},\mathcal O)\chg{-}\hbar\Delta\mathcal O
+ \chg{-}\underbrace{\frac1\hbar\left(\frac12(\chg{S_{\mathrm{BV}}},\chg{S_{\mathrm{BV}}})\chg{-}\hbar\Delta \chg{S_{\mathrm{BV}}}\right)\mathcal O}_{\text{QME-defect insertion}}
+\right]e^{\chg{-S_{\mathrm{BV}}}/\hbar}\,\mathcal D e.
+\end{aligned}
+\end{equation}
+When \chg{$S_{\mathrm{BV}}$} formally satisfies the quantum master equation $\frac12(\chg{S_{\mathrm{BV}}},\chg{S_{\mathrm{BV}}})\chg{-}\hbar\Delta \chg{S_{\mathrm{BV}}}=0$, the QME-defect term drops out and~\eqref{eq-C-naive} becomes the standard Slavnov--Taylor / BRST Ward identity, stating that quantum BV-exact insertions decouple:
+\begin{equation}\label{eq-C-formal-Ward}
+\frac{\displaystyle\int_{\mathcal L}
+ \bigl[(\chg{S_{\mathrm{BV}}},\mathcal O)\chg{-}\hbar\Delta\mathcal O\bigr]e^{\chg{-S_{\mathrm{BV}}}/\hbar}\,\mathcal D e}
+ {\displaystyle\int_{\mathcal L}e^{\chg{-S_{\mathrm{BV}}}/\hbar}\,\mathcal D e}
+=\frac{\displaystyle\chg{-}\hbar\int_{\mathcal L}
+ \Delta\bigl(\mathcal O e^{\chg{-S_{\mathrm{BV}}}/\hbar}\bigr)\,\mathcal D e}
+ {\displaystyle\int_{\mathcal L}e^{\chg{-S_{\mathrm{BV}}}/\hbar}\,\mathcal D e}=0.
+\end{equation}
+In continuum field theory, however,~\eqref{eq-C-Gaussian-Wick}--\eqref{eq-C-formal-Ward} are singular as written: $\Delta=\partial_{K_0}$ evaluates $K_0(x,x)$ at coincident points, and even in the holomorphic twist---where loop integrals of $[P_{0,\infty}]_\Omega$ are UV finite---acting with $Q_{\mathrm{BV}}=\bar\partial$ on products of propagators hits the contact distribution $K_0$ along collision diagonals~\eqref{eq-C-free-two-point}. Keeping $\varepsilon>0$ replaces the ill-defined diagonal operator $\Delta$ and the singular collision boundaries by smooth heat-kernel insertions at $t_e=\varepsilon$, revealing finite anomalous operator corrections $(Q_1,Q_2,\ldots)$ that are invisible to naive formal manipulation.
+
+\paragraph{Regularized effective action, quantum BV differential, and scale transport.}
+Replacing $P_{0,\infty}$ in~\eqref{eq-C-Gaussian-Wick} by $P_{\varepsilon,L}$ separates the UV limit $\varepsilon\downarrow0$ at fixed resolution $\sqrt L$ from the IR integration $L\to\infty$ over the remaining covariance $P_{L,\infty}$: for local cutoff functionals $I(\varepsilon),\mathcal O(\varepsilon)$ (including any counterterms), the regularized vacuum-normalized correlator is
+\begin{equation}\label{eq-C-cutoff-correlator}
+\langle\mathcal O\rangle
+=\lim_{L\to\infty}\lim_{\varepsilon\downarrow0}
+\frac{\left.e^{\hbar\partial_{P_{\varepsilon,L}}}
+ \bigl(\mathcal O(\varepsilon)e^{\chg{-}I(\varepsilon)/\hbar}\bigr)\right|_{e=0}}
+ {\left.e^{\hbar\partial_{P_{\varepsilon,L}}}
+ e^{\chg{-}I(\varepsilon)/\hbar}\right|_{e=0}}.
+\end{equation}
+Stopping at a finite scale $L>0$ and retaining uncontracted fields as arguments defines Costello's effective interaction $I[L]$ and effective operator insertion $\mathcal O[L]$~\cite{CostelloBV}:
+\begin{equation}\label{eq-C-local-to-effective}
+e^{\chg{-}I[L]/\hbar}
+=\lim_{\varepsilon\downarrow0}
+ e^{\hbar\partial_{P_{\varepsilon,L}}}e^{\chg{-}I(\varepsilon)/\hbar},\qquad
+\mathcal O[L]e^{\chg{-}I[L]/\hbar}
+=\lim_{\varepsilon\downarrow0}
+ e^{\hbar\partial_{P_{\varepsilon,L}}}
+ \bigl(\mathcal O(\varepsilon)e^{\chg{-}I(\varepsilon)/\hbar}\bigr).
+\end{equation}
+From~\eqref{eq-C-heat-homotopy}, the contraction operators intertwine $Q_{\mathrm{BV}}$ with the smoothed BV Laplacians $\Delta_t=\partial_{K_t}$ (whose associated smeared antibracket is $(\,\cdot\,,\,\cdot\,)_t$):
+\begin{equation}\label{eq-C-finite-scale-intertwine}
+[Q_{\mathrm{BV}},\partial_{P_{\varepsilon,L}}]
+=\chg{-}(\Delta_\varepsilon-\Delta_L),\qquad
+(Q_{\mathrm{BV}}\chg{-}\hbar\Delta_L)e^{\hbar\partial_{P_{\varepsilon,L}}}
+=e^{\hbar\partial_{P_{\varepsilon,L}}}
+ (Q_{\mathrm{BV}}\chg{-}\hbar\Delta_\varepsilon).
+\end{equation}
+The regularized QME demands $(Q_{\mathrm{BV}}\chg{-}\hbar\Delta_L)e^{\chg{-}I[L]/\hbar}=0$ after the $\varepsilon\downarrow0$ limit (a bare $I(\varepsilon)$ need not solve the cutoff QME at finite $\varepsilon$):
+\begin{equation}\label{eq-C-regularized-QME}
+\begin{aligned}
+&Q_{\mathrm{BV}}I[L]+\frac12(I[L],I[L])_L\chg{-}\hbar\Delta_LI[L]\\
+&\qquad=\lim_{\varepsilon\downarrow0}e^{\chg{+}I[L]/\hbar}e^{\hbar\partial_{P_{\varepsilon,L}}}
+\left[\left(Q_{\mathrm{BV}}I(\varepsilon)+\frac12(I(\varepsilon),I(\varepsilon))_\varepsilon\chg{-}\hbar\Delta_\varepsilon I(\varepsilon)\right)e^{\chg{-}I(\varepsilon)/\hbar}\right]=0.
+\end{aligned}
+\end{equation}
+When~\eqref{eq-C-regularized-QME} holds, the scale-$L$ quantum BV differential $\mathbf Q_L$ acting on effective insertions,
+\begin{equation}\label{eq-C-effective-charge}
+\mathbf Q_L\mathcal O[L]
+=e^{\chg{+}I[L]/\hbar}(Q_{\mathrm{BV}}\chg{-}\hbar\Delta_L)\bigl(\mathcal O[L]e^{\chg{-}I[L]/\hbar}\bigr)
+=Q_{\mathrm{BV}}\mathcal O[L]+(I[L],\mathcal O[L])_L\chg{-}\hbar\Delta_L\mathcal O[L],
+\end{equation}
+satisfies $\mathbf Q_L^2=0$, $\mathbf Q_L1=0$, and $\mathbf Q_L(FG)=(\mathbf Q_LF)G+(-1)^{|F|}F\mathbf Q_LG\chg{-}\hbar(-1)^{|F|}(F,G)_L$, and is related to the UV cutoff by~\eqref{eq-C-finite-scale-intertwine}:
+\begin{equation}\label{eq-C-regularized-insertion}
+(\mathbf Q_L\mathcal O[L])e^{\chg{-}I[L]/\hbar}
+=\lim_{\varepsilon\downarrow0}
+ e^{\hbar\partial_{P_{\varepsilon,L}}}
+ \left[\left\{\begin{aligned}
+ &Q_{\mathrm{BV}}\mathcal O(\varepsilon)
+ +(I(\varepsilon),\mathcal O(\varepsilon))_\varepsilon
+ \chg{-}\hbar\Delta_\varepsilon\mathcal O(\varepsilon)\\
+ &\chg{-}\frac1\hbar\left(Q_{\mathrm{BV}}I(\varepsilon)
+ +\frac12(I(\varepsilon),I(\varepsilon))_\varepsilon
+ \chg{-}\hbar\Delta_\varepsilon I(\varepsilon)\right)\mathcal O(\varepsilon)
+ \end{aligned}\right\}e^{\chg{-}I(\varepsilon)/\hbar}\right].
+\end{equation}
+Comparing~\eqref{eq-C-regularized-insertion} directly with the formal identity~\eqref{eq-C-naive}, the first line in braces is the regularized BV variation of $\mathcal O(\varepsilon)$, while the second is the scale-$\varepsilon$ QME-defect insertion---which must remain inside the Wick contractions $e^{\hbar\partial_{P_{\varepsilon,L}}}$ with $\mathcal O(\varepsilon)$ even when its standalone expectation vanishes by~\eqref{eq-C-regularized-QME}.
+
+For local insertions $F(\varepsilon),G(\varepsilon)$ supported at distinct points, the Gaussian kernel~\eqref{eq-C-heat-spatial} vanishes exponentially between their supports as $\varepsilon\downarrow0$, giving
+\begin{equation}\label{eq-C-separated-insertions}
+\lim_{\varepsilon\downarrow0}(F(\varepsilon),G(\varepsilon))_\varepsilon=0,
+\end{equation}
+so the local quantum differential acts as a graded derivation on separated operators, while coincident composite insertions retain local contact contractions. Finally, since $P_{L,L''}=P_{L,L'}+P_{L',L''}$ and $(Q_{\mathrm{BV}}\otimes1+1\otimes Q_{\mathrm{BV}})P_{L,L'}=K_L-K_{L'}$ for $0<L<L'<L''$, RG flow $e^{\hbar\partial_{P_{L,L'}}}$ is an invertible chain map identifying the effective complexes across scales:
+\begin{equation}\label{eq-C-RG-transport}
+\begin{aligned}
+e^{\chg{-}I[L']/\hbar}&=e^{\hbar\partial_{P_{L,L'}}}e^{\chg{-}I[L]/\hbar},\\
+\mathcal O[L']e^{\chg{-}I[L']/\hbar}&=e^{\hbar\partial_{P_{L,L'}}}\bigl(\mathcal O[L]e^{\chg{-}I[L]/\hbar}\bigr),\\
+(\mathbf Q_{L'}\mathcal O[L'])e^{\chg{-}I[L']/\hbar}&=e^{\hbar\partial_{P_{L,L'}}}\bigl((\mathbf Q_L\mathcal O[L])e^{\chg{-}I[L]/\hbar}\bigr).
+\end{aligned}
+\end{equation}
+Integrating the remaining long-time modes $P_{L,L'}$ reproduces~\eqref{eq-C-cutoff-correlator} independently of $L$, $\langle\mathcal O\rangle=\lim_{L'\to\infty}\bigl[e^{\hbar\partial_{P_{L,L'}}}(\mathcal O[L]e^{\chg{-}I[L]/\hbar})\bigr|_{e=0}\big/e^{\hbar\partial_{P_{L,L'}}}e^{\chg{-}I[L]/\hbar}\bigr|_{e=0}\bigr]$. Under an infrared prescription where the $K_{L'}$ boundary vanishes after vacuum normalization as $L'\to\infty$ (and $Q_{\mathrm{BV}}|_{e=0}=0$), intertwining $e^{\hbar\partial_{P_{\varepsilon,L'}}}(Q_{\mathrm{BV}}\chg{-}\hbar\Delta_\varepsilon)|_{e=0}=\chg{-}\hbar\Delta_{L'}e^{\hbar\partial_{P_{\varepsilon,L'}}}|_{e=0}$ gives the regularized counterpart of the formal Ward identity~\eqref{eq-C-formal-Ward}: $\langle\mathbf Q_L\mathcal O[L]\rangle=0$.
+
+\subsection{Heat-edge origin and definition of the higher brackets}\label{sec-brackets-origin}
+
+We now specialize~\eqref{eq-C-regularized-insertion} to the holomorphic twist~\eqref{eq-B-10} and a local operator $\mathcal O(0)$ polynomial in the zero-form fields $(c,b,\gamma,\beta)$ and their holomorphic derivatives. By Wang's finiteness theorem~\cite[Theorem 5 and Corollary 4]{Wang}, all holomorphic graph integrals admit finite $\varepsilon\downarrow0$ limits without divergent counterterms, so we set $I(\varepsilon)=I$ and $\mathcal O(\varepsilon)=\mathcal O$. Even without UV divergences, however, applying $\bar\partial$ to $P_{\varepsilon,L}$ produces finite UV collision boundary terms~\cite[Theorem 6]{Wang}.
+
+Writing $P_\varepsilon=P_{\varepsilon,\infty}$ for the local UV analysis (at finite $L$ the smooth $K_L$ face contributes to the nonlocal effective tail in~\eqref{eq-C-effective-charge}, not to the local operator at the origin), we have $Q_{\mathrm{BV}}e^{\hbar\partial_{P_\varepsilon}}=e^{\hbar\partial_{P_\varepsilon}}(Q_{\mathrm{BV}}\chg{-}\hbar\Delta_\varepsilon)$. Crucially, in the braces of~\eqref{eq-C-regularized-insertion}, four terms vanish identically: $Q_{\mathrm{BV}}I=Q_{\mathrm{BV}}\mathcal O=0$ because $I$ and the zero-form jet $\mathcal O$ are $\bar\partial$-closed, and $\Delta_\varepsilon I=\Delta_\varepsilon\mathcal O=0$ because $d(x_1-x_2)^{-\dot+}\wedge d(x_1-x_2)^{-\dot-}$ in~\eqref{eq-C-heat-spatial} vanishes at $x_1=x_2$. Thus~\eqref{eq-C-regularized-insertion} collapses to just two heat-edge contributions~\cite{Costello,semichiral,higher,BK}:
+\begin{equation}\label{eq-C-two-cuts}
+e^{\chg{+}I/\hbar}\bigl(Q_{\mathrm{BV}}\chg{-}\hbar\Delta_\varepsilon\bigr)\bigl(\mathcal O\,e^{\chg{-}I/\hbar}\bigr)
+=\underbrace{(I,\mathcal O)_\varepsilon}_{\substack{\text{action bracketed with }\mathcal O:\\ \text{heat edge between }\mathcal I\text{ and }\mathcal O}}
+\chg{-}\underbrace{\frac1{2\hbar}(I,I)_\varepsilon\,\mathcal O}_{\substack{\text{QME defect at scale }\varepsilon:\\ \text{heat edge between }\mathcal I\text{ and }\mathcal I}}.
+\end{equation}
+On the unnormalized Wick functional $\langle\mathcal O\rangle_\varepsilon=e^{\hbar\partial_{P_\varepsilon}}(\mathcal O e^{\chg{-}I/\hbar})$, this gives the cutoff Ward identity
+\begin{equation}\label{eq-C-Ward}
+Q_{\mathrm{BV}}\,\langle\mathcal O\rangle_\varepsilon
+=e^{\hbar\partial_{P_\varepsilon}}
+\Bigl(\Bigl[(I,\mathcal O)_\varepsilon\chg{-}\frac1{2\hbar}(I,I)_\varepsilon\,\mathcal O\Bigr]e^{\chg{-}I/\hbar}\Bigr),
+\end{equation}
+whose Feynman graphs carry $K_\varepsilon$ on one edge---either an $(\mathcal I,\mathcal O)$ spoke from $(I,\mathcal O)_\varepsilon$ or an $(\mathcal I,\mathcal I)$ internal edge from \chg{$-\frac12(I,I)_\varepsilon$}---and $P_\varepsilon$ on all remaining edges (Figure~\ref{fig-cut-origin})\chg{; expressed in terms of $-I=\int_{\mathbb C^2}\Omega\wedge[\mathcal I]_{(0,2)}$, $[K_\varepsilon]_\Omega$, and the $2n$ remaining propagators $[P_\varepsilon]_\Omega$, the orientation minus signs cancel identically at every loop order}. Equivalently, on the ordered product of propagator $(0,1)$-forms along $e_1,\ldots,e_{|I|}$, the graded Leibniz rule for $\bar\partial$ places $[K_{\varepsilon;e_j}]_\Omega$ on each edge in turn~\cite[\S2.3]{BK}:
+\begin{equation}\label{eq-C-heat-edge-cut}
+\bar\partial\bigwedge_{i=1}^{|I|}[P_{\varepsilon;e_i}]_\Omega
+=\sum_{\substack{j=1,\ldots,|I|\\\mathrm{heat\ edges}}}(-1)^{j-1}
+\left(\bigwedge_{i<j}[P_{\varepsilon;e_i}]_\Omega\right)
+\wedge[K_{\varepsilon;e_j}]_\Omega
+\wedge\left(\bigwedge_{i>j}[P_{\varepsilon;e_i}]_\Omega\right).
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=6pt,draw=black!18,fill=black!3] (-2.75,-1.35) rectangle (12.3,2.75);
+\draw[cutp] (-2.4,2.35)--(-1.5,2.35); \node[anchor=west,font=\scriptsize] at (-1.45,2.35) {propagator $P_\varepsilon$};
+\draw[cutI] (1.3,2.35)--(2.2,2.35); \node[anchor=west,font=\scriptsize] at (2.25,2.35) {heat edge from \chg{$-\tfrac12(I,I)_\varepsilon$}};
+\draw[cutO] (6.3,2.35)--(7.2,2.35); \node[anchor=west,font=\scriptsize] at (7.25,2.35) {heat edge from $(I,\mathcal O)_\varepsilon$};
+\draw[black!18] (-2.5,2.0)--(12.05,2.0);
+\node[anchor=west,font=\small\bfseries] at (-2.55,.5) {one loop};
+\cutone{0.6cm}{cutI}{cutp}{cutp}\node at (2.0,.5) {$-$};
+\cutone{3.4cm}{cutp}{cutO}{cutp}\node at (4.8,.5) {$+$};
+\cutone{6.2cm}{cutp}{cutp}{cutO}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-.15,-.45)--(1.35,-.45) node[midway,below=5pt] {\scriptsize$\chg{-}\tfrac1{2}(I,I)_\varepsilon\,\mathcal O$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (2.65,-.45)--(6.95,-.45) node[midway,below=5pt] {\scriptsize$\chg{-}(I,\mathcal O)_\varepsilon\,I$};
+\begin{scope}[yshift=-4.35cm]
+\draw[rounded corners=6pt,draw=black!18,fill=black!3] (-2.75,-1.35) rectangle (12.3,1.9);
+\node[anchor=west,font=\small\bfseries] at (-2.55,.5) {two loops};
+\cuttwo{0.6cm}{cutI}{cutp}{cutp}{cutp}{cutp}\node at (1.9,.5) {$-$};
+\cuttwo{3.2cm}{cutp}{cutI}{cutp}{cutp}{cutp}\node at (4.5,.5) {$+$};
+\cuttwo{5.8cm}{cutp}{cutp}{cutO}{cutp}{cutp}\node at (7.1,.5) {$-$};
+\cuttwo{8.4cm}{cutp}{cutp}{cutp}{cutO}{cutp}\node at (9.7,.5) {$+$};
+\cuttwo{11.0cm}{cutp}{cutp}{cutp}{cutp}{cutO}
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-.45,-.45)--(4.25,-.45) node[midway,below=5pt] {\scriptsize$\tfrac12(I,I)_\varepsilon\,I\,\mathcal O$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (4.75,-.45)--(12.05,-.45) node[midway,below=5pt] {\scriptsize$\tfrac12(I,\mathcal O)_\varepsilon\,I^2$};
+\end{scope}
+\end{tikzpicture}
+\caption{Origin of the heat edge in $Q_1\mathcal O$ and $Q_2\mathcal O$. Dots are interaction vertices and the square is $\mathcal O$. The heat edge, marked by a cut, carries $K_\varepsilon$: between two interaction vertices (orange) it comes from the defect \chg{$-\frac12(I,I)_\varepsilon$} of the master equation at scale $\varepsilon$, and at $\mathcal O$ (violet) from $(I,\mathcal O)_\varepsilon$. The signs are $(-1)^{j-1}$ for the edge orders $(12,1\mathcal O,2\mathcal O)$ and $(12,23,1\mathcal O,2\mathcal O,3\mathcal O)$.}
+\label{fig-cut-origin}
+\end{figure}
+
+As $\varepsilon\downarrow0$, $K_\varepsilon$ concentrates on the diagonal and forces the connected subgraph containing the heat edge to collapse to a local differential operator~\cite[Theorem 6]{Wang} (much as BRST Ward identities in string theory localize to boundary integrals on worldsheet moduli space~\cite[arXiv version, Section 7.1]{WittenSuperstring}). Pure-interaction clusters give $\{\mathcal I,\ldots,\mathcal I\}$ and cancel when the QME $\lim_{\varepsilon\downarrow0}e^{\hbar\partial_{P_\varepsilon}}((I,I)_\varepsilon e^{\chg{-}I/\hbar})=0$ holds (which reduces at one loop to the triangle gauge anomaly $\operatorname{Tr}_R(t_A\{t_B,t_C\})=0$, Theorem~\ref{b-00465}), while clusters collapsing $n+1$ interaction vertices onto $\mathcal O(0)$ define the higher brackets and the local quantum differential $\mathbf Q\mathcal O$:
+
+\Needspace{8\baselineskip}
+\rthm{Definition}{b-00151}{Brackets and the full quantum differential} Let $\mathcal O_1,\ldots,\mathcal O_k$ be local operators of fermion numbers $|\mathcal O_i|$, with $\mathcal O_k$ placed at the origin. Their higher bracket is
+\begin{equation}\label{eq-A-28}
+\begin{aligned}
+\{\mathcal O_1,\ldots,\mathcal O_k\}
+={}&(-1)^{\sum_{i=1}^{k}(k-i)|\mathcal O_i|}
+\sum_\Gamma\lim_{\varepsilon\downarrow0}
+\sum_{j=1}^{|I|}(-1)^{j-1}
+\int_{(\mathbb C^2)^{k-1}}
+\left(\bigwedge_{v<k}\Omega_v\right)\\
+&\times W_\Gamma\!\left[
+\left(\bigwedge_{a<j}[P_{\varepsilon,L;e_a}]_\Omega\right)
+\wedge[K_{\varepsilon;e_j}]_\Omega
+\wedge\left(\bigwedge_{a>j}[P_{\varepsilon,L;e_a}]_\Omega\right);\right.\\
+&\hspace{7em}\left.
+\mathcal O_1(x_1),\ldots,\mathcal O_k(0)
+\right]\Big|_{H(\bar\partial)}.
+\end{aligned}
+\end{equation}
+Here $\Gamma$ runs over connected graphs on $\{1,\ldots,k\}$ with ordered edges $I=(e_1,\ldots,e_{|I|})$, $\Omega_v=2\,dx_v^{+\dot+}\wedge dx_v^{+\dot-}$, $e_j$ is the \emph{heat (cut) edge} carrying $[K_{\varepsilon;e_j}]_\Omega$ (Figure~\ref{b-00153}), all remaining edges carry $[P_{\varepsilon,L;e_a}]_\Omega$, and the final projection onto $H(\bar\partial)$ uses~\eqref{eq-B-20}.
+
+For operators without input holomorphic derivatives and spacetime form $F$, the ordered Wick operator acts from right to left by
+\begin{equation}\label{eq-W-fibre-explicit}
+W_\Gamma[F;\mathcal O_1,\ldots,\mathcal O_k]
+=F\,\prod_{a=1}^{|I|}\!{}^{\mathrm{edge\ order}}
+\Delta_{v_aw_a}\,
+(\mathcal O_1\cdots\mathcal O_k),
+\end{equation}
+with $\Delta_{vw}$ given in~\eqref{eq-A-20}. When contracted letters carry holomorphic derivatives, each edge contraction is promoted to displaced functional derivatives ($\delta X(y)/\delta X(y')=\delta^{(4)}(y-y')$):
+\begin{equation}\label{eq-W-jet-edge}
+\frac{\partial_L}{\partial X_v}\frac{\partial_L}{\partial Y_w}
+\;\longmapsto\;
+\int d^4z_v\,d^4z_w\,
+\frac{\delta_L}{\delta X(x_v+z_v)}\,
+\frac{\delta_L}{\delta Y(x_w+z_w)},
+\end{equation}
+with the edge kernel evaluated at $x_v-x_w+z_e$ ($z_e=z_v-z_w$), so derivatives on input letters integrate by parts onto $z_e$-derivatives of $F$---for example, $W_{(v,w)}[F;(\partial_{+\dot a}b_A)(x_v),c^B(x_w)]=-2\delta_A{}^B\left.\partial F/\partial z_e^{+\dot a}\right|_{z_e=0}$---while surviving uncontracted letters are translated by~\eqref{eq-B-21}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=6pt,draw=black!18,fill=black!3] (-2.55,-1.0) rectangle (12.55,3.75);
+\draw[hfprop] (-2.2,3.3)--(-1.1,3.3); \node[anchor=west,font=\scriptsize] at (-1.05,3.3) {propagator $P_{\varepsilon,L}$, from $c$ to $b$};
+\draw[hfheat] (3.35,3.3)--(4.45,3.3); \node[anchor=west,font=\scriptsize] at (4.5,3.3) {heat edge $K_\varepsilon$ (cut)};
+\node[hfv] at (7.75,3.3) {}; \node[anchor=west,font=\scriptsize] at (7.85,3.3) {$bcc$};
+\node[hfo] at (8.95,3.3) {}; \node[anchor=west,font=\scriptsize] at (9.1,3.3) {$bb$};
+\draw[hfout] (9.95,3.2)--(10.5,3.4); \node[anchor=west,font=\scriptsize] at (10.5,3.3) {output letter};
+\draw[black!18] (-2.3,2.95)--(12.3,2.95);
+\bbtri{0cm}{hfheat}{hfprop}{hfprop}\node at (2.43,.85) {\large$-$};
+\bbtri{4.85cm}{hfprop}{hfheat}{hfprop}\node at (7.28,.85) {\large$+$};
+\bbtri{9.7cm}{hfprop}{hfprop}{hfheat}
+\end{tikzpicture}
+\caption{The three heat-edge terms of one contraction graph in $\{bcc,bcc,bb\}$, with signs $(-1)^{j-1}$ for edge order $(12,1\mathcal O,2\mathcal O)$. The interaction vertices sit at $x_1,x_2$ and the insertion $bb$ at the origin; surviving output letters are $b$ at $x_1$ and $c$ at $x_2$.}
+\label{b-00153}
+\end{figure}
+
+For an action with interaction density $\mathcal I$ satisfying the QME, $\lim_{\varepsilon\downarrow0}Q_{\mathrm{BV}}\langle\mathcal O\rangle_\varepsilon=\lim_{\varepsilon\downarrow0}\langle\mathbf Q\mathcal O\rangle_\varepsilon$, where the full local quantum BV differential is (Figure~\ref{fig-higher-bracket-series})
+\begin{equation}\label{eq-1-1}
+\mathbf Q=\sum_{n\geq0}\hbar^nQ_n,\qquad
+Q_n\mathcal O=\frac1{(n+1)!}\bigl\{\underbrace{\mathcal I,\ldots,\mathcal I}_{n+1},\mathcal O\bigr\}.
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/higher-bracket-series.pdf}
+\caption{The higher-bracket expansion of $\mathbf Q\mathcal O$ through two loops, before imposing the vertex restrictions of Section~\ref{sec-restrictions}. The square is the fixed insertion; dots are interactions integrated over $\mathbb C^2$. Each two-loop topology has three interaction labellings.}
+\label{fig-higher-bracket-series}
+\end{figure}
+
+\subsection{Positive Schwinger times and the operatope}\label{positive-schwinger-times-and-the-operatope}
+
+Evaluating a higher bracket~\eqref{eq-A-28} reduces to computing the spacetime integral kernel $\mathcal I_\Gamma(\lambda;z)$ of each contributing graph $\Gamma$. By~\eqref{eq-B-21}, translating the surviving output fields at vertex $v<k$ inserts $\exp(x_v^{+\dot a}\partial/\partial x_v^{+\dot a})$: representing these holomorphic derivatives by plane-wave momenta $\lambda_{v,+\dot a}$, momentum conservation fixes the root momentum $\lambda_k$, and
+\begin{equation}\label{eq-D-lambda}
+\lambda_{k,+\dot a}=-\sum_{\substack{v=1,\ldots,k-1\\\mathrm{integrated\ vertices}}}\lambda_{v,+\dot a},\qquad
+\lambda_{v,+\dot a}\longmapsto\frac{\partial}{\partial x_v^{+\dot a}}=-\frac12\partial_{v,+\dot a}\qquad(v<k),
+\end{equation}
+acting by the Leibniz rule if several output letters survive at $v$, and setting $\lambda_v=0$ if $v$ is fully contracted.
+
+\rthm{Proposition}{b-00169}{Current representation~\cite[Section 2.7, Equations (2.32)--(2.33)]{operatope}, \cite[Lemma 2, Proposition 9]{Wang}} \emph{Let $\Gamma$ be an $n$-loop graph on $V=\{1,\ldots,k\}$ ($k=n+2$, fixed insertion $x_k=0$) with $2n+1$ ordered oriented edges $I=(e_1,\ldots,e_{2n+1})$ and Schwinger times $t_e>0$. With vertex sources $\lambda_v$~\eqref{eq-D-lambda}, edge displacements $z_e$~\eqref{eq-W-jet-edge}, and edge currents $y_{e,+\dot a}$~\eqref{eq-1-8}, the graph kernel~\eqref{eq-1-7} equals}
+\begin{equation}\label{eq-C-current-delta-integral}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&(-1)^n\int_{\Delta_\Gamma}
+ e^{-\sum_ez_e^{+\dot a}y_{e,+\dot a}}
+ \bigwedge_{e\in I}d^2y_e\\
+&\times\prod_{v<k}\prod_{\dot a=\dot+,\dot-}
+\delta\!\left(\lambda_{v,+\dot a}
+-\sum_{e:e(0)=v}y_{e,+\dot a}
++\sum_{e:e(1)=v}y_{e,+\dot a}\right),
+\end{aligned}
+\end{equation}
+\emph{where the currents satisfy the cycle voltage law around every oriented loop $C$,}
+\begin{equation}\label{eq-C-oriented-cycle}
+\sum_{\substack{e\in C\\\mathrm{along}\ C}}t_ey_{e,+\dot a}
+-\sum_{\substack{e\in C\\\mathrm{against}\ C}}t_ey_{e,+\dot a}=0,
+\end{equation}
+\emph{for a common projective tuple of positive Schwinger times $(t_e)\in\mathbb{RP}^{|I|-1}_{>0}$ shared by both dotted components, sweeping out the operatope domain $\Delta_\Gamma$ oriented by the UV boundary~\eqref{eq-UV-boundary}:}
+\begin{equation}\label{eq-C-projective-times}
+\Delta_\Gamma=\bigcup_{(t_e)\in\mathbb{RP}^{|I|-1}_{>0}}
+\Bigl\{(y_{e,+\dot a})_{e\in I}:\ %
+\sum_{\substack{e\in C\\\mathrm{along}\ C}}t_ey_{e,+\dot a}
+-\sum_{\substack{e\in C\\\mathrm{against}\ C}}t_ey_{e,+\dot a}=0
+\ \text{ for every cycle }C\Bigr\}.
+\end{equation}
+
+\subsubsection*{Derivation via the UV Schwinger boundary and Fourier integration}\label{sec-B-kernel}
+
+Let $V=\{1,\ldots,n+2\}$ and $I=(e_1,\ldots,e_{2n+1})$ (the unique edge count for which the integral can be nonzero, Lemma~\ref{b-00180}), with $x_{n+2}=0$ and $\lambda_{n+2}=-\sum_{v<n+2}\lambda_v$. Replacing surviving output letters in~\eqref{eq-A-28} by plane waves $e^{\lambda_{v,+\dot a}x_v^{+\dot a}}$ and writing each propagator as a Schwinger integral~\eqref{eq-C-heat-homotopy} converts the heat-edge sum into an integral over the ultraviolet boundary of the Schwinger-time cube~\cite{Wang,operatope}:
+\begin{equation}\label{eq-1-7}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&(-8\pi^2)^n\lim_{\varepsilon\downarrow0}
+\sum_{j=1}^{2n+1}(-1)^{j-1}
+\int_{(\mathbb C^2)^{n+1}}
+\left(\bigwedge_{v<n+2}\Omega_v\right)
+e^{\sum_{v<n+2}\lambda_{v,+\dot a}x_v^{+\dot a}}\\
+&\times\left(\bigwedge_{i<j}[P_{\varepsilon,L;e_i}]_\Omega\right)
+\wedge[K_{\varepsilon;e_j}]_\Omega
+\wedge\left(\bigwedge_{i>j}[P_{\varepsilon,L;e_i}]_\Omega\right)\\
+={}&(-1)^n(-8\pi^2)^n\lim_{\varepsilon\downarrow0}
+\int_{(\mathbb C^2)^{n+1}}
+\left(\bigwedge_{v<n+2}\Omega_v\right)
+e^{\sum_{v<n+2}\lambda_{v,+\dot a}x_v^{+\dot a}}\\
+&\times\int_{\partial_{\mathrm{UV}}[\varepsilon,L]^{2n+1}}
+\bigwedge_{i=1}^{2n+1}\Bigl([K_{t_{e_i};e_i}]_\Omega
+-dt_{e_i}\wedge[\bar\partial^*K_{t_{e_i};e_i}]_\Omega\Bigr),
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq-UV-boundary}
+\partial_{\mathrm{UV}}[\varepsilon,L]^{2n+1}
+=\bigcup_{j=1}^{2n+1}\bigl\{t_{e_j}=\varepsilon,\ \ \varepsilon\le t_{e_i}\le L\ (i\ne j)\bigr\},
+\end{equation}
+where facet $j$ carries orientation $(-1)^{j-1}\bigwedge_{i\ne j}dt_{e_i}$, and reordering the $2n$ differentials $dt_{e_i}$ past the propagator one-forms produces $(-1)^{n(2n-1)}=(-1)^n$ (while the $t_{e_j}=L$ facets vanish for local operators and are absent at $L=\infty$).
+
+On each oriented edge $e=(v,w)$, introducing the two-component current $y_{e,+\dot a}$ combines the two terms in the last line of~\eqref{eq-1-7} into a single Gaussian two-form:
+\begin{equation}\label{eq-C-explicit-propagator}
+[P_{\varepsilon,L;e}]_\Omega
+=-\frac{(x_v-x_w)^-_{\dot a}\,d(x_v-x_w)^{-\dot a}}{32\pi^2}
+ \int_\varepsilon^L\frac{dt_e}{t_e^3}\,
+ \exp\!\left[-\frac{(x_v-x_w)^-_{\dot a}(x_v-x_w+z_e)^{+\dot a}}{2t_e}\right],
+\end{equation}
+\begin{equation}\label{eq-1-8}
+y_{e,+\dot a}
+=\frac{(x_{e(0)}-x_{e(1)})^-_{\dot a}}{2t_e},\qquad
+ d^2y_e=dy_{e,+\dot+}\wedge dy_{e,+\dot-},
+\end{equation}
+\begin{equation}\label{eq-C-current-Jacobian}
+[K_{t_e;e}]_\Omega
+-dt_e\wedge[\bar\partial^*K_{t_e;e}]_\Omega
+=-\frac{e^{-y_{e,+\dot a}(x_{e(0)}-x_{e(1)}+z_e)^{+\dot a}}}{8\pi^2}\,d^2y_e.
+\end{equation}
+Substituting~\eqref{eq-C-current-Jacobian} into~\eqref{eq-1-7} (using $(-1)^n(-8\pi^2)^n(-1/(8\pi^2))^{2n+1}=-1/(8\pi^2)^{n+1}$) gives
+\begin{equation}\label{eq-kernel-current-form}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&-\frac{1}{(8\pi^2)^{n+1}}\lim_{\varepsilon\downarrow0}
+\int_{(\mathbb C^2)^{n+1}}
+\left(\bigwedge_{v<n+2}\Omega_v\right)
+e^{\sum_{v<n+2}\lambda_{v,+\dot a}x_v^{+\dot a}}\\
+&\times\int_{\partial_{\mathrm{UV}}[\varepsilon,L]^{2n+1}}
+e^{-\sum_{e\in I}y_{e,+\dot a}(x_{e(0)}-x_{e(1)}+z_e)^{+\dot a}}
+\bigwedge_{e\in I}d^2y_e.
+\end{aligned}
+\end{equation}
+Deforming the integration contour to purely imaginary $x_v^{+\dot a}\in i\mathbb R$ and real $x_v^{-\dot a}$ (for real $\lambda_v$ and imaginary $z_e$) regroups the exponent by vertex,
+\begin{equation}\label{eq-C-fourier-exponent}
+\begin{aligned}
+&\sum_{v<n+2}\lambda_{v,+\dot a}x_v^{+\dot a}
+-\sum_ey_{e,+\dot a}(x_{e(0)}-x_{e(1)}+z_e)^{+\dot a}\\
+&\qquad=-\sum_ey_{e,+\dot a}z_e^{+\dot a}
++\sum_{v<n+2}\left(\lambda_{v,+\dot a}
+-\sum_{e:e(0)=v}y_{e,+\dot a}
++\sum_{e:e(1)=v}y_{e,+\dot a}\right)x_v^{+\dot a},
+\end{aligned}
+\end{equation}
+so integrating $\Omega_v=2\,dx_v^{+\dot+}\wedge dx_v^{+\dot-}$ over $(i\mathbb R)^2$ yields $2(2\pi i)^2=-8\pi^2$ times the current-conservation delta function at each vertex $v<n+2$:
+\begin{equation}\label{eq-1-9}
+\sum_{e:e(0)=v}y_{e,+\dot a}
+-\sum_{e:e(1)=v}y_{e,+\dot a}
+=\lambda_{v,+\dot a}.
+\end{equation}
+Since $-\frac{1}{(8\pi^2)^{n+1}}(-8\pi^2)^{n+1}=(-1)^n$ and $t_ey_{e,+\dot a}=\tfrac12(x_{e(0)}-x_{e(1)})^-_{\dot a}$ sums to zero around every cycle $C$, extending coefficientwise in $(\lambda,z)$ proves~\eqref{eq-C-current-delta-integral}.
+
+\subsubsection*{Independent currents and the electrical-network dictionary}\label{sec-B-network}
+
+Choosing any spanning tree $T\subset I$ of $\Gamma$, its grounded incidence matrix has determinant $\pm1$, so integrating out the tree currents $(y_e)_{e\in T}$ against the vertex delta functions in~\eqref{eq-C-current-delta-integral} has unit Jacobian for both dotted components (cancelling $(-1)^n$ upon writing $-d^2y_e$ on the $n$ complementary chords $e\notin T$). This yields the independent-current operatope integral used throughout Sections~\ref{sec-restrictions}--\ref{sec-lifting}:
+\begin{equation}\label{eq-operatope}
+\mathcal I_\Gamma(\lambda;z)
+=\int_{\substack{y\in\Delta_\Gamma\\
+\sum_{e:e(0)=v}y_e-\sum_{e:e(1)=v}y_e=\lambda_v}}
+e^{-\sum_ey_{e,+\dot a}z_e^{+\dot a}}
+\bigwedge_{e\notin T}(-dy_{e,+\dot+}\wedge dy_{e,+\dot-}).
+\end{equation}
+
+\rthm{Remark}{b-00176}{Circuit dictionary}
+Equations~\eqref{eq-C-current-delta-integral}--\eqref{eq-operatope} describe a linear electrical network on $\Gamma$ (summarized in Table~\ref{tab-sum-dictionary} of Section~\ref{sec-sum-circuit}): $y_e$ is the current on edge $e$ and $\lambda_v$ is the external current injected at vertex $v$; equation~\eqref{eq-1-8} is Ohm's law with vertex potential $\tfrac12x^-_{v,\dot a}$ and edge resistance $t_e$; equation~\eqref{eq-1-9} is Kirchhoff's current law at every node and~\eqref{eq-C-oriented-cycle} is Kirchhoff's voltage law around every loop; and $z_e$ is the generating source whose derivatives $-\partial/\partial z_e^{+\dot a}$ insert moments of $y_{e,+\dot a}$ (while at $z=0$, $\mathcal I_\Gamma(\lambda;0)$ is the oriented volume swept out by the $n$ independent loop currents as $(t_e)$ ranges over $\mathbb{RP}^{|I|-1}_{>0}$). This dictionary brings classical series, parallel, and star--triangle circuit reductions directly to holomorphic Feynman integrals, where iterating them with forward source transfer provides polynomial changes of variables on Schwinger space.
+

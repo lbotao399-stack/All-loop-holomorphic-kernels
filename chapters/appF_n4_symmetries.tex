@@ -1,0 +1,217 @@
+\section{\chg{Symmetry charges of \texorpdfstring{$\mathcal N=4$}{N=4} Yang--Mills theory and its holomorphic twist}}\label{app-n4-symmetries}
+
+\begingroup\ifredline\color{v3red}\fi
+This appendix records, with exact numerical coefficients in the spinor and field conventions of Sections~\ref{sec-summary}--\ref{sec-BV} and Appendix~\ref{sec-notation}, the sixteen Poincar\'e supercharges and bosonic symmetry generators of four-dimensional $\mathcal N=4$ Yang--Mills theory, their decomposition under the $1/16$-BPS holomorphic twist by $Q_-^4$, and the resulting $\mathfrak{psu}(1,2|3)$ superconformal action on the superfield $C^A(x^+,\theta)$ on $\mathbb C^{2|3}$.
+
+\subsection{\chg{Four-dimensional \texorpdfstring{$\mathcal N=4$}{N=4} supersymmetry transformations and \texorpdfstring{$1/16$}{1/16}-BPS splitting}}\label{app-n4-untwisted-symmetries}
+
+In the off-shell $\mathcal N=1$ decomposition of Section~\ref{canonical-changes-of-variables}, the vector multiplet carries gauge potential $A_\mu^A$ ($A_{a\dot a}^A=\sigma^\mu_{a\dot a}A_\mu^A$, adjoint covariant derivative $\nabla_{a\dot a}X^A=\partial_{a\dot a}X^A+C^A{}_{BC}A_{a\dot a}^BX^C$) with kinetic prefactor $1/g^2$, and is coupled to three canonical adjoint chiral multiplets $(\phi^{IA},\psi_a^{IA},\mathcal F^{IA})$ and $(\bar\phi_I{}^A,\bar\psi_{I\dot a}^A,\bar{\mathcal F}_I{}^A)$ ($I=1,2,3$). Defining the symmetric chiral and antichiral field-strength bispinors
+\begin{equation}\label{eq-appF-bispinor-f}
+\begin{aligned}
+f_{ab}^A&=\frac12\bigl(\partial_{a\dot c}A_b^{A\dot c}+\partial_{b\dot c}A_a^{A\dot c}+C^A{}_{BC}A_{a\dot c}^BA_b^{C\dot c}\bigr)=f_{ba}^A,\\
+\bar f_{\dot a\dot b}^A&=\frac12\bigl(\partial_{c\dot a}A^c{}_{\dot b}{}^A+\partial_{c\dot b}A^c{}_{\dot a}{}^A+C^A{}_{BC}A_{c\dot a}^BA^c{}_{\dot b}{}^C\bigr)=\bar f_{\dot b\dot a}^A,
+\end{aligned}
+\end{equation}
+where undotted and dotted indices are raised and lowered with $\epsilon^{+-}=\epsilon^{\dot+\dot-}=1=-\epsilon_{+-}=-\epsilon_{\dot+\dot-}$, the commutator of covariant derivatives reads $[\nabla_{b\dot b},\nabla_{a\dot a}]X^A=C^A{}_{BC}F_{b\dot b,a\dot a}^BX^C$ with
+\begin{equation}\label{eq-appF-F-decomp}
+F_{b\dot b,a\dot a}^A:=\partial_{b\dot b}A_{a\dot a}^A-\partial_{a\dot a}A_{b\dot b}^A+C^A{}_{BC}A_{b\dot b}^BA_{a\dot a}^C=-\epsilon_{\dot b\dot a}f_{ba}^A-\epsilon_{ba}\bar f_{\dot b\dot a}^A.
+\end{equation}
+In Section~\ref{canonical-changes-of-variables}, integrating out $D^A=g^2\bar\phi_j(t_A)^j{}_i\phi^i=-ig^2C^A{}_{BC}\bar\phi_I{}^B\phi^{IC}$ and $\mathcal F^{IA}=-\delta^{AB}\partial\bar W_{\mathrm{phys}}/\partial\bar\phi_I{}^B$ makes the scalar potential $SO(6)_R\cong SU(4)_R$ invariant when $\bar W_{\mathrm{phys}}(\bar\phi)=\frac{i\sqrt2\,g}{3!}\varepsilon_{IJK}C_{ABC}\delta^{AD}\delta^{BE}\delta^{CF}(\bar\phi_I)_D(\bar\phi_J)_E(\bar\phi_K)_F$. This coincides directly with the unit-coefficient superpotential~\eqref{b-01022} at $2g^2=1$---equivalently, pulling an overall $1/g_{\mathrm{YM}}^2$ out of the full $\mathcal N=4$ action sets $2g^2=1$ in the unit-normalized classical Lagrangian while $\hbar=g_{\mathrm{YM}}^2$ counts loops, so on the physical Lagrangian subspace~\eqref{eq-B-13} gives $\delta^{AB}b_B^{(0)}\leftrightarrow-\frac12 f_{++}^A$ (keeping $g$ explicit in~\eqref{eq-B-13} inserts the factor $2g^2$ via $\delta^{AB}b_B^{(0)}\leftrightarrow-\frac1{4g^2}f_{++}^A$).
+
+Let $\mathcal I,\mathcal J\in\{1,2,3,4\}$ be fundamental $SU(4)_R$ indices with $\varepsilon^{1234}=\varepsilon_{1234}=1$. At $2g^2=1$, the six real scalars assemble into an antisymmetric $SU(4)_R$ tensor $\Phi_{\mathcal I\mathcal J}^A=-\Phi_{\mathcal J\mathcal I}^A$ obeying $\Phi^{\mathcal I\mathcal J,A}=\frac12\varepsilon^{\mathcal I\mathcal J\mathcal K\mathcal L}\Phi_{\mathcal K\mathcal L}^A$, and the four chiral and four antichiral Weyl fermions assemble into $\Psi_{a,\mathcal I}^A$ ($\bar{\mathbf 4}$) and $\bar\Psi_{\dot a}^{\mathcal I A}$ ($\mathbf 4$):
+\begin{equation}\label{eq-appF-su4-assembly}
+\begin{aligned}
+\Phi_{I4}^A&=\phi^{IA}, & \Phi^{I4,A}&=\bar\phi_I{}^A, &
+\Phi_{JK}^A&=\varepsilon_{JKL}\bar\phi_L{}^A, & \Phi^{JK,A}&=\varepsilon^{JKL}\phi^{LA},\\
+\Psi_{a,I}^A&=-\psi_a^{IA}, & \Psi_{a,4}^A&=-i\sqrt2\,\lambda_a^A, &
+\bar\Psi_{\dot a}^{IA}&=i\,\bar\psi_{I\dot a}^A, & \bar\Psi_{\dot a}^{4A}&=\sqrt2\,\bar\lambda_{\dot a}^A.
+\end{aligned}
+\end{equation}
+In these variables, the sixteen Poincar\'e supercharges $Q_a^{\mathcal I}$ ($\mathbf 4$) and $\bar Q_{\dot a,\mathcal I}$ ($\bar{\mathbf 4}$) act on-shell by
+\begin{equation}\label{eq-appF-16-supercharges}
+\begin{gathered}
+\begin{aligned}
+Q_b^{\mathcal I}A_{a\dot a}^A&=-\frac1{\sqrt2}\,\epsilon_{ba}\,\bar\Psi_{\dot a}^{\mathcal I A}, &\qquad
+\bar Q_{\dot b,\mathcal I}A_{a\dot a}^A&=-\sqrt2\,\epsilon_{\dot b\dot a}\,\Psi_{a,\mathcal I}^A,\\
+Q_b^{\mathcal I}\bar\Psi_{\dot a}^{\mathcal J A}&=-\frac{i}{\sqrt2}\,\nabla_{b\dot a}\Phi^{\mathcal I\mathcal J,A}, &\qquad
+\bar Q_{\dot b,\mathcal I}\Psi_{a,\mathcal J}^A&=i\sqrt2\,\nabla_{a\dot b}\Phi_{\mathcal I\mathcal J}^A,\\
+Q_b^{\mathcal I}\Phi_{\mathcal J\mathcal K}^A&=-\frac{i}{\sqrt2}\bigl(\delta^{\mathcal I}{}_{\mathcal J}\Psi_{b,\mathcal K}^A-\delta^{\mathcal I}{}_{\mathcal K}\Psi_{b,\mathcal J}^A\bigr), &\qquad
+\bar Q_{\dot b,\mathcal I}\Phi^{\mathcal J\mathcal K,A}&=i\sqrt2\bigl(\delta_{\mathcal I}{}^{\mathcal J}\bar\Psi_{\dot b}^{\mathcal K A}-\delta_{\mathcal I}{}^{\mathcal K}\bar\Psi_{\dot b}^{\mathcal J A}\bigr),
+\end{aligned}\\[3pt]
+Q_b^{\mathcal I}\Psi_{a,\mathcal J}^A=\frac1{\sqrt2}\,\delta^{\mathcal I}{}_{\mathcal J}\,f_{ba}^A+\frac1{2\sqrt2}\,\epsilon_{ba}\,C^A{}_{BC}\Phi^{\mathcal I\mathcal K,B}\Phi_{\mathcal J\mathcal K}^C,\\[2pt]
+\bar Q_{\dot b,\mathcal I}\bar\Psi_{\dot a}^{\mathcal J A}=\sqrt2\,\delta_{\mathcal I}{}^{\mathcal J}\,\bar f_{\dot b\dot a}^A+\frac1{\sqrt2}\,\epsilon_{\dot b\dot a}\,C^A{}_{BC}\Phi_{\mathcal I\mathcal K}^B\Phi^{\mathcal J\mathcal K,C}.
+\end{gathered}
+\end{equation}
+Comparing $\mathcal I=4$, $b=-$ in~\eqref{eq-appF-16-supercharges} with Table~\ref{b-00904} and~\eqref{eq-CY-component-equations} identifies the $\mathcal N=1$ twisting supercharge of Section~\ref{sec-BV} as $Q_-=2\,Q_-^4$ (matching $\bar\partial=2\bar\theta_{\dot a}\partial_-{}^{\dot a}$ in~\eqref{eq-B-7}), while keeping $Q_+^I$ ($I=1,2,3$) normalized so that $Q_+^I C^A=\partial_L C^A/\partial\theta_I$ in~\eqref{eq-A-13}. Modulo the Dirac equations $\nabla^c{}_{\dot b}\Psi_{c,\mathcal K}^A+iC^A{}_{BC}\bar\Psi_{\dot b}^{\mathcal M B}\Phi_{\mathcal K\mathcal M}^C=0$ and $\nabla_b{}^{\dot c}\bar\Psi_{\dot c}^{\mathcal K A}+\frac{i}{2}C^A{}_{BC}\Psi_{b,\mathcal M}^B\Phi^{\mathcal K\mathcal M,C}=0$, the transformations~\eqref{eq-appF-16-supercharges} close onto the four-dimensional $\mathcal N=4$ super-Poincar\'e algebra with field-dependent Wess--Zumino gauge transformations $\delta_{\mathrm{gauge}}(\Lambda)A_{c\dot c}^A=-\nabla_{c\dot c}\Lambda^A$, $\delta_{\mathrm{gauge}}(\Lambda)X^A=C^A{}_{BC}\Lambda^B X^C$:
+\begin{equation}\label{eq-appF-4d-algebra}
+\begin{gathered}
+\bigl\{Q_a^{\mathcal I},\,Q_b^{\mathcal J}\bigr\}=\delta_{\mathrm{gauge}}\Bigl(\frac{i}{2}\epsilon_{ab}\Phi^{\mathcal I\mathcal J}\Bigr),\qquad
+\bigl\{\bar Q_{\dot a,\mathcal I},\,\bar Q_{\dot b,\mathcal J}\bigr\}=\delta_{\mathrm{gauge}}\bigl(-2i\epsilon_{\dot a\dot b}\Phi_{\mathcal I\mathcal J}\bigr),\\
+\bigl\{Q_a^{\mathcal I},\,\bar Q_{\dot a,\mathcal J}\bigr\}=\delta^{\mathcal I}{}_{\mathcal J}\,\nabla_{a\dot a}+\delta_{\mathrm{gauge}}\bigl(-\delta^{\mathcal I}{}_{\mathcal J}A_{a\dot a}\bigr)\equiv \delta^{\mathcal I}{}_{\mathcal J}\,\partial_{a\dot a}.
+\end{gathered}
+\end{equation}
+On gauge-invariant local operators modulo equations of motion, $\{Q_a^{\mathcal I},Q_b^{\mathcal J}\}=\{\bar Q_{\dot a,\mathcal I},\bar Q_{\dot b,\mathcal J}\}=0$ and $\{Q_a^{\mathcal I},\bar Q_{\dot a,\mathcal J}\}=\delta^{\mathcal I}{}_{\mathcal J}\partial_{a\dot a}$.
+
+Under the conserved Cartan charges $(E;\,R_1,R_2,R_3;\,J_L,J_R)$ of~\eqref{eq-E-charges} and Table~\ref{appE2-0020}, the orthogonal $SO(6)_R\cong SU(4)_R$ spinor weights of $\mathbf 4$ are
+\begin{equation}\label{eq-appF-su4-weights}
+w_1=\bigl(\tfrac12,-\tfrac12,-\tfrac12\bigr),\qquad
+w_2=\bigl(-\tfrac12,\tfrac12,-\tfrac12\bigr),\qquad
+w_3=\bigl(-\tfrac12,-\tfrac12,\tfrac12\bigr),\qquad
+w_4=\bigl(\tfrac12,\tfrac12,\tfrac12\bigr),
+\end{equation}
+while $\bar{\mathbf 4}$ carries $-w_{\mathcal I}$. With $S^-{}_4=(Q_-^4)^\dagger$ in radial quantization, the $1/16$-BPS shortening combination
+\begin{equation}\label{eq-appF-delta-bps}
+\Delta_{\mathrm{BPS}}:=E-(R_1+R_2+R_3+2J_L)=\{Q_-^4,\,S^-{}_4\}
+\end{equation}
+vanishes on every zero-form letter $(\gamma^I,\beta_I,b,\partial_{+\dot a}c)$ and on the holomorphic derivatives $\partial_{+\dot a}$. Grading the sixteen Poincar\'e supercharges by $\Delta_{\mathrm{BPS}}$ partitions them into the four groups in Table~\ref{tab-appF-16-charges}.
+
+\needspace{10\baselineskip}
+{\small\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}llll>{\raggedright\arraybackslash}X@{}}
+\caption{\chg{Splitting of the sixteen Poincar\'e supercharges of $\mathcal N=4$ Yang--Mills theory under the holomorphic twist by $Q_-^4$. Here $I\in\{1,2,3\}$, $\dot a\in\{\dot+,\dot-\}$, and $w_{\mathcal I}$ are the $SU(4)_R$ weights~\eqref{eq-appF-su4-weights}.}}\label{tab-appF-16-charges}\\
+\toprule
+supercharges & $\#$ & $(\Delta E;\,\Delta R;\,\Delta J_L,\Delta J_R)$ & $\Delta_{\mathrm{BPS}}$ & role in the holomorphic twist on $\mathbb C^{2|3}$\\
+\midrule\endfirsthead
+\toprule
+supercharges & $\#$ & $(\Delta E;\,\Delta R;\,\Delta J_L,\Delta J_R)$ & $\Delta_{\mathrm{BPS}}$ & role in the holomorphic twist on $\mathbb C^{2|3}$\\
+\midrule\endhead
+$Q_-^4$ & $1$ & $(\tfrac12;\,+w_4;\,-\tfrac12,0)$ & $0$ & twisting supercharge ($Q_-=2Q_-^4$); combines with $s$ into $\mathbf Q=\sum_{n\ge0}\hbar^nQ_n$\\
+$\bar Q_{\dot a,4}$ & $2$ & $(\tfrac12;\,-w_4;\,0,\pm\tfrac12)$ & $+2$ & $\{Q_-^4,\bar Q_{\dot a,4}\}=\partial_{-\dot a}$ makes antiholomorphic derivatives $\partial_{-\dot a}$ exact in cohomology\\
+$Q_+^I$ & $3$ & $(\tfrac12;\,+w_I;\,+\tfrac12,0)$ & $0$ & odd translations $\partial_L/\partial\theta_I$ on $\mathbb C^{2|3}$; anticommute with $\mathbf Q$ at all loop orders\\
+$\bar Q_{\dot a,I}$ & $6$ & $(\tfrac12;\,-w_I;\,0,\pm\tfrac12)$ & $0$ & odd vector fields $-\theta_I\partial_{+\dot a}$ on $\mathbb C^{2|3}$; anticommute with $\mathbf Q$ at all loop orders\\
+$Q_+^4$ & $1$ & $(\tfrac12;\,+w_4;\,+\tfrac12,0)$ & $-2$ & annihilates all $\Delta_{\mathrm{BPS}}=0$ zero-form BPS letters ($Q_+^4C^A=0$ modulo $\mathcal T$)\\
+$Q_-^I$ & $3$ & $(\tfrac12;\,+w_I;\,-\tfrac12,0)$ & $+2$ & maps zero-form letters into the contractible subcomplex $\mathcal T$ and $(0,1)$-forms\\
+\bottomrule
+\end{xltabular}}
+
+\subsection{\chg{Twisted \texorpdfstring{$\mathfrak{psu}(1,2|3)$}{psu(1,2|3)} symmetry algebra on \texorpdfstring{$\mathbb C^{2|3}$}{C\^{}\{2|3\}} and component chains}}\label{app-n4-twisted-symmetries}
+
+On the holomorphic superfield $C^A(x^+,\theta)=-i\,c^A+\theta_I\delta^{AB}(\gamma^I)_B-\frac12\varepsilon^{IJK}\theta_I\theta_J(\beta_K)^A+i\theta_1\theta_2\theta_3\delta^{AB}b_B$ of~\eqref{eq-A-13}, the nine $\Delta_{\mathrm{BPS}}=0$ Poincar\'e supercharges $(Q_+^I,\bar Q_{\dot a,I})$ ($I=1,2,3$, $\dot a=\dot+,\dot-$) act as linear super-vector fields on $\mathbb C^{2|3}$:
+\begin{equation}\label{eq-appF-Qplus-superfield}
+\begin{aligned}
+Q_+^I C^A(x^+,\theta)&=\frac{\partial_L C^A(x^+,\theta)}{\partial\theta_I}
+=\delta^{AB}(\gamma^I)_B-\varepsilon^{IJK}\theta_J(\beta_K)^A+\frac{i}{2}\varepsilon^{IJK}\theta_J\theta_K\delta^{AB}b_B,\\
+\bar Q_{\dot a,I} C^A(x^+,\theta)&=-\theta_I\,\partial_{+\dot a}C^A(x^+,\theta)
+=2\,\theta_I\frac{\partial C^A(x^+,\theta)}{\partial x^{+\dot a}}\\
+&=i\,\theta_I\partial_{+\dot a}c^A-\theta_I\theta_J\delta^{AB}\partial_{+\dot a}(\gamma^J)_B+\frac12\varepsilon^{JKL}\theta_I\theta_J\theta_K\partial_{+\dot a}(\beta_L)^A.
+\end{aligned}
+\end{equation}
+Because active odd derivations on component fields anticommute with the odd coordinates ($\mathcal D(\theta_JX)=-\theta_J\mathcal DX$), matching coefficients of $1$, $\theta_J$, $\theta_J\theta_K$, and $\theta_1\theta_2\theta_3$ in~\eqref{eq-appF-Qplus-superfield} yields the exact component actions (Figure~\ref{fig-appF-theta-ladder}):
+\begin{equation}\label{eq-appF-component-Qplus}
+\begin{aligned}
+Q_+^I c^A&=i\,\delta^{AB}(\gamma^I)_B, &
+Q_+^I(\gamma^J)_A&=\varepsilon^{IJK}\delta_{AB}(\beta_K)^B,\\
+Q_+^I(\beta_L)^A&=-i\,\delta^I{}_L\,\delta^{AB}b_B, &
+Q_+^I b_A&=0,
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq-appF-component-barQ}
+\begin{aligned}
+\bar Q_{\dot a,I}c^A&=0, &
+\bar Q_{\dot a,I}(\gamma^J)_A&=-i\,\delta_I{}^J\,\delta_{AB}\partial_{+\dot a}c^B,\\
+\bar Q_{\dot a,I}(\beta_L)^A&=\varepsilon_{IKL}\delta^{AB}\partial_{+\dot a}(\gamma^K)_B, &
+\bar Q_{\dot a,I}b_A&=i\,\delta_{AB}\partial_{+\dot a}(\beta_I)^B.
+\end{aligned}
+\end{equation}
+Direct composition of~\eqref{eq-appF-component-Qplus} and~\eqref{eq-appF-component-barQ} on every component letter gives the holomorphic supertranslation algebra
+\begin{equation}\label{eq-appF-supertranslation-alg}
+\bigl\{Q_+^I,\,Q_+^J\bigr\}=0,\qquad
+\bigl\{\bar Q_{\dot a,I},\,\bar Q_{\dot b,J}\bigr\}=0,\qquad
+\bigl\{Q_+^I,\,\bar Q_{\dot a,J}\bigr\}=\delta^I{}_J\,\partial_{+\dot a}.
+\end{equation}
+Translating~\eqref{eq-appF-component-Qplus}--\eqref{eq-appF-component-barQ} to physical zero-form BPS letters via $\partial_{+\dot a}c^A\leftrightarrow-2\bar\lambda_{\dot a}^A$, $\delta^{AB}(\gamma^I)_B\leftrightarrow\bar\phi_I{}^A$, $(\beta_K)^A\leftrightarrow-\frac{i}{\sqrt2}\psi_+^{KA}$, and $\delta^{AB}b_B\leftrightarrow-\frac12 f_{++}^A$ at $2g^2=1$ (with the general-$g$ form from $\delta^{AB}b_B\leftrightarrow-\frac1{4g^2}f_{++}^A$ shown in parentheses) reproduces the four-dimensional $\mathcal N=4$ supersymmetry chains~\eqref{eq-appF-16-supercharges} modulo equations of motion and $Q_-^4$-exact terms:
+\begin{equation}\label{eq-appF-phys-chains}
+\begin{aligned}
+Q_+^I\bar\lambda_{\dot a}^A&=-\frac{i}{2}\,\nabla_{+\dot a}\bar\phi_I{}^A, &
+Q_+^I\bar\phi_J{}^A&=-\frac{i}{\sqrt2}\,\varepsilon^{IJK}\psi_+^{KA},\\
+Q_+^I\psi_+^{LA}&=-\frac1{\sqrt2}\,\delta^I{}_L\,f_{++}^A\;\Bigl(-\frac1{2\sqrt2\,g^2}\delta^I{}_Lf_{++}^A\Bigr), &
+Q_+^I f_{++}^A&=0,\\[3pt]
+\bar Q_{\dot a,I}\bar\lambda_{\dot b}^A&\equiv 0\;\bigl(\text{mod }\operatorname{im}Q_-^4\bigr), &
+\bar Q_{\dot a,I}\bar\phi_J{}^A&=2i\,\delta_I{}^J\,\bar\lambda_{\dot a}^A,\\
+\bar Q_{\dot a,I}\psi_+^{LA}&=i\sqrt2\,\varepsilon_{IKL}\nabla_{+\dot a}\bar\phi_K{}^A, &
+\bar Q_{\dot a,I}f_{++}^A&=-\sqrt2\,\nabla_{+\dot a}\psi_+^{IA}\;\bigl(-2\sqrt2\,g^2\nabla_{+\dot a}\psi_+^{IA}\bigr),
+\end{aligned}
+\end{equation}
+where in~\eqref{eq-appF-16-supercharges} $\bar Q_{\dot a,I}\bar\lambda_{\dot b}^A=\frac12\epsilon_{\dot a\dot b}\varepsilon_{IMN}C^A{}_{BC}\bar\phi_M{}^B\bar\phi_N{}^C=\sqrt2\,\epsilon_{\dot a\dot b}\,Q_-^4\psi_+^{IA}$ is $Q_-^4$-exact.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=6pt,draw=\vthreeframe,fill=black!2.5,line width=0.5pt] (0,-0.05) rectangle (15.5,3.25);
+% Top legend bar
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.8pt,teal!65!black] (1.65,2.88)--(2.45,2.88);
+\node[anchor=west,font=\scriptsize,text=teal!55!black] at (2.55,2.88) {chiral step $Q_+^I=\partial_L/\partial\theta_I$ ($\Delta\deg_\theta=+1$)};
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.8pt,orange!80!black] (8.95,2.88)--(8.15,2.88);
+\node[anchor=west,font=\scriptsize,text=orange!75!black] at (9.08,2.88) {antichiral step $\bar Q_{\dot a,I}=-\theta_I\partial_{+\dot a}$ ($\Delta\deg_\theta=-1$)};
+\draw[black!16] (0.28,2.54)--(15.22,2.54);
+
+\node[draw=black!45,fill=white,rounded corners=3pt,minimum width=1.68cm,minimum height=1.20cm,align=center,font=\footnotesize] (N0) at (1.06,1.24)
+  {$c^A$\\[-1pt]{\scriptsize$\deg_\theta=0$}\\[-2pt]{\tiny$\partial_{+\dot a}c\leftrightarrow -2\bar\lambda_{\dot a}$}};
+\node[draw=black!45,fill=white,rounded corners=3pt,minimum width=1.68cm,minimum height=1.20cm,align=center,font=\footnotesize] (N1) at (5.52,1.24)
+  {$(\gamma^J)_A$\\[-1pt]{\scriptsize$\deg_\theta=1$}\\[-2pt]{\tiny$\gamma^J\leftrightarrow\bar\phi_J$}};
+\node[draw=black!45,fill=white,rounded corners=3pt,minimum width=1.72cm,minimum height=1.20cm,align=center,font=\footnotesize] (N2) at (10.00,1.24)
+  {$(\beta_L)^A$\\[-1pt]{\scriptsize$\deg_\theta=2$}\\[-2pt]{\tiny$\beta_L\leftrightarrow -\tfrac{i}{\sqrt2}\psi_+^L$}};
+\node[draw=black!45,fill=white,rounded corners=3pt,minimum width=1.64cm,minimum height=1.20cm,align=center,font=\footnotesize] (N3) at (14.44,1.24)
+  {$b_A$\\[-1pt]{\scriptsize$\deg_\theta=3$}\\[-2pt]{\tiny$b\leftrightarrow -\tfrac12 f_{++}$}};
+
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.75pt,teal!65!black] ([yshift=8pt]N0.east)--([yshift=8pt]N1.west)
+  node[midway,above=2.5pt,font=\scriptsize,text=teal!55!black] {$i\,\delta^{AB}(\gamma^I)_B$};
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.75pt,orange!80!black] ([yshift=-8pt]N1.west)--([yshift=-8pt]N0.east)
+  node[midway,below=2.5pt,font=\scriptsize,text=orange!75!black] {$-i\,\delta_I{}^J\delta_{AB}\partial_{+\dot a}c^B$};
+
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.75pt,teal!65!black] ([yshift=8pt]N1.east)--([yshift=8pt]N2.west)
+  node[midway,above=2.5pt,font=\scriptsize,text=teal!55!black] {$\varepsilon^{IJK}\delta_{AB}(\beta_K)^B$};
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.75pt,orange!80!black] ([yshift=-8pt]N2.west)--([yshift=-8pt]N1.east)
+  node[midway,below=2.5pt,font=\scriptsize,text=orange!75!black] {$\varepsilon_{IKL}\delta^{AB}\partial_{+\dot a}(\gamma^K)_B$};
+
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.75pt,teal!65!black] ([yshift=8pt]N2.east)--([yshift=8pt]N3.west)
+  node[midway,above=2.5pt,font=\scriptsize,text=teal!55!black] {$-i\,\delta^I{}_L\delta^{AB}b_B$};
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.75pt,orange!80!black] ([yshift=-8pt]N3.west)--([yshift=-8pt]N2.east)
+  node[midway,below=2.5pt,font=\scriptsize,text=orange!75!black] {$i\,\delta_{AB}\partial_{+\dot a}(\beta_I)^B$};
+\end{tikzpicture}
+\caption{\chg{Action of the nine $\Delta_{\mathrm{BPS}}=0$ Poincar\'e supercharges $(Q_+^I,\bar Q_{\dot a,I})$ across the $\theta$-expansion of $C^A(x^+,\theta)$~\eqref{eq-appF-component-Qplus}--\eqref{eq-appF-component-barQ}, with $Q_+^Ib_A=0$ and $\bar Q_{\dot a,I}c^A=0$ at the two ends. Each upward step $Q_+^I$ raises $\deg_\theta$ by $+1$ with zero derivatives; each downward step $\bar Q_{\dot a,I}$ lowers $\deg_\theta$ by $-1$ and adds $\partial_{+\dot a}$, closing onto $\{Q_+^I,\bar Q_{\dot a,J}\}=\delta^I{}_J\partial_{+\dot a}$~\eqref{eq-appF-supertranslation-alg}.}}
+\label{fig-appF-theta-ladder}
+\end{figure}
+
+Within the full four-dimensional superconformal algebra $\mathfrak{psu}(2,2|4)$, the subalgebra of $\Delta_{\mathrm{BPS}}=0$ generators modulo $(Q_-^4,S^-{}_4)$ is $\mathfrak{psu}(1,2|3)$~\cite{ChangYin,SaberiWilliams}, realized geometrically on $\mathbb C^{2|3}$ by superdivergence-free projective vector fields preserving the holomorphic Berezinian volume form $\Omega\,d^3\theta=2\,dx^{+\dot+}\wedge dx^{+\dot-}\,d^3\theta$ and the Chern--Simons action~\eqref{eq-A-15}.
+
+\rthm{\chg{Proposition}}{prop-appF-psu123}{\chg{All-loop equivariance and the twisted $\mathfrak{psu}(1,2|3)$ algebra}}
+\emph{(i) On local-operator cochains built from $C^A(x^+,\theta)$, the holomorphic translations $P_{+\dot a}=\partial_{+\dot a}$, the $SL(2)_R\times SU(3)_R$ rotations, and the nine supercharges $(Q_+^I,\bar Q_{\dot a,I})$ of~\eqref{eq-appF-Qplus-superfield} graded-commute with every loop supercharge $Q_n$ ($n\ge0$) and act as graded derivations of the marked quantum product $\star$:}
+\begin{equation}\label{eq-appF-all-loop-comm}
+[\mathbf Q,\,P_{+\dot a}]=0,\qquad
+\{\mathbf Q,\,Q_+^I\}=0,\qquad
+\{\mathbf Q,\,\bar Q_{\dot a,I}\}=0.
+\end{equation}
+\emph{(ii) Writing $\mathcal E=x^{+\dot c}\frac{\partial}{\partial x^{+\dot c}}+\theta_K\frac{\partial_L}{\partial\theta_K}$, the nine $\Delta_{\mathrm{BPS}}=0$ conformal supercharges $(\bar S^{\dot a,I},S^+_I)$ and two holomorphic special conformal generators $K^{+\dot a}$ act at tree level on $C^A(x^+,\theta)$ by the superdivergence-free vector fields}
+\begin{equation}\label{eq-appF-conformal-vfs}
+\bar S_0^{\dot a,I}C^A=-\frac12\,x^{+\dot a}\frac{\partial_L C^A}{\partial\theta_I},\qquad
+S_{0,I}^+C^A=-\theta_I\,\mathcal E C^A,\qquad
+K_0^{+\dot a}C^A=-\frac12\,x^{+\dot a}\,\mathcal E C^A,
+\end{equation}
+\emph{which satisfy $\{Q_0,\bar S_0^{\dot a,I}\}=\{Q_0,S_{0,I}^+\}=[Q_0,K_0^{+\dot a}]=0$ on cochains and close with $(P_{+\dot a},Q_+^I,\bar Q_{\dot a,I})$ and the linear $SL(2)_R\times SU(3)_R\times U(1)$ generators into $\mathfrak{psu}(1,2|3)$:}
+\begin{equation}\label{eq-appF-psu123-brackets}
+\begin{aligned}
+[\bar S_0^{\dot a,I},\,P_{+\dot b}]&=\delta_{\dot b}{}^{\dot a}Q_+^I, &\qquad
+[S_{0,I}^+,\,P_{+\dot a}]&=\bar Q_{\dot a,I},\\
+[K_0^{+\dot a},\,Q_+^I]&=\bar S_0^{\dot a,I}, &\qquad
+[K_0^{+\dot a},\,\bar Q_{\dot b,I}]&=\delta_{\dot b}{}^{\dot a}S_{0,I}^+,\\
+\{\bar S_0^{\dot a,J},\,S_{0,I}^+\}&=\delta^J{}_I K_0^{+\dot a}, &\qquad
+\{\bar S_0^{\dot a,I},\,\bar S_0^{\dot b,J}\}&=\{S_{0,I}^+,\,S_{0,J}^+\}=0,\\
+\{Q_+^J,\,S_{0,I}^+\}&=\delta^J{}_I\mathcal E-\theta_I\frac{\partial_L}{\partial\theta_J}, &\qquad
+[K_0^{+\dot a},\,P_{+\dot b}]&=\delta_{\dot b}{}^{\dot a}\mathcal E+x^{+\dot a}\frac{\partial}{\partial x^{+\dot b}},\\
+\{\bar Q_{\dot b,J},\,\bar S_0^{\dot a,I}\}&=\delta_J{}^I x^{+\dot a}\frac{\partial}{\partial x^{+\dot b}}+\delta_{\dot b}{}^{\dot a}\theta_J\frac{\partial_L}{\partial\theta_I}. & &
+\end{aligned}
+\end{equation}
+\emph{At an insertion point $x^+=0$, $\bar S_0^{\dot a,I}$ annihilates undifferentiated letters and substitutes $+Q_+^I$ for one $\partial_{+\dot a}$ derivative,}
+\begin{equation}\label{eq-appF-Sbar-jet}
+\bar S_0^{\dot a,I}\bigl(\partial_{+\dot b_1}\cdots\partial_{+\dot b_m}X\bigr)(0)
+=\sum_{r=1}^m\delta_{\dot b_r}{}^{\dot a}\,\partial_{+\dot b_1}\cdots\widehat{\partial_{+\dot b_r}}\cdots\partial_{+\dot b_m}(Q_+^IX)(0),
+\end{equation}
+\emph{shifting $(\Delta\Theta;\,\Delta n_{\dot a})=(+1;-1)$ and lowering $2(E+J_L)=2\Theta+3(n_++n_-)$ by $1$, and anticommutes with the one-loop differential $d_1$ on $\mathrm{BPS}_{\hbar^0}=H(Q_0)$.}
+
+\begin{v3proofbox}
+\textbf{Proof.} (i) At $n=0$, $Q_0C^A=\frac{i}{2}C^A{}_{BC}C^BC^C$ is pointwise algebraic in $(x^+,\theta)$, so every graded derivation of pointwise superfield multiplication---including $P_{+\dot a}$, $Q_+^I$, $\bar Q_{\dot a,I}$, and the projective vector fields~\eqref{eq-appF-conformal-vfs}---graded-commutes with $Q_0$. For $n\ge1$, in the closed-form fan operator $Q_n$ of Theorem~\ref{b-00431} (and similarly in every marked product graph of $\star$), all superfields and displaced functional derivatives inside the Berezin integral $\int d^3\theta$ share a single odd coordinate $\theta$. Translation invariance of $\int d^3\theta$ immediately gives $\{Q_n,Q_+^I\}=0$. For $\bar Q_{\dot b,I}$, acting prior to $Q_n$ inserts $-\theta_I\partial_{+\dot b}C^{A_j}(x^++z_j^+,\theta)=2\theta_I\frac{\partial}{\partial z_j^{+\dot b}}C^{A_j}(x^++z_j^+,\theta)$ on spoke $j$ ($1\le j\le n+1$). Integrating $\frac{\partial}{\partial z_j^{+\dot b}}$ by parts over $\int\prod_{j=1}^{n+1}d^2z_j$ applies $-2\sum_{j=1}^{n+1}\frac{\partial}{\partial z_j^{+\dot b}}$ to the two translated output arguments $x^++x_1^+(r,z)$ and $x^++x_{n+1}^+(r,z)$. Because $x_1^+(r,z)=\sum_{j=1}^{n+1}a_j(r)z_j^+$ and $x_{n+1}^+(r,z)=\sum_{j=1}^{n+1}b_j(r)z_j^+$ have unit current sums $\sum_{j=1}^{n+1}a_j(r)=\sum_{j=1}^{n+1}b_j(r)=1$ by Kirchhoff current conservation, this shift equals $\partial_{+\dot b}$ acting on the two output superfields multiplied by $\theta_I$, cancelling $\bar Q_{\dot b,I}Q_n$ identically.
+
+(ii) Writing homogeneous coordinates $(Z^0,Z^{\dot+},Z^{\dot-}\mid\theta_1,\theta_2,\theta_3)=(1,x^{+\dot+},x^{+\dot-}\mid\theta_1,\theta_2,\theta_3)$ on $\mathbb{CP}^{2|3}$, supertraceless matrices in $\mathfrak{psl}(3|3)$ induce projective vector fields on $\mathbb C^{2|3}$ with vanishing superdivergence, since the three even homogeneous coordinates balance the three odd coordinates ($\frac{\partial}{\partial x^{+\dot a}}(x^{+\dot a}x^{+\dot b})-\frac{\partial_L}{\partial\theta_I}(\theta_Ix^{+\dot b})=(3-3)x^{+\dot b}=0$, and $\frac{\partial}{\partial x^{+\dot a}}(\theta_Jx^{+\dot a})-\frac{\partial_L}{\partial\theta_I}(\theta_I\theta_J)=(2-2)\theta_J=0$). Direct evaluation of the active commutators ($[\widehat{\mathcal D}_1,\widehat{\mathcal D}_2]_{\mathrm{graded}}C^A=-[\mathcal V_1,\mathcal V_2]_{\mathrm{graded}}C^A$ for the coordinate operators $\mathcal V_i$) yields~\eqref{eq-appF-psu123-brackets}, and differentiating~\eqref{eq-appF-conformal-vfs} with $\partial_{+\dot b}=-2\frac{\partial}{\partial x^{+\dot b}}$ at $x^+=0$ gives~\eqref{eq-appF-Sbar-jet} (furnishing the level-lowering substitutions of Sections~\ref{sec-v3-fortuity} and~\ref{sec-orthogonal-glueball-details}). Finally, expanding the quantum superconformal anticommutator $\{\mathbf Q,\bar S^{\dot a,I}\}=0$ for $\bar S^{\dot a,I}=\bar S_0^{\dot a,I}+\hbar\bar S_1^{\dot a,I}+\cdots$ at order $\hbar$ gives $Q_0\bar S_1^{\dot a,I}+\bar S_1^{\dot a,I}Q_0+Q_1\bar S_0^{\dot a,I}+\bar S_0^{\dot a,I}Q_1=0$; restricting to $\mathcal O_0\in\ker Q_0$ and projecting modulo $\operatorname{im}Q_0$ gives $\{d_1,\bar S_0^{\dot a,I}\}[\mathcal O_0]_{\hbar^0}=0$.~\hfill\qedsymbol
+\end{v3proofbox}
+\endgroup

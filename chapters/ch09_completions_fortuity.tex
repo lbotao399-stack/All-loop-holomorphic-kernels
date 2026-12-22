@@ -1,0 +1,641 @@
+\section{Multi-graviton completions and obstruction equations}\label{sec-lifting}
+
+Quantum multiplication constructs perturbatively closed multi-graviton operators in $\mathcal N=4$ Yang--Mills theory. In Section~\ref{sec-graviton-closure} we prove that every iterated marked product of single-graviton representatives is $\mathbf Q$-closed to all loop orders and terminates at a finite order in $\hbar$ (Theorem~\ref{b-00630}), and in Section~\ref{sec-graviton-example} we evaluate an explicit two-graviton product to illustrate how the one-loop contact term of $A\star B$ cancels the anomalous variation $Q_1(AB)$.\footnote{A closed multi-graviton can be the target of an incoming differential. If $\mathbf QX=\hbar^r\mathcal O$, its completed class is $\hbar^r$-torsion and vanishes after $\hbar$ is inverted. At one loop in $SO(7)$, the source is a fortuitous black-hole class and the target is a multi-graviton~\cite[Section 3]{KonishiBH}. Section~\ref{sec-results-SOSp} gives further examples at one\chg{, three, four, five, seven and nine} loops.}
+
+Section~\ref{sec-homotopy-transfer} then develops the successive homotopy-transfer framework that uses the loop operators $Q_n$ to compute the higher-loop differentials $d_r$ on $\mathrm{BPS}_{\hbar^{r-1}}$, establishes the choice-independence and rational dual-functional certification of $d_r\ne 0$ (Proposition~\ref{prop-ch9-subspace-certificate}), proves the fortuitous bound~\eqref{eq-sum-rank} on the total lifting rank across all loop orders (Corollary~\ref{cor-ch9-fortuitous-bound}), and characterizes operator-mixing and renormalization ambiguities (Theorem~\ref{product-uniqueness-ch9-p01}). Because every multi-graviton class admits a closed completion, no differential $d_r$ can map one multi-graviton class to another: every perturbative lift pairs a fortuitous class either with a multi-graviton class or with another fortuitous class, reducing the lifting census from the full classical cohomology to its fortuitous quotient. The computer implementation and complete sector tables are archived in~\cite{Repo}.
+
+\subsection{Perturbative closure of multi-gravitons}\label{sec-graviton-closure}
+
+The single-graviton representatives of Chang and Yin~\cite[Section 4]{ChangYin} are components of $\operatorname{Tr}(dC)^p$, where
+\begin{equation}\label{b-00629}
+dC=dx^{+\dot a}\frac{\partial C}{\partial x^{+\dot a}}
++d\theta_I\frac{\partial_LC}{\partial\theta_I}.
+\end{equation}
+
+\rthm{Theorem}{b-00630}{All-order perturbative closure of multi-gravitons} \emph{Let $G_1,\ldots,G_m$ be single-graviton representatives. Every iterated quantum product $\mathcal O$ of these operators, with any fixed bracketing, satisfies}
+\begin{equation}\label{eq-multigraviton-closure}
+\mathbf Q\mathcal O=0,\qquad
+\left.\mathcal O\right|_{\hbar=0}=G_1\cdots G_m.
+\end{equation}
+\emph{For each fixed component, its perturbative completion has finitely many terms in $\hbar$.}
+
+\begin{proofbox}
+\textbf{Proof.} The classical differential~\eqref{eq-A-15} acts on $dC$ and $\operatorname{Tr}(dC)^p$ by
+\begin{equation}\label{eq-2-58}
+Q_0(dC)=[C,dC],\qquad Q_0\operatorname{Tr}(dC)^p=\operatorname{Tr}[C,(dC)^p]=0.
+\end{equation}
+Consider first a single graviton $G$. At loop order $n\ge1$, the auxiliary Grassmann factor of the $Q_n$ fan kernel reads
+\begin{equation}\label{eq-graviton-odd-factor}
+\prod_{j=1}^{n}\prod_{I=1}^{3}
+\bigl(\theta_I^{(j)}-\theta_I^{(j+1)}\bigr).
+\end{equation}
+A nonzero coincident value requires at least $3n$ odd derivatives, whereas each of the $n+1$ contracted factors of $dC$ supplies at most one, leaving positive odd degree $3n-(n+1)=2n-1>0$ in the relative Grassmann coordinates. Equivalently, in~\eqref{eq-2-8} all $n+1$ functional derivatives carry the same odd argument $\theta$: each contraction with $dC(\theta')$ leaves at least two of the three factors $\theta_I-\theta'_I$, so the product of the $n+1$ contractions has degree at least $2(n+1)>3$ in $\theta-\theta'$ and vanishes identically before any component of $\operatorname{Tr}(dC)^p$ is extracted:
+\begin{equation}\label{eq-2-60}
+Q_0G=0,\qquad Q_nG=0\quad(n\geq1).
+\end{equation}
+Applying the Leibniz identity~\eqref{eq-chain} at each binary vertex of an iterated marked product gives
+\begin{equation}\label{b-00642}
+\mathbf Q(A\star B)
+=(\mathbf QA)\star B+(-1)^{|A|}A\star(\mathbf QB)=0
+\qquad(\mathbf QA=\mathbf QB=0),
+\end{equation}
+so induction on $m$ proves $\mathbf Q\mathcal O=0$, while the leading term of each binary product is ordinary multiplication~\cite[Section 5]{ChangYin}. Finiteness in $\hbar$ follows from Corollary~\ref{local-ch8-finite-product-corollary} in Section~\ref{the-graph-formula}.~\hfill\qedsymbol
+\end{proofbox}
+
+For example, for two single gravitons $G_1$ and $G_2$, the marked product $G_1\star G_2$ furnishes an explicit quantum completion of $G_1G_2$ (up to the finite $\hbar$-mixing freedom classified in Theorem~\ref{product-uniqueness-ch9-p01}); equivalently, $G_1G_2$ is never lifted by a failure of $\mathbf Q$-closure.
+
+\paragraph{\chg{Sharp loop-order bound for multi-graviton products.}}
+\chg{Beyond the $\deg_\theta$ bound of Corollary~\ref{local-ch8-finite-product-corollary}, the odd delta functions impose a uniform arity bound independent of trace lengths and derivative orders~\cite{GravitonLoopBound}. Let $G_1,\ldots,G_m$ ($m\ge2$) be single-graviton components of $\operatorname{Tr}(dC)^p$ (allowing arbitrary total holomorphic derivatives), and let $\mathcal O$ be their marked product under any fixed binary bracketing. In an $n$-loop Wick graph ($n\ge1$) with $s$ internal cubic-to-cubic edges, collapsing the internal forest along $\delta^{(3)}(\theta)$-edges leaves $n-s$ interaction triples $\eta$ connected to the $m$ inputs by $2n-s$ spokes; each spoke retains two linear odd covectors annihilating its input polarization $u^{(i)}$ and the common three-dimensional $\theta$-translation, so exterior-degree counting gives $2(2n-s)\le 2m+3(n-s)-3$, hence}
+\begin{equation}\label{eq-sharp-multigraviton-bound}
+\chg{n+s\;\le\;2m-3,\qquad
+[\hbar^n]\mathcal O=0\quad(n>2m-3),}
+\end{equation}
+\chg{with generic nonvanishing of the odd wedge characterized by planar Laman sparsity on the $m$ inputs ($|E_S|\le 2|V_S|-3$ for every subset $|V_S|\ge2$). In particular, \emph{every binary graviton product $G_1\star G_2$ ($m=2$) is one-loop exact} ($[\hbar^n](G_1\star G_2)=0$ for all $n\ge2$, regardless of trace lengths or jet orders), while at the extreme order $n=2m-3$ necessarily $s=0$ (all interaction components are singletons whose pairs form a Laman graph on the $m$ inputs). At every fixed compact simple gauge algebra $\mathfrak g$, the upper bound $n=2m-3$ is attained on cochains for every $m\ge2$ using holomorphically differentiated gravitons (with minimum input derivative order growing as $O(m^{3/2})$ by ghost-jet shell filling)~\cite{GravitonLoopBound}.}
+
+\paragraph{The graviton part of the cohomology.}\label{the-graviton-part-of-the-cohomology}
+At finite rank $N$, the classical cohomology $\mathrm{BPS}_{\hbar^0}=H(Q_0)$ splits into the graviton subalgebra, spanned by polynomials in single-graviton classes, and the remaining fortuitous classes~\cite{microstates}. Theorem~\ref{b-00630} equips every class in the graviton part with an explicit all-order closed completion obtained by replacing ordinary products of single-graviton representatives by marked products $\star$. By Theorem~\ref{b-00513}, the resulting $\mathbf Q$-cohomology class is independent of bracketing, and exchanging adjacent homogeneous factors $G_i,G_j$ multiplies the class by $(-1)^{|G_i||G_j|}$. The same construction dresses any closed completion $\mathcal O[\mathcal O_0]$ of a fortuitous core $\mathcal O_0$: the product $G\star\mathcal O[\mathcal O_0]$ is again $\mathbf Q$-closed.
+
+\subsection{An explicit example}\label{sec-graviton-example}
+
+Take the two single-graviton representatives
+\begin{equation}\label{eq-gravitoninputs}
+A=\delta^{XY}(\gamma^1)_X(\gamma^1)_Y,
+\qquad B=(\gamma^2)_X(\beta_1)^X,
+\qquad\mathcal O_0=AB.
+\end{equation}
+Equation~\eqref{eq-A-13}, with left Grassmann differentiation, identifies both operators as components of $\operatorname{Tr}(dC)^2$:
+\begin{equation}\label{local-ch8-graviton-component-extraction}
+\begin{aligned}
+A&=\left.\delta_{AB}\frac{\partial_L C^A}{\partial\theta_1}
+\frac{\partial_L C^B}{\partial\theta_1}\right|_{\theta=0},\\
+B&=-\frac12\left.\frac{\partial_L}{\partial\theta_3}
+\left(\delta_{AB}\frac{\partial_L C^A}{\partial\theta_2}
+\frac{\partial_L C^B}{\partial\theta_2}\right)\right|_{\theta=0}.
+\end{aligned}
+\end{equation}
+Gauge invariance gives $Q_0A=0$, and for $B$ the superpotential term gives
+\begin{equation}\label{b-00658}
+Q_0B=-iC^{XYZ}(\gamma^2)_X(\gamma^2)_Y(\gamma^3)_Z=0,
+\end{equation}
+while $Q_nA=Q_nB=0$ ($n\ge1$) by Theorem~\ref{b-00630}. By contrast, the classical product $\mathcal O_0=AB$ is not $Q_1$-closed; evaluating~\eqref{eq-2-8} at $n=1$ gives
+\begin{equation}\label{eq-scalarfermionQ1}
+Q_1\mathcal O_0
+=\frac{\chg{1}}{32\pi^2}
+C^X{}_{RD}C^{YR}{}_E
+(\gamma^1)_X(\gamma^2)_Y
+(\partial_{+\dot a}c^D)(\partial_+{}^{\dot a}c^E).
+\end{equation}
+Without the quantum product, deciding whether $[\mathcal O_0]_{\hbar^0}$ survives at one loop requires testing linear-algebraically whether the right-hand side of~\eqref{eq-scalarfermionQ1} is $Q_0$-exact: if $\mathrm{RHS}=Q_0\mathcal O'$, then $\mathcal O_0-\hbar\mathcal O'$ is closed through $O(\hbar)$ (and cannot be $\mathbf Q$-exact because $\mathcal O_0$ carries no derivatives), whereas otherwise $[\mathcal O_0]_{\hbar^0}$ is lifted together with another class in $\mathrm{BPS}_{\hbar^0}$.
+
+With the quantum product, no linear-system search is needed: Theorem~\ref{b-00630} guarantees that $\mathcal O_1=[\hbar](A\star B)$ solves $Q_0\mathcal O_1=-Q_1\mathcal O_0$ directly:
+\begin{equation}\label{eq-2-65}
+\begin{aligned}
+\mathcal O_1
+&=\{\mathcal I,A,B\}^{\gamma,0}\\
+&=\underbrace{\frac{i}{32\pi^2}}_{\text{prefactor \eqref{eq-2-34}}}
+\cdot\underbrace{\frac12}_{\int_{\Delta^2}dr_1dr_2}
+\cdot\underbrace{(\chg{-i})}_{\partial C^D|_{\theta=0}}
+\cdot\underbrace{(-2)}_{\delta A/\delta C^Y}
+\cdot\underbrace{(-1)}_{\delta B/\delta C^Z}
+\cdot\underbrace{(-1)}_{\text{Koszul sign}}\,
+C_D{}^{XY}(\partial_{+\dot a}c^D)
+(\partial_+{}^{\dot a}(\gamma^1)_X)(\gamma^2)_Y\\
+&=\chg{-\frac{1}{32\pi^2}}C_D{}^{XY}(\partial_{+\dot a}c^D)
+(\partial_+{}^{\dot a}(\gamma^1)_X)(\gamma^2)_Y.
+\end{aligned}
+\end{equation}
+Let us verify explicitly that $Q_0\mathcal O_1+Q_1\mathcal O_0=0$. Expanding $Q_0\mathcal O_1$ gives
+\begin{equation}\label{eq-scalarfermionexpand}
+\begin{aligned}
+Q_0\mathcal O_1={}&\frac{\chg{1}}{32\pi^2}C_D{}^{XY}\Bigl[
+-C^D{}_{EF}(\partial_{+\dot a}c^E)c^F
+(\partial_+{}^{\dot a}(\gamma^1)_X)(\gamma^2)_Y\\
+&+C_{XE}{}^F(\partial_{+\dot a}c^D)
+(\partial_+{}^{\dot a}c^E)(\gamma^1)_F(\gamma^2)_Y\\
+&+C_{XE}{}^F(\partial_{+\dot a}c^D)c^E
+(\partial_+{}^{\dot a}(\gamma^1)_F)(\gamma^2)_Y\\
+&+C_{YE}{}^F(\partial_{+\dot a}c^D)
+(\partial_+{}^{\dot a}(\gamma^1)_X)c^E(\gamma^2)_F
+\Bigr].
+\end{aligned}
+\end{equation}
+The first, third, and fourth lines cancel by the Jacobi identity for $C_{DXY}$,
+\begin{equation}\label{b-00670}
+C_{RX}{}^TC_{TYZ}+C_{RY}{}^TC_{XTZ}+C_{RZ}{}^TC_{XYT}=0,
+\end{equation}
+leaving the second line:
+\begin{equation}\label{eq-2-66}
+\begin{aligned}
+Q_0\mathcal O_1
+&=\frac{\chg{1}}{32\pi^2}
+C_D{}^{XY}C_{XE}{}^F(\gamma^1)_F(\gamma^2)_Y
+(\partial_{+\dot a}c^D)(\partial_+{}^{\dot a}c^E)\\
+&=-\frac{\chg{1}}{32\pi^2}
+C^X{}_{RD}C^{YR}{}_{E}(\gamma^1)_X(\gamma^2)_Y
+(\partial_{+\dot a}c^D)(\partial_+{}^{\dot a}c^E)
+=-Q_1\mathcal O_0.
+\end{aligned}
+\end{equation}
+The one-loop contact term of $A\star B$ thus cancels the anomalous one-loop variation of $AB$. Moreover, since $\deg_\theta\mathcal O_0=5$ and $\deg_\theta\mathcal O_1=2$, the component-degree bound~\eqref{eq-2-63}--\eqref{eq-graviton-differential-degree} forces all higher-loop contributions to vanish:
+\begin{equation}\label{eq-finiteexample}
+\begin{gathered}
+\mathcal O=A\star B=\mathcal O_0+\hbar\mathcal O_1,\qquad
+Q_{n\ge2}\mathcal O_0=Q_{n\ge1}\mathcal O_1=0,\\
+\mathbf Q\mathcal O
+=\hbar(Q_1\mathcal O_0+Q_0\mathcal O_1)=0.
+\end{gathered}
+\end{equation}
+Here $\mathcal O_0+\hbar\mathcal O_1$ is already the exact all-order perturbative completion; for higher-charge multi-graviton words where $Q_2\mathcal O_0\ne0$, the higher orders of $A\star B$ supply the required completions systematically\chg{ (for instance, on the level-$18$ $SU(N)$ ($N\ge3$) multi-graviton word $\mathcal O_0=\operatorname{tr}(\gamma^1\beta_3)\operatorname{tr}(\gamma^2\beta_1)\operatorname{tr}(\gamma^3\beta_2)\in(3,3,3;0,0)_6$, where $Q_0Q_2\mathcal O_0=-Q_1^2\mathcal O_0\ne0$ makes the direct three-input fan $Q_2\mathcal O_0$ indispensable in $Q_2\mathcal O_0+Q_1\mathcal O_1+Q_0\mathcal O_2=0$~\cite{N4TwoLoopG2})}.
+
+\subsection{Homotopy transfer and successive obstructions}\label{sec-homotopy-transfer}
+
+The loop operators $Q_n$ organize the perturbative cocycle condition $\mathbf Q\mathcal O=0$ into a hierarchy of linear obstruction equations:
+\begin{equation}\label{eq-liftingequations}
+\mathbf Q\bigl(\mathcal O_0+\hbar\mathcal O_1+\hbar^2\mathcal O_2+\cdots\bigr)=0
+\quad\Longleftrightarrow\quad
+\sum_{\substack{j=0\\\text{loop orders}}}^{s}Q_j\mathcal O_{s-j}=0
+\qquad(s\ge0).
+\end{equation}
+We write $\mathrm{BPS}_{\hbar^r}$ for the space of cohomology classes surviving the obstruction differentials $d_1,\ldots,d_r$, after quotienting at each step by the coboundaries in $\operatorname{im}d_r$:
+\begin{equation}\label{eq-page-iterated}
+\begin{gathered}
+\mathrm{BPS}_{\hbar^0}=H(Q_0),\qquad
+\mathrm{BPS}_{\hbar}=H(\mathrm{BPS}_{\hbar^0},d_1),\qquad
+\mathrm{BPS}_{\hbar^2}=H(\mathrm{BPS}_{\hbar},d_2),\\
+\mathrm{BPS}_{\hbar^r}^{k}
+=\frac{\ker\bigl(d_r:\mathrm{BPS}_{\hbar^{r-1}}^{k}\to\mathrm{BPS}_{\hbar^{r-1}}^{k+1}\bigr)}
+{\operatorname{im}\bigl(d_r:\mathrm{BPS}_{\hbar^{r-1}}^{k-1}\to\mathrm{BPS}_{\hbar^{r-1}}^{k}\bigr)}
+\qquad(r\ge1).
+\end{gathered}
+\end{equation}
+Here $k=\mathrm{gh}-2J_L$ is the cochain degree, combining the BV ghost number $\mathrm{gh}$ and the undotted spin $J_L$: the BRST differential carries $(\Delta\mathrm{gh},\Delta J_L)=(1,0)$ and the supercharge carries $(0,-\tfrac12)$, so every $Q_n$ and every $d_r$ raises $k$ by $+1$. On physical ghost-number-zero operators $k=-2J_L$, while Koszul signs $(-1)^{|A|}$ continue to use the fermion number $|A|$ (modulo $2$).
+Writing $[\mathcal O_0]_{\hbar^{r-1}}$ for the class of a survivable representative in $\mathrm{BPS}_{\hbar^{r-1}}$, the one-loop differential is $d_1[\mathcal O_0]_{\hbar^0}=[Q_1\mathcal O_0]_{\hbar^0}$, and the $r$-loop obstruction differential acts on a representative admitting a partial completion $\mathcal O_0+\hbar\mathcal O_1+\cdots+\hbar^{r-1}\mathcal O_{r-1}$ by
+\begin{equation}\label{local-ch8-obstruction-definition}
+d_r[\mathcal O_0]_{\hbar^{r-1}}=
+\left[\sum_{\substack{j=1\\\text{loop orders}}}^{r}Q_j\mathcal O_{r-j}\right]_{\hbar^{r-1}},
+\qquad
+\sum_{\substack{j=0\\\text{loop orders}}}^{s}Q_j\mathcal O_{s-j}=0\quad(0\le s<r).
+\end{equation}
+To compute the successive differentials systematically, choose at each stage $r\ge0$ an inclusion of representatives $i_r:\mathrm{BPS}_{\hbar^r}\to\mathrm{BPS}_{\hbar^{r-1}}$ (where $\mathrm{BPS}_{\hbar^{-1}}$ denotes the local-operator cochain complex with $d_0=Q_0$, so $i_0:H(Q_0)\to\ker Q_0$), a projection $\pi_r$ in the reverse direction, and a degree-$-1$ contracting homotopy $h_r$ satisfying the standard SDR (strong deformation retraction) identities
+\begin{equation}\label{eq-page-contraction}
+\begin{gathered}
+\pi_ri_r=1,\qquad d_ri_r=\pi_rd_r=0,\qquad
+d_rh_r+h_rd_r=1-i_r\pi_r,\\
+h_ri_r=\pi_rh_r=h_r^2=0.
+\end{gathered}
+\end{equation}
+
+\begin{figure}[H]\centering
+\includegraphics[width=.98\linewidth]{figures/ch9-contraction.pdf}
+\caption{The contraction of $d_r$, $r\ge1$: $i_r$ selects cohomology representatives and $h_r$ returns a primitive of each boundary.}\label{b-00686}
+\end{figure}
+Explicitly (Figure~\ref{b-00686}), choosing a subspace of cocycle representatives for $\ker d_r/\operatorname{im}d_r$ and a direct-sum complement to $\ker d_r$, $h_r$ inverts $d_r$ from $\operatorname{im}d_r$ onto that complement and vanishes on the remaining summands; on any $d_r$-cocycle $a$, the retraction separates its chosen representative from its $d_r$-exact piece:
+\begin{equation}\label{local-ch8-representative-decomposition}
+d_ra=0\quad\Longrightarrow\quad
+a=i_r\pi_ra+\underbrace{d_rh_ra}_{\text{exact part}}.
+\end{equation}
+
+\rthm{Proposition}{prop-ch8-transfer-validity}{Successive homotopy transfer}
+Let $\mathbf Q^{(0)}=\mathbf Q$, and suppose at stage $r\ge0$ that $(\mathbf Q^{(r)})^2=0$ on $\mathrm{BPS}_{\hbar^{r-1}}[[\hbar]]$ (the formal $\hbar$-series with coefficients in $\mathrm{BPS}_{\hbar^{r-1}}$, or in the local-operator complex at $r=0$) with $\hbar^0$ term $d_r$:
+\begin{equation}\label{eq-splitting-relations}
+\begin{gathered}
+\mathbf Q^{(0)}=Q_0+\hbar Q_1+\hbar^2Q_2+\cdots,\\
+\mathbf Q^{(r)}=d_r+\hbar\bigl([\hbar]\mathbf Q^{(r)}\bigr)
++\hbar^2\bigl([\hbar^2]\mathbf Q^{(r)}\bigr)+\cdots,
+\qquad d_r=[\hbar^0]\mathbf Q^{(r)}.
+\end{gathered}
+\end{equation}
+Then the homological perturbation formulas \cite[Lemma 2.4]{Crainic} define a deformed contraction $(i_r(\hbar),\pi_r(\hbar),h_r(\hbar))$ and a transferred differential $\mathbf Q^{(r+1)}$ on $\mathrm{BPS}_{\hbar^r}[[\hbar]]$:
+\begin{equation}\label{eq-page-transfer}
+\begin{aligned}
+i_r(\hbar)&=\bigl[1+h_r(\mathbf Q^{(r)}-d_r)\bigr]^{-1}i_r,\\
+\pi_r(\hbar)&=\pi_r\bigl[1+(\mathbf Q^{(r)}-d_r)h_r\bigr]^{-1},\\
+h_r(\hbar)&=\bigl[1+h_r(\mathbf Q^{(r)}-d_r)\bigr]^{-1}h_r,\\
+\hbar\mathbf Q^{(r+1)}&=\pi_r(\mathbf Q^{(r)}-d_r)i_r(\hbar),\\
+d_{r+1}&=[\hbar^0]\mathbf Q^{(r+1)}
+=\pi_r\bigl([\hbar]\mathbf Q^{(r)}\bigr)i_r.
+\end{aligned}
+\end{equation}
+Passing to $d_r$-cohomology eliminates the constant-order differential $d_r$ and transports all higher orders into $\hbar\mathbf Q^{(r+1)}$ (Figure~\ref{fig-full-transfer}), satisfying
+\begin{figure}[H]\centering
+\includegraphics[width=.98\linewidth]{figures/ch9-full-transfer.pdf}
+\caption{Transfer of the full differential, $r\ge1$; the lower arrow retains the factor $\hbar$.}\label{fig-full-transfer}
+\end{figure}
+\begin{equation}\label{eq-page-transfer-identities}
+\begin{aligned}
+\mathbf Q^{(r)}i_r(\hbar)&=\hbar i_r(\hbar)\mathbf Q^{(r+1)},\\
+\pi_r(\hbar)\mathbf Q^{(r)}&=\hbar\mathbf Q^{(r+1)}\pi_r(\hbar),\\
+\mathbf Q^{(r)}h_r(\hbar)+h_r(\hbar)\mathbf Q^{(r)}&=1-i_r(\hbar)\pi_r(\hbar),\\
+\pi_r(\hbar)i_r(\hbar)&=1,\qquad (\mathbf Q^{(r+1)})^2=d_{r+1}^2=0.
+\end{aligned}
+\end{equation}
+
+\begin{proofbox}
+\textbf{Proof.} Because $\mathbf Q^{(r)}-d_r$ has zero $\hbar^0$ term, the geometric series for the resolvents truncate at finite length at every fixed power $\hbar^n$:
+\begin{equation}\label{eq-ch8-transfer-inverses}
+\begin{aligned}
+[\hbar^n]\bigl[1+h_r(\mathbf Q^{(r)}-d_r)\bigr]^{-1}
+&=[\hbar^n]\sum_{\substack{\ell=0\\\text{operator powers}}}^{n}
+(-1)^\ell\bigl[h_r(\mathbf Q^{(r)}-d_r)\bigr]^\ell,\\
+[\hbar^n]\bigl[1+(\mathbf Q^{(r)}-d_r)h_r\bigr]^{-1}
+&=[\hbar^n]\sum_{\substack{\ell=0\\\text{operator powers}}}^{n}
+(-1)^\ell\bigl[(\mathbf Q^{(r)}-d_r)h_r\bigr]^\ell.
+\end{aligned}
+\end{equation}
+Clearing denominators gives the resolvent relations
+\begin{equation}\label{eq-ch8-transfer-resolvent-identities}
+\begin{aligned}
+i_r(\hbar)&=i_r-h_r(\hbar)(\mathbf Q^{(r)}-d_r)i_r,\\
+\pi_r(\hbar)&=\pi_r-\pi_r(\mathbf Q^{(r)}-d_r)h_r(\hbar),\\
+h_r(\hbar)&=h_r\bigl[1+(\mathbf Q^{(r)}-d_r)h_r\bigr]^{-1},
+\end{aligned}
+\end{equation}
+which together with the side conditions $h_r^2=h_ri_r=\pi_rh_r=0$ imply
+\begin{equation}\label{eq-ch8-transfer-retraction-proof}
+\begin{gathered}
+h_r(\hbar)^2=h_r(\hbar)i_r=\pi_rh_r(\hbar)=0,\\
+\begin{aligned}
+\pi_r(\hbar)i_r(\hbar)
+&=\pi_ri_r-\pi_rh_r(\hbar)(\mathbf Q^{(r)}-d_r)i_r\\
+&\quad-\pi_r(\mathbf Q^{(r)}-d_r)h_r(\hbar)i_r
++\pi_r(\mathbf Q^{(r)}-d_r)h_r(\hbar)^2(\mathbf Q^{(r)}-d_r)i_r=1,\\
+h_r(\hbar)i_r(\hbar)&=\pi_r(\hbar)h_r(\hbar)=0.
+\end{aligned}
+\end{gathered}
+\end{equation}
+Using $(\mathbf Q^{(r)})^2=d_r^2=0$, we have
+\begin{equation}\label{eq-ch8-transfer-perturbation-algebra}
+(\mathbf Q^{(r)}-d_r)\mathbf Q^{(r)}
++\mathbf Q^{(r)}(\mathbf Q^{(r)}-d_r)
+=(\mathbf Q^{(r)}-d_r)^2,
+\end{equation}
+and multiplying $\mathbf Q^{(r)}h_r(\hbar)+h_r(\hbar)\mathbf Q^{(r)}$ on both sides by the resolvent denominators yields
+\begin{equation}\label{eq-ch8-transfer-homotopy-calculation}
+\begin{aligned}
+&\bigl[1+h_r(\mathbf Q^{(r)}-d_r)\bigr]
+\bigl(\mathbf Q^{(r)}h_r(\hbar)+h_r(\hbar)\mathbf Q^{(r)}\bigr)
+\bigl[1+(\mathbf Q^{(r)}-d_r)h_r\bigr]\\
+&=\mathbf Q^{(r)}h_r+h_r\mathbf Q^{(r)}
++h_r\bigl[(\mathbf Q^{(r)}-d_r)\mathbf Q^{(r)}
++\mathbf Q^{(r)}(\mathbf Q^{(r)}-d_r)\bigr]h_r\\
+&=1-i_r\pi_r+(\mathbf Q^{(r)}-d_r)h_r
++h_r(\mathbf Q^{(r)}-d_r)+h_r(\mathbf Q^{(r)}-d_r)^2h_r\\
+&=\bigl[1+h_r(\mathbf Q^{(r)}-d_r)\bigr]
+\bigl[1+(\mathbf Q^{(r)}-d_r)h_r\bigr]-i_r\pi_r.
+\end{aligned}
+\end{equation}
+Applying the two inverses establishes the third identity of~\eqref{eq-page-transfer-identities}; commuting it with $\mathbf Q^{(r)}$ and acting on $i_r(\hbar)$ then gives
+\begin{equation}\label{eq-ch8-transfer-invariance}
+\begin{gathered}
+\mathbf Q^{(r)}i_r(\hbar)\pi_r(\hbar)
+=i_r(\hbar)\pi_r(\hbar)\mathbf Q^{(r)},\qquad
+h_r(\hbar)\mathbf Q^{(r)}i_r(\hbar)=0,\\
+\begin{aligned}
+\pi_r(\hbar)\mathbf Q^{(r)}i_r(\hbar)
+&=\pi_r\mathbf Q^{(r)}i_r(\hbar)
+-\pi_r(\mathbf Q^{(r)}-d_r)h_r(\hbar)\mathbf Q^{(r)}i_r(\hbar)\\
+&=\pi_r(\mathbf Q^{(r)}-d_r)i_r(\hbar)
+=\hbar\mathbf Q^{(r+1)}.
+\end{aligned}
+\end{gathered}
+\end{equation}
+The retraction identities therefore imply the chain-map relations and nilpotence:
+\begin{equation}\label{eq-ch8-transfer-chain-maps-proved}
+\begin{aligned}
+\mathbf Q^{(r)}i_r(\hbar)
+&=i_r(\hbar)\pi_r(\hbar)\mathbf Q^{(r)}i_r(\hbar)
+=\hbar i_r(\hbar)\mathbf Q^{(r+1)},\\
+\pi_r(\hbar)\mathbf Q^{(r)}
+&=\pi_r(\hbar)\mathbf Q^{(r)}i_r(\hbar)\pi_r(\hbar)
+=\hbar\mathbf Q^{(r+1)}\pi_r(\hbar),\\
+0&=\pi_r(\hbar)(\mathbf Q^{(r)})^2i_r(\hbar)
+=\hbar^2(\mathbf Q^{(r+1)})^2,\\
+(\mathbf Q^{(r+1)})^2&=0,\qquad
+d_{r+1}^2=[\hbar^0](\mathbf Q^{(r+1)})^2=0,
+\end{aligned}
+\end{equation}
+since multiplication by $\hbar^2$ is injective on formal power series, and extracting $[\hbar]$ in~\eqref{eq-page-transfer} gives the formula for $d_{r+1}$.~\hfill\qedsymbol
+\end{proofbox}
+Over $\mathbb C[[\hbar]]$, the contraction $(i_r(\hbar),\pi_r(\hbar),h_r(\hbar))$ identifies $H(\mathbf Q^{(r)})$ with $H(\hbar\mathbf Q^{(r+1)})$. Dividing $\hbar\mathbf Q^{(r+1)}$ by $\hbar$ preserves the cocycle space while enlarging the coboundary space by $\hbar$-torsion classes removed at higher loop orders:
+\begin{equation}\label{ch9-rescaling-cohomology}
+\begin{gathered}
+\ker(\hbar\mathbf Q^{(r+1)})=\ker\mathbf Q^{(r+1)},\qquad
+\operatorname{im}(\hbar\mathbf Q^{(r+1)})
+=\hbar\operatorname{im}\mathbf Q^{(r+1)},\\
+H(\hbar\mathbf Q^{(r+1)})
+=\frac{\ker\mathbf Q^{(r+1)}}{\hbar\operatorname{im}\mathbf Q^{(r+1)}},\qquad
+H^k(\mathbf Q^{(r)})\cong\frac{H^k(\mathbf Q)}{\{u\in H^k(\mathbf Q):\hbar^ru=0\}}.
+\end{gathered}
+\end{equation}
+Indeed, because $C^{(r+1)}$ is $\hbar$-torsion-free, the surjective projection $\pi_r(\hbar)_*:H^k(\mathbf Q^{(r)})\twoheadrightarrow H^k(\mathbf Q^{(r+1)})$ kills precisely the classes annihilated by $\hbar$, and iterating through $r$ stages quotients $H^k(\mathbf Q)$ by its $\hbar^r$-torsion submodule. Once $\hbar$ is inverted over the Laurent field $\mathbb C((\hbar))$, rescaling by $\hbar$ is an isomorphism and all $H(\mathbf Q^{(r)})\otimes_{\mathbb C[[\hbar]]}\mathbb C((\hbar))$ are isomorphic via the chosen transfer maps $i_0(\hbar)\cdots i_{r-1}(\hbar)$ to $H(\mathbf Q)\otimes_{\mathbb C[[\hbar]]}\mathbb C((\hbar))$.
+
+\paragraph{Obstructions and corrected representatives.}\label{the-first-obstruction-maps}
+\label{b-00695}\label{local-ch8-transfer-coefficients-intro}%
+Expanding the first transfer $\mathbf Q^{(1)}$ in terms of the loop operators $Q_n$ gives
+\begin{equation}\label{eq-first-page-series}
+\begin{aligned}
+[\hbar^0]\mathbf Q^{(1)}&=\pi_0Q_1i_0,\\
+[\hbar]\mathbf Q^{(1)}&=\pi_0(Q_2-Q_1h_0Q_1)i_0,\\
+[\hbar^2]\mathbf Q^{(1)}&=\pi_0\bigl(Q_3-Q_2h_0Q_1-Q_1h_0Q_2
++Q_1h_0Q_1h_0Q_1\bigr)i_0,
+\end{aligned}
+\end{equation}
+while the first three obstruction differentials $d_1,d_2,d_3$---including at three loops the correction of one-loop representatives in $\mathrm{BPS}_{\hbar^0}$ generated by $h_1$---read
+\begin{equation}\label{b-00699}
+\begin{aligned}
+d_1&=\pi_0Q_1i_0,\\
+d_2&=\pi_1\pi_0(Q_2-Q_1h_0Q_1)i_0i_1,\\
+d_3&=\pi_2\pi_1\pi_0\Bigl[Q_3-Q_2h_0Q_1-Q_1h_0Q_2+Q_1h_0Q_1h_0Q_1\\
+&\hspace{32mm}-(Q_2-Q_1h_0Q_1)i_0h_1\pi_0(Q_2-Q_1h_0Q_1)\Bigr]i_0i_1i_2.
+\end{aligned}
+\end{equation}
+More generally, at every stage $r\ge0$,
+\begin{equation}\label{local-ch8-transfer-coefficients}
+\begin{aligned}
+[\hbar]\mathbf Q^{(r+1)}
+&=\pi_r\Bigl([\hbar^2]\mathbf Q^{(r)}-
+\bigl([\hbar]\mathbf Q^{(r)}\bigr)h_r\bigl([\hbar]\mathbf Q^{(r)}\bigr)\Bigr)i_r,\\
+d_{r+2}&=\pi_{r+1}\bigl([\hbar]\mathbf Q^{(r+1)}\bigr)i_{r+1}.
+\end{aligned}
+\end{equation}
+For a class $a\in\mathrm{BPS}_{\hbar^2}$ (so $d_2i_2a=0$), the transferred inclusion constructs an explicit completion through two loops:
+\begin{equation}\label{eq-two-loop-representative-transfer}
+\begin{aligned}
+\mathcal O_0&=i_0i_1i_2a,\\
+\mathcal O_1&=-h_0Q_1\mathcal O_0
+-i_0h_1\pi_0(Q_2-Q_1h_0Q_1)\mathcal O_0,\\
+\mathcal O_2&=-h_0(Q_2\mathcal O_0+Q_1\mathcal O_1).
+\end{aligned}
+\end{equation}
+Here the second term of $\mathcal O_1$ is a $Q_0$-closed adjustment whose $Q_1$-action cancels the $d_1$-exact projection of $(Q_2-Q_1h_0Q_1)\mathcal O_0$, as verified using $[\hbar](\mathbf Q^{(1)})^2=0$:
+\begin{equation}\label{eq-two-loop-representative-projection}
+\begin{aligned}
+d_1\pi_0(Q_2-Q_1h_0Q_1)\mathcal O_0
+&=-\pi_0(Q_2-Q_1h_0Q_1)i_0d_1i_1i_2a=0,\\
+Q_0\mathcal O_1&=-Q_1\mathcal O_0,\\
+\pi_0(Q_2\mathcal O_0+Q_1\mathcal O_1)
+&=(1-d_1h_1)\pi_0(Q_2-Q_1h_0Q_1)\mathcal O_0\\
+&=i_1\pi_1\pi_0(Q_2-Q_1h_0Q_1)\mathcal O_0=i_1d_2i_2a=0,\\
+Q_0(Q_2\mathcal O_0+Q_1\mathcal O_1)
+&=-Q_1^2\mathcal O_0-Q_1Q_0\mathcal O_1=0,\\
+Q_0\mathcal O_2&=-Q_2\mathcal O_0-Q_1\mathcal O_1.
+\end{aligned}
+\end{equation}
+The $h_1$ adjustment vanishes if the chosen $h_0$ satisfies $\pi_0(Q_2-Q_1h_0Q_1)\mathcal O_0=0$. For the orthogonal chains in~\eqref{eq-orthogonal-d3-chain}, choose the compatible primitives $Q_0\mathcal O_1=-Q_1\mathcal O_0$ and $Q_0\mathcal O_2=-Q_1\mathcal O_1$ given there. Degree counting gives $Q_2\mathcal O_0=Q_2\mathcal O_1=Q_3\mathcal O_0=0$, hence $d_3[\mathcal O_0]_{\hbar^2}=[Q_1\mathcal O_2]_{\hbar^2}$.
+At arbitrary order $r\ge1$, iterating the first identity of~\eqref{eq-page-transfer-identities} gives
+\begin{equation}\label{eq-page-representative-chain}
+\mathbf Q\,i_0(\hbar)\cdots i_{r-1}(\hbar)
+=\hbar^r i_0(\hbar)\cdots i_{r-1}(\hbar)\mathbf Q^{(r)}.
+\end{equation}
+Setting $\mathcal O_s=[\hbar^s]\bigl(i_0(\hbar)\cdots i_{r-1}(\hbar)i_ra\bigr)$ for $a\in\mathrm{BPS}_{\hbar^r}$ therefore solves the cocycle equations through order $r$ and expresses the next differential $d_{r+1}$ on $\mathrm{BPS}_{\hbar^r}$ in the form~\eqref{local-ch8-obstruction-definition}:
+\begin{equation}\label{eq-2-75}
+\begin{gathered}
+\sum_{\substack{j=0\\\text{loop orders}}}^{s}Q_j\mathcal O_{s-j}=0
+\qquad(0\le s\le r),\\
+d_{r+1}[\mathcal O_0]_{\hbar^r}
+=\left[\sum_{\substack{j=1\\\text{loop orders}}}^{r+1}Q_j\mathcal O_{r+1-j}\right]_{\hbar^r}.
+\end{gathered}
+\end{equation}
+In particular, any classical representative $\mathcal O_0$ admitting an all-order completion $\mathcal O=\sum_{s\ge0}\hbar^s\mathcal O_s$ with $\mathbf Q\mathcal O=0$ satisfies $d_{r+1}[\mathcal O_0]_{\hbar^r}=0$ on every successive cohomology space $\mathrm{BPS}_{\hbar^r}$; by Theorem~\ref{b-00630}, this holds for every multi-graviton representative in $\mathcal N=4$ Yang--Mills theory.
+
+\rthm{Proposition}{prop-ch9-subspace-certificate}{Choice-independence and rational obstruction certificates}
+For each cochain degree $k$ and integer $r\ge0$, define canonical subspaces $B_r^k\subseteq Z_r^k\subseteq\mathrm{BPS}_{\hbar^0}^k=H^k(Q_0)$ directly from the loop operators $Q_0,Q_1,\ldots,Q_r$ by setting $Z_0^k=\mathrm{BPS}_{\hbar^0}^k$, $B_0^k=0$, and for $r\ge1$:
+\begin{equation}\label{eq-ch9-canonical-filtration}
+\begin{aligned}
+Z_r^k&=\Bigl\{[\mathcal O_0]_{\hbar^0}\in H^k(Q_0):\exists\,\mathcal O_1,\ldots,\mathcal O_r\text{ with }
+\sum_{\substack{j=0\\\text{loop orders}}}^{s}Q_j\mathcal O_{s-j}=0\;\;(0\le s\le r)\Bigr\},\\
+B_r^k&=\Bigl\{\Bigl[-\sum_{\substack{j=1\\\text{loop orders}}}^{m}Q_j\mathcal X_{m-j}\Bigr]_{\hbar^0}\in H^k(Q_0):
+1\le m\le r,\;\sum_{\substack{j=0\\\text{loop orders}}}^{s}Q_j\mathcal X_{s-j}=0\;\;(0\le s<m)\Bigr\}.
+\end{aligned}
+\end{equation}
+Then:
+\begin{enumerate}
+\item For every choice of contractions $(i_m,\pi_m,h_m)_{0\le m\le r}$, sending $a\in\mathrm{BPS}_{\hbar^r}^k$ to the classical class $[\,[\hbar^0](i_0(\hbar)\cdots i_{r-1}(\hbar)i_ra)\,]_{\hbar^0}$ induces an isomorphism onto the choice-independent subquotient
+\begin{equation}\label{eq-ch9-canonical-subquotient}
+\begin{gathered}
+\mathrm{BPS}_{\hbar^r}^k\;\cong\;\frac{Z_r^k}{B_r^k},\\
+\operatorname{rank}\bigl(d_r:\mathrm{BPS}_{\hbar^{r-1}}^k\to\mathrm{BPS}_{\hbar^{r-1}}^{k+1}\bigr)
+=\dim Z_{r-1}^k-\dim Z_r^k=\dim B_r^{k+1}-\dim B_{r-1}^{k+1}.
+\end{gathered}
+\end{equation}
+In particular, $\dim\mathrm{BPS}_{\hbar^r}^k$ and $\operatorname{rank}d_r^k$ are independent of all choices of representatives and homotopies.
+\item Let $[\mathcal O_0]_{\hbar^0}\in Z_{r-1}^k$ ($r\ge1$) with any partial completion $\mathcal O_0+\hbar\mathcal O_1+\cdots+\hbar^{r-1}\mathcal O_{r-1}$ solving $\sum_{j=0}^s Q_j\mathcal O_{s-j}=0$ for $0\le s<r$, and define the indeterminate subspace in degree $k+1$:
+\begin{equation}\label{eq-ch9-indeterminate-subspace}
+\begin{gathered}
+W_r^{k+1}=\Bigl\{\sum_{\substack{j=0\\\text{loop orders}}}^{r-1}Q_j\mathcal Y_{r-1-j}:
+\sum_{\substack{j=0\\\text{loop orders}}}^{s}Q_j\mathcal Y_{s-j}=0\;\;(0\le s\le r-2)\Bigr\},\\
+W_1^{k+1}=\operatorname{im}Q_0,\qquad
+W_2^{k+1}=\operatorname{im}Q_0+Q_1(\ker Q_0).
+\end{gathered}
+\end{equation}
+Then $d_r[\mathcal O_0]_{\hbar^{r-1}}\ne0$ in $\mathrm{BPS}_{\hbar^{r-1}}^{k+1}$ if and only if $\sum_{j=1}^r Q_j\mathcal O_{r-j}\notin W_r^{k+1}$. When the operators $Q_0,\ldots,Q_r$ are defined over $\mathbb Q$ in a finite-dimensional sector basis, any rational linear functional $\ell$ vanishing on $W_r^{k+1}$ with $\ell\bigl(\sum_{j=1}^r Q_j\mathcal O_{r-j}\bigr)\ne0$ furnishes an exact, choice-independent certificate over $\mathbb Q$ that $d_r[\mathcal O_0]_{\hbar^{r-1}}\ne0$.
+\end{enumerate}
+
+\begin{proofbox}
+\textbf{Proof.} For any tuple $(\mathcal X_0,\ldots,\mathcal X_{m-1})$ solving $\sum_{j=0}^s Q_j\mathcal X_{s-j}=0$ for $0\le s<m$, all negative powers of $\hbar$ cancel in $\mathcal O(\hbar)=-\hbar^{-m}\mathbf Q(\sum_{s=0}^{m-1}\hbar^s\mathcal X_s)\in\mathcal A_{\mathrm{loc}}[[\hbar]]$; its leading term is $\mathcal O_0=-\sum_{j=1}^m Q_j\mathcal X_{m-j}$, and nilpotence $\mathbf Q^2=0$ gives $\mathbf Q\mathcal O(\hbar)=0$ to all orders (with $\hbar^m[\mathcal O]_{\mathbf Q}=0$), proving $0=B_0^k\subseteq B_1^k\subseteq\cdots\subseteq B_r^k\subseteq Z_r^k\subseteq\cdots\subseteq Z_0^k$. We prove $\mathrm{BPS}_{\hbar^r}^k\cong Z_r^k/B_r^k$ by induction on $r$, the base case $r=0$ being $\mathrm{BPS}_{\hbar^0}^k=H^k(Q_0)$. Assuming the isomorphism through $r-1$, equation~\eqref{eq-2-75} shows that every $a\in\mathrm{BPS}_{\hbar^{r-1}}^k$ is represented by a tuple $(\mathcal O_0,\ldots,\mathcal O_{r-1})$ solving~\eqref{eq-liftingequations} through $r-1$, with $[\mathcal O_0]_{\hbar^0}\in Z_{r-1}^k$ well defined modulo $B_{r-1}^k$. Under the induction hypothesis on degree $k+1$, the class $d_r a=\bigl[\sum_{j=1}^r Q_j\mathcal O_{r-j}\bigr]_{\hbar^{r-1}}\in\mathrm{BPS}_{\hbar^{r-1}}^{k+1}\cong Z_{r-1}^{k+1}/B_{r-1}^{k+1}$ vanishes if and only if $\sum_{j=1}^r Q_j\mathcal O_{r-j}$ is $Q_0$-cohomologous to $-\sum_{j=1}^m Q_j\mathcal Y_{m-j}$ ($0\le m\le r-1$, with the empty sum at $m=0$) for some lower-order cocycle tuple $\mathcal Y$, i.e., if and only if there exist adjustments $(\widetilde{\mathcal Y}_1,\ldots,\widetilde{\mathcal Y}_{r-1})$ of $(\mathcal O_1,\ldots,\mathcal O_{r-1})$ with $\widetilde{\mathcal Y}_0=0$ and an $\mathcal O_r$ such that $Q_0\mathcal O_r+\sum_{j=1}^r Q_j(\mathcal O_{r-j}-\widetilde{\mathcal Y}_{r-j})=0$, which is precisely $[\mathcal O_0]_{\hbar^0}\in Z_r^k$ and $\sum_{j=1}^r Q_j\mathcal O_{r-j}\in W_r^{k+1}$. Likewise, the image of $d_r:\mathrm{BPS}_{\hbar^{r-1}}^{k-1}\to\mathrm{BPS}_{\hbar^{r-1}}^k$ corresponds under $Z_{r-1}^k/B_{r-1}^k$ precisely to $B_r^k/B_{r-1}^k$. Taking $(\ker d_r)/(\operatorname{im}d_r)=(Z_r^k/B_{r-1}^k)/(B_r^k/B_{r-1}^k)\cong Z_r^k/B_r^k$ proves both~(1) and the subspace criterion $\sum_{j=1}^r Q_j\mathcal O_{r-j}\notin W_r^{k+1}$ in~(2). Over $\mathbb Q$, a vector $v$ lies outside a subspace $W$ if and only if there exists a linear functional $\ell\in W^\perp$ with $\ell(v)\ne0$.~\hfill\qedsymbol
+\end{proofbox}
+
+\rthm{Corollary}{cor-ch9-fortuitous-bound}{Fortuitous bound on quantum lifting}
+In $\mathcal N=4$ Yang--Mills theory at fixed gauge group and conserved charge sector, let $M^k\subseteq\mathrm{BPS}_{\hbar^0}^k$ be the multi-graviton subspace and $F^k=\mathrm{BPS}_{\hbar^0}^k/M^k$ the fortuitous quotient. Then for every $R\ge1$,
+\begin{equation}\label{eq-ch9-fortuitous-rank-bound}
+\begin{aligned}
+\sum_{\substack{r=1\\\text{obstruction orders}}}^{R}
+\operatorname{rank}\bigl(d_r:\mathrm{BPS}_{\hbar^{r-1}}^k\to\mathrm{BPS}_{\hbar^{r-1}}^{k+1}\bigr)
+&\le\dim F^k,\\
+\dim(M^k\cap B_R^k)\le\sum_{\substack{r=1\\\text{obstruction orders}}}^{R}
+\operatorname{rank}\bigl(d_r:\mathrm{BPS}_{\hbar^{r-1}}^{k-1}\to\mathrm{BPS}_{\hbar^{r-1}}^k\bigr)
+&\le\dim F^{k-1}.
+\end{aligned}
+\end{equation}
+
+\begin{proofbox}
+\textbf{Proof.} By Theorem~\ref{b-00630}, every class in $M^k$ admits an all-order $\mathbf Q$-closed completion, so $M^k\subseteq Z_R^k$ for every $R\ge1$. Telescoping~\eqref{eq-ch9-canonical-subquotient} gives
+\begin{equation*}
+\begin{aligned}
+\sum_{r=1}^R\operatorname{rank}d_r^k
+&=\sum_{r=1}^R(\dim Z_{r-1}^k-\dim Z_r^k)
+=\dim\mathrm{BPS}_{\hbar^0}^k-\dim Z_R^k\\
+&\le\dim\mathrm{BPS}_{\hbar^0}^k-\dim M^k=\dim F^k.
+\end{aligned}
+\end{equation*}
+Similarly, $\dim(M^k\cap B_R^k)\le\dim B_R^k=\sum_{r=1}^R(\dim B_r^k-\dim B_{r-1}^k)=\sum_{r=1}^R\operatorname{rank}d_r^{k-1}\le\dim F^{k-1}$, bounding the number of linearly independent multi-graviton classes in degree $k$ that can be hit by incoming differentials through order $R$.~\hfill\qedsymbol
+\end{proofbox}
+
+\rthm{Proposition}{ch9-finiteness}{Finite graph operations and bounded sectors}
+For the interaction~\eqref{eq-B-10} with a polynomial superpotential, the antifield counts give for every polynomial local operator $\mathcal O,A,B$:
+\begin{equation}\label{ch9-general-graph-bound}
+\begin{aligned}
+Q_n\mathcal O&=0
+&&\bigl(n>\#(b,\beta\text{ in }\mathcal O)\bigr),\\
+[\hbar^n](A\star B)&=0
+&&\bigl(n>\#(b,\beta\text{ in }A)+\#(b,\beta\text{ in }B)\bigr).
+\end{aligned}
+\end{equation}
+The homotopy transfer~\eqref{eq-page-transfer} is defined coefficientwise for every formal differential; on any sector with bounded holomorphic derivative totals $\max(n_+,n_-)<\infty$, its resolvent series and reconstructed completions $i_0(\hbar)\cdots i_{r-1}(\hbar)i_ra$ terminate as finite polynomials in $\hbar$ whenever $Q_0$ preserves $n_\pm$ and $Q_n$ raises both $n_+$ and $n_-$ by $n$.
+
+\begin{proofbox}
+\textbf{Proof.} Every physical propagator consumes one $b$ or $\beta$, every gauge or matter interaction vertex supplies one, and a $\bar W$ vertex supplies none, so~\eqref{eq-antifield-loss} and~\eqref{eq-product-antifield-loss} give
+\begin{equation}\label{ch9-antifield-count}
+\begin{aligned}
+\#(b,\beta)_{\mathrm{out}}
+&=\#(b,\beta)_{\mathcal O}-n-\#(\bar W\text{ vertices}),\\
+\#(b,\beta)_{\mathrm{out}}
+&=\#(b,\beta)_A+\#(b,\beta)_B-n-\#(\bar W\text{ vertices}).
+\end{aligned}
+\end{equation}
+Nonnegativity of the surviving antifield count proves~\eqref{ch9-general-graph-bound} (with formal superpotentials read coefficientwise).
+For interaction vertices without holomorphic derivatives, the current-form homogeneity~\eqref{eq-derivative-homogeneity} gives $n_\pm(Q_n a)=n_\pm(a)+n$, where $n_\pm$ count $\partial_{+\dot\pm}$ derivatives. Choosing homogeneous contractions $(i_r,\pi_r,h_r)$ so that $i_r,\pi_r$ preserve $n_\pm$ and $h_r$ inverts the shift of $d_r$, any nonzero output obeys by induction on $r$:
+\begin{equation}\label{eq-ch8-transfer-lowering}
+\begin{aligned}
+n_\pm(h_ra)&=n_\pm(a)-r,\\
+n_\pm\bigl(([\hbar^m]\mathbf Q^{(r)})a\bigr)&=n_\pm(a)+r+m,\\
+n_\pm\bigl(h_r([\hbar^m]\mathbf Q^{(r)})a\bigr)
+&=n_\pm\bigl(([\hbar^m]\mathbf Q^{(r)})h_ra\bigr)=n_\pm(a)+m,
+\end{aligned}
+\end{equation}
+since a transfer word with $\ell$ perturbation factors of total $\hbar$-excess $m+1$ and $\ell-1$ homotopies shifts $n_\pm$ by $\ell r+(m+1)-(\ell-1)r=r+m+1$. Consequently,
+\begin{equation}\label{eq-ch8-transfer-finite-inverses}
+\begin{gathered}
+[\hbar^s]\bigl[1+h_r(\mathbf Q^{(r)}-d_r)\bigr]^{-1}a
+=[\hbar^s]\bigl[1+(\mathbf Q^{(r)}-d_r)h_r\bigr]^{-1}a=0,\\
+s>\min_{\pm}\bigl(\max_{\text{fixed sector}}n_\pm-n_\pm(a)\bigr),
+\end{gathered}
+\end{equation}
+which proves finite termination in $\hbar$ whenever the sector maximum of $n_+$ or $n_-$ is finite (including any effective-theory truncation with bounded derivative order).~\hfill\qedsymbol
+\end{proofbox}
+In particular, in all theories studied in Section~\ref{sec-applications} where a positive conserved weight bounds $n_++n_-$ at fixed quantum numbers---including $\mathcal N=4$ Yang--Mills theory and its Leigh--Strassler and $\beta$-deformations (where $2(E+J_L)=2\Theta+3(n_++n_-)$ is conserved), $\mathcal N=2$ gauge theories, and the mass-deformed theories ordered by $w_{\mathrm{IR}}=q_A+q_B+2(n_++n_-)$---every survivable polynomial local operator $\mathcal O_0$ in the original fields and their derivatives admits a quantum completion $\mathcal O=\sum_{s=0}^S\hbar^s\mathcal O_s$ that is a finite sum in $\hbar$. In $\mathcal N=4$ SYM and its marginal deformations, the component degree $\Theta=\deg_\theta$ of Appendix~\ref{sec-E-sectors} gives the explicit degree drop
+\begin{equation}\label{local-ch8-finite-correction-degree}
+\begin{gathered}
+\deg_\theta\mathcal O_s=\deg_\theta\mathcal O_0-3s,
+\qquad \mathcal O_s=0\quad(3s>\deg_\theta\mathcal O_0),\\
+\deg_\theta\bigl(h_r([\hbar^m]\mathbf Q^{(r)})a\bigr)
+=\deg_\theta\bigl(([\hbar^m]\mathbf Q^{(r)})h_ra\bigr)
+=\deg_\theta a-3m,
+\end{gathered}
+\end{equation}
+while for unrestricted couplings without a conserved positive weight, the resolvents in~\eqref{eq-ch8-transfer-inverses} remain well defined coefficientwise as formal series in $\hbar$.
+
+\paragraph{Products and operator mixing.}\label{products-and-classical-representatives}
+\label{b-00716}\label{b-00718}\label{b-00720}%
+Suppose $A=\sum_{s<r}\hbar^sA_s$ and $B=\sum_{s<r}\hbar^sB_s$ solve the closure equations~\eqref{eq-liftingequations} through order $r-1$, and put $\mathcal O_s=[\hbar^s](A\star B)$ with $\mathcal O_0=A_0B_0$. Expanding the Leibniz identity~\eqref{eq-chain} through order $r$ gives
+\begin{equation}\label{eq-2-77}
+\begin{gathered}
+\sum_{\substack{j=0\\\text{loop orders}}}^{s}Q_j\mathcal O_{s-j}=0\qquad(0\le s<r),\\
+\begin{aligned}
+Q_0\mathcal O_r+\sum_{\substack{j=1\\\text{loop orders}}}^{r}Q_j\mathcal O_{r-j}
+={}&\Bigl(\sum_{\substack{j=1\\\text{loop orders}}}^{r}Q_jA_{r-j}\Bigr)B_0\\
+&+(-1)^{|A_0|}A_0\Bigl(\sum_{\substack{j=1\\\text{loop orders}}}^{r}Q_jB_{r-j}\Bigr).
+\end{aligned}
+\end{gathered}
+\end{equation}
+Passing to $\mathrm{BPS}_{\hbar^{r-1}}$ shows that the classical product descends to each successive cohomology space and that $d_r$ acts as a graded derivation:
+\begin{equation}\label{eq-2-78}
+\begin{aligned}
+[A_0]_{\hbar^{r-1}}[B_0]_{\hbar^{r-1}}&=[A_0B_0]_{\hbar^{r-1}},\\
+d_r([A_0]_{\hbar^{r-1}}[B_0]_{\hbar^{r-1}})
+&=(d_r[A_0]_{\hbar^{r-1}})[B_0]_{\hbar^{r-1}}+(-1)^{|A_0|}[A_0]_{\hbar^{r-1}}(d_r[B_0]_{\hbar^{r-1}}),\\
+[A_0]_{\hbar^{r-1}}=d_ra,\quad d_r[B_0]_{\hbar^{r-1}}=0
+&\quad\Longrightarrow\quad [A_0B_0]_{\hbar^{r-1}}=d_r\bigl(a[B_0]_{\hbar^{r-1}}\bigr),
+\end{aligned}
+\end{equation}
+inheriting associativity, graded commutativity, and the unit from $\mathrm{BPS}_{\hbar^0}=H(Q_0)$ (for $r=3$, the third line of~\eqref{eq-2-78} yields the level-$48$ three-loop lift~\eqref{eq-so13-s8-product-lift} of $[S^8]$ in $SO(13)$ from $[S^7]$).
+
+\rthm{Proposition}{prop-cartan-image-vanishing}{All-order Cartan invisibility of perturbative differential images}
+\emph{In $\mathcal N=4$ Yang--Mills theory with classical gauge group $SU(N)$, $SO(N)$, or $Sp(n)$, restrict to the multi-trace subring $\mathcal R_{\mathrm{mt}}\subseteq\mathcal A_{\mathrm{loc}}$ (which equals all of $\mathcal A_{\mathrm{loc}}$ for $SU(N)$, $SO(2n+1)$, and $Sp(n)$, and the $O(2n)$-even direct summand $\mathcal A_{\mathrm{loc}}^+$ for $SO(2n)$), and let $\rho_0:H(Q_0)\to\mathcal A_{\mathrm{Cartan}}$ denote Cartan restriction. Then for every $r\ge1$, $\rho_0$ descends to an algebra homomorphism $\rho_{r-1}:\mathrm{BPS}_{\hbar^{r-1}}(\mathcal R_{\mathrm{mt}})\to\mathcal A_{\mathrm{Cartan}}$ satisfying}
+\begin{equation}\label{eq-cartan-image-zero}
+\rho_{r-1}(d_ry)=0\qquad\forall\,y\in\mathrm{BPS}_{\hbar^{r-1}}(\mathcal R_{\mathrm{mt}}).
+\end{equation}
+\emph{In particular, every residual $R_r=\sum_{j=1}^r Q_j\mathcal O_{r-j}$ of a multi-trace partial completion obeys $\rho_0([R_r]_{\hbar^0})=0$, no Cartan-visible multi-trace class is $d_r$-exact for any $r\ge1$, and $d_r=0$ into every multi-trace target sector satisfying $\HQ=\HQC$.}
+
+\begin{proofbox}
+\textbf{Proof.} Let $\Delta\in\mathcal R_{\mathrm{mt}}$ be the characteristic-polynomial discriminant of the single scalar $\gamma^1$ in the defining representation. Gauge invariance gives $Q_0\Delta=0$. Since $\Delta$ carries $\theta_2=\theta_3=n_+=n_-=0$, degree counting~\eqref{eq-graviton-differential-degree} gives $Q_n\Delta=0$ for all $n\ge1$, so $\mathbf Q\Delta=0$ and $d_r[\Delta]_{\hbar^{r-1}}=0$ for every $r\ge1$; moreover, a generic Cartan element in the defining representation of $SU(N)$, $SO(N)$ (both $N=2n$ and $N=2n+1$), or $Sp(n)$ has pairwise distinct eigenvalues and $\Delta$ vanishes on every root hyperplane, so $\rho_0([\Delta]_{\hbar^0})$ is a nonzero even polynomial and hence a non-zero-divisor in the Cartan super-polynomial algebra $\mathcal A_{\mathrm{Cartan}}$. Assume inductively that $\rho_{r-1}$ is well defined on $\mathrm{BPS}_{\hbar^{r-1}}(\mathcal R_{\mathrm{mt}})\cong Z_{r-1}/B_{r-1}$ (trivial for $r=1$). For any $y=[x_0]_{\hbar^{r-1}}$, the classical discriminant lemma~\cite[Section 6.2]{KvLM} supplies $m\ge0$ and a multi-graviton polynomial $G$ such that $[\Delta]_{\hbar^0}^m[x_0]_{\hbar^0}=[G]_{\hbar^0}$ in $H(Q_0)$. Since multiplication on $\mathrm{BPS}_{\hbar^{r-1}}$ is inherited from $H(Q_0)$ by~\eqref{eq-2-78} and $[G]_{\hbar^0}\in Z_{r-1}$ by Theorem~\ref{b-00630}, we have $[\Delta]_{\hbar^{r-1}}^m y=[G]_{\hbar^{r-1}}$ in $\mathrm{BPS}_{\hbar^{r-1}}$. Theorem~\ref{b-00630} and~\eqref{eq-2-75} give $d_r[G]_{\hbar^{r-1}}=0$, so the derivation rule~\eqref{eq-2-78} yields $[\Delta]_{\hbar^{r-1}}^m d_ry=d_r([\Delta]_{\hbar^{r-1}}^m y)=0$. Applying $\rho_{r-1}$ gives $\rho_0([\Delta]_{\hbar^0})^m\rho_{r-1}(d_ry)=0$ in $\mathcal A_{\mathrm{Cartan}}$; cancelling the non-zero-divisor $\rho_0([\Delta]_{\hbar^0})^m$ proves $\rho_{r-1}(d_ry)=0$, so $B_r\subseteq\ker\rho_0$ and $\rho_{r-1}$ descends to $\rho_r$.~\hfill\qedsymbol
+\end{proofbox}
+
+\rthm{Theorem}{product-uniqueness-ch9-p01}{Operator mixing and renormalization}
+\label{product-uniqueness-ch9-p02}%
+Fix a solution of the quantum master equation, its local BV differential $\mathbf Q$, and its marked product $\star$. Given a closed completion $\mathcal O$ of $\mathcal O_0$, every closed completion $\mathcal O'$ sharing the same classical leading term $\mathcal O'_0=\mathcal O_0$ has the form
+\begin{equation}\label{eq-lift-finite-freedom}
+\begin{gathered}
+\mathbf Q\mathcal O'=0,\quad\mathcal O'_0=\mathcal O_0
+\quad\Longleftrightarrow\quad
+\mathcal O'=\mathcal O+\hbar Z,\quad\mathbf QZ=0,\\
+[\mathcal O']_{\mathbf Q}=[\mathcal O]_{\mathbf Q}
+\quad\Longleftrightarrow\quad \hbar[Z]_{\mathbf Q}=0,
+\end{gathered}
+\end{equation}
+where $Z$ carries the conserved charges required by the $\hbar$-shift; thus the set of completed classes over $[\mathcal O_0]_{\hbar^0}$ is the affine coset $[\mathcal O]_{\mathbf Q}+\hbar H(\mathbf Q)$ in that charge sector, and changing the completion shifts quantum products by
+\begin{equation}\label{eq-product-lift-mixing}
+\mathbf QA=\mathbf QB=\mathbf QZ=0
+\quad\Longrightarrow\quad
+[(A+\hbar Z)\star B]_{\mathbf Q}
+=[A\star B]_{\mathbf Q}+\hbar[Z\star B]_{\mathbf Q}.
+\end{equation}
+Furthermore, any even, local, invertible $\mathbb C[[\hbar]]$-linear operator redefinition $A\mapsto A'$ equal to the identity modulo $\hbar$ and preserving the unit and physical gradings transports $(\mathbf Q,\star)$ by a unital ring isomorphism (commuting with $\mathbf Q$ whenever $\mathbf Q'=\mathbf Q$):
+\begin{equation}\label{eq-product-finite-redefinition}
+\begin{gathered}
+\mathbf Q'A'=(\mathbf QA)',\qquad
+A'\star' B'=(A\star B)',\qquad 1'=1,\\
+[A]_{\mathbf Q}\longmapsto[A']_{\mathbf Q'},\qquad
+[A\star B]_{\mathbf Q}\longmapsto[A'\star'B']_{\mathbf Q'}.
+\end{gathered}
+\end{equation}
+Two admissible local product prescriptions $\star,\star'$ on the same complex $(\mathcal A_{\mathrm{loc}}[[\hbar]],\mathbf Q)$ induce the same ring structure on $H(\mathbf Q)$ if and only if their difference on every closed pair is locally $\mathbf Q$-exact:
+\begin{equation}\label{eq-product-contact-equivalence}
+[A\star' B]_{\mathbf Q}=[A\star B]_{\mathbf Q}
+\quad\Longleftrightarrow\quad
+A\star' B-A\star B\in\operatorname{im}\mathbf Q
+\quad\text{in local operators}.
+\end{equation}
+Finally, a finite action deformation $I'[L]-I[L]$ of positive $\hbar$-order (respecting locality, symmetry, and renormalization-group flow) preserves the regularized quantum master equation if and only if it solves the Maurer--Cartan equation
+\begin{equation}\label{eq-finite-action-QME}
+\mathbf Q_L\bigl(I'[L]-I[L]\bigr)
++\frac12\bigl(I'[L]-I[L],I'[L]-I[L]\bigr)_L=0.
+\end{equation}
+
+\begin{proofbox}
+\textbf{Proof.} Writing $\mathcal O'-\mathcal O=\hbar Z$ for $\mathcal O'_0=\mathcal O_0$, injectivity of multiplication by $\hbar$ on formal local-operator series gives
+\begin{equation}\label{eq-mixing-closed}
+\mathcal O'-\mathcal O=\hbar Z,\qquad
+0=\mathbf Q(\mathcal O'-\mathcal O)=\hbar\mathbf QZ
+\quad\Longrightarrow\quad \mathbf QZ=0,
+\end{equation}
+and passing to $H(\mathbf Q)$ yields~\eqref{eq-lift-finite-freedom} (retaining any $\hbar$-torsion classes obeying $\hbar[Z]_{\mathbf Q}=0$). $\mathbb C[[\hbar]]$-bilinearity of $\star$ gives~\eqref{eq-product-lift-mixing}, while transporting $(\mathbf Q,\star)$ along an invertible redefinition $A\mapsto A'$ preserves nilpotence and the Leibniz rule:
+\begin{equation}\label{ch9-redefinition-proof}
+\begin{gathered}
+(\mathbf Q')^2A'=(\mathbf Q^2A)'=0,\qquad
+(\mathbf QX)'=\mathbf Q'X',\\
+\mathbf Q'(A'\star' B')
+=(\mathbf Q'A')\star' B'+(-1)^{|A|}A'\star'(\mathbf Q'B'),
+\end{gathered}
+\end{equation}
+whose inverse transports cocycles, coboundaries, and products back; \eqref{eq-product-contact-equivalence} is tautological in the quotient $H(\mathbf Q)=\ker\mathbf Q/\operatorname{im}\mathbf Q$. Lastly, subtracting the regularized quantum master equations for $I'[L]$ and $I[L]$ gives
+\begin{equation}\label{ch9-action-proof}
+\begin{aligned}
+0={}&Q_{\mathrm{BV}}\bigl(I'[L]-I[L]\bigr)
+\chg{-}\hbar\Delta_L\bigl(I'[L]-I[L]\bigr)
++\bigl(I[L],I'[L]-I[L]\bigr)_L\\
+&+\frac12\bigl(I'[L]-I[L],I'[L]-I[L]\bigr)_L\\
+={}&\mathbf Q_L\bigl(I'[L]-I[L]\bigr)
++\frac12\bigl(I'[L]-I[L],I'[L]-I[L]\bigr)_L,
+\end{aligned}
+\end{equation}
+which is~\eqref{eq-finite-action-QME}.~\hfill\qedsymbol
+\end{proofbox}
+The marked-graph prescription fixes the contact terms canonically, with any admissible change of contact prescription governed by~\eqref{eq-product-contact-equivalence}. Infinitesimally $\mathbf Q_L$-exact deformations of $I[L]$ generate quantum BV canonical transformations (integrated to finite equivalences compatible with locality and scale transport), whereas non-exact solutions of~\eqref{eq-finite-action-QME} shift physical couplings or quantization choices and are held fixed when comparing products within a given quantum theory. Finally, while multiplication on each $\mathrm{BPS}_{\hbar^{r-1}}$ is inherited from $H(Q_0)$, classical ring relations $A_0B_0=Q_0X_0$ among chosen quantum completions $\mathbf QA=\mathbf QB=0$ can acquire quantum corrections of order $\hbar$:
+\begin{equation}\label{eq-product-classical-relation}
+\begin{gathered}
+\mathbf QA=\mathbf QB=0,\qquad A_0B_0=Q_0X_0,\\
+A\star B-\mathbf QX_0=\hbar\mathcal O,\qquad
+0=\hbar\mathbf Q\mathcal O\quad\Longrightarrow\quad\mathbf Q\mathcal O=0,\\
+[A\star B]_{\mathbf Q}=\hbar[\mathcal O]_{\mathbf Q},
+\end{gathered}
+\end{equation}
+where cancelling the $\hbar^0$ term and applying $\mathbf Q$ shows $\mathbf Q\mathcal O=0$; the classical relation persists unmodified in $H(\mathbf Q)$ if and only if $\hbar[\mathcal O]_{\mathbf Q}=0$\chg{ (Section~\ref{sec-quantum-fortuity-ring} develops these multiplicative extensions and the resulting theory of quantum fortuity in full)}.
+
+\paragraph{\chg{The third differential at arbitrary defining dimension.}}
+\chg{The three-loop $SO(N)$ glueball lifts of Table~\ref{tab-orthogonal-d3-lifts} admit a uniform extension to arbitrary defining dimension. For each integer $p\ge6$, set $N=p+5$ and let $O_0$ be the determinant-cube Pfaffian source in the integral trace normalization of~\cite{UniformLift}, of letter length $2p+2$, level $6p$, and flavour and derivative counts $(3,3,3;p-3,p-3)$ (fixing six single ghost markers and $p-6$ unmarked mixed double paths). For the glueball $S$ of~\eqref{eq-orthogonal-glueball-def}, the third differential evaluates in closed form to}
+\begin{equation}\label{eq-v3-uniform-third}
+\chg{d_3[O_0]_{\hbar^2}=\frac{720\,2^{p-6}}{(p-6)!}(p-2)(p^2-7p+9)[S^p]_{\hbar^2}\ne0\qquad(N=p+5,\ p\ge6).}
+\end{equation}
+\chg{In the finite-relation reduction of~\cite{UniformLift}, the $56$ relation rows have rank three in $257$ reduced coordinates: three rows carry minor $3(p-5)\ne0$, while all remaining rows lie in their span by polynomial identities. The transposed pairings annihilate the lower incoming images and homogeneous continuation freedom, and evaluating the surviving third pairing on $O_0$ yields~\eqref{eq-v3-uniform-third}: after extracting the spectator multiplicity $2^{p-6}/(p-6)!$, the raw trace and finite-relation contributions $-360(p-2)(p^2-p-18)$ and $1080p(p-5)(p-2)$ sum to $720(p-2)(p^2-7p+9)$, where $p^2-7p+9=(p-6)(p-1)+3>0$ for all $p\ge6$ (reproducing $8640,64800,146880$ for $SO(11),SO(12),SO(13)$ at $p=6,7,8$).}
+

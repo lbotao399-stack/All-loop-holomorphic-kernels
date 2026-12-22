@@ -1,0 +1,508 @@
+\section{\chg{The algebra of the quantum BPS ring and quantum fortuity}}\label{sec-quantum-fortuity-ring}
+
+\begingroup\ifredline\color{v3red}\fi
+Successive homotopy transfer (Section~\ref{sec-homotopy-transfer}) determines the vector-space dimensions of perturbative BPS survivors through the page rings $\mathrm{BPS}_{\hbar^r}=H(\mathrm{BPS}_{\hbar^{r-1}},d_r)$, whose multiplication~\eqref{eq-2-78} is inherited directly from classical $Q_0$-cohomology. The physical operator algebra of the twisted theory, however, is not a page ring: it is the completed quantum BPS ring $(H(\mathbf Q),\star)$ constructed in Section~\ref{sec-product}. Passing from the associated-graded survivor page $\mathrm{BPS}_{\hbar^\infty}$ to $(H(\mathbf Q),\star)$ alters both the ring relations and the finite-rank classification of BPS states. First, loop contact terms of the marked product $\star$ deform classically exact products into nonzero higher-$\hbar$ cohomology classes (\emph{multiplicative extensions}), without changing the total survivor dimension over the Laurent field $\mathbb Q((\hbar))$. Second, closed empty colour loops in the quantum supercharge $\mathbf Q=Q_0+\hbar Q_1+\hbar^2Q_2+\cdots$ depend explicitly on the defining dimension of the gauge group, breaking commutativity between $\mathbf Q$ and ordinary matrix rank restriction and mixing classically fortuitous directions with the quantum graviton subalgebra.
+
+This section develops the resulting algebraic structure of $(H(\mathbf Q),\star)$ and the quantum theory of fortuity. Section~\ref{sec-qf-ring-extensions} establishes the exact filtration relating $\mathrm{BPS}_{\hbar^\infty}$ to $(H(\mathbf Q),\star)$, classifies multiplicative extensions of classical relations and their independence of classical primitives, and separates cohomological $\hbar$-torsion inside $H(\mathbf Q)$ from relative $\hbar$-torsion modulo monotone products. Section~\ref{sec-qf-rank-restriction} proves that naive block rank restriction admits no filtered quantum chain-map lift across consecutive orthogonal groups $SO(p+4)\to SO(p+3)$ ($p\ge4$), characterizes when $\hbar$-corrected rank maps exist, and introduces the all-order universal trace cover $\pi_N:C_\infty[N_F][[\hbar]]\twoheadrightarrow C_N[[\hbar]]$ together with its trace-identity connecting homomorphism $\delta_N$. Section~\ref{sec-v3-product-fortuity} formulates quantum fortuity both intrinsically via $\star$-product saturation over $\mathbb K((\hbar))$ and over regular power series $\mathbb Q[[\hbar]]$ via $\pi_N$, analyses the completion fibre over a classical class, and proves the sharp derivative bound $k\le\min(n_+,n_-)$ on the power of $\hbar$ capable of absorbing a classically fortuitous leading term---showing in particular that every surviving zero-derivative BMN fortuitous state remains genuinely quantum fortuitous. Section~\ref{sec-qf-archetypes-sduality} exhibits all three resulting regimes in four-dimensional $\mathcal N=4$ Yang--Mills theory---free quantum fortuity on the $SU(2)=\mathrm{USp}(2)$ level-$24$ threshold singlet, quantum-product absorption restoring Montonen--Olive S-duality between $\mathrm{USp}(6)$ and $SO(7)$ at level $24$ across its full $129$-parameter completion fibre, and intrinsic single-group torsion from a completed trace identity at the level-$20$ threshold of $\mathrm{USp}(4)$---and derives covariance of the quantum monotone/fortuitous decomposition from S-duality of the protected operator product on the conformal manifold.
+
+\subsection{\chg{Associated-graded page rings versus the completed quantum BPS ring}}\label{sec-qf-ring-extensions}
+
+Fix a theory whose interaction $\mathcal I$ satisfies the quantum master equation, and restrict to any finite-dimensional conserved-charge block of polynomial local operators. Over the Laurent series field $\mathbb K((\hbar))$ ($\mathbb K=\mathbb Q$ on rational trace complexes, or $\mathbb K=\mathbb C$), the naive $\hbar$-adic filtration is trivial because $\hbar$ is invertible. Instead, equip the Laurent cochain complex with the bounded increasing filtration $F^\bullet$ by total holomorphic Taylor derivative order: by Lemma~\ref{b-00094}, the $r$-loop supercharge $Q_r$ raises the holomorphic derivative counts $(n_+,n_-)$ by $(r,r)$, and in the marked-product graph expansion~\eqref{eq-2-31} the $r$-loop product coefficient $\mu_r(A,B):=[\hbar^r](A\star B)$ likewise raises $(n_+,n_-)$ by $(r,r)$. Thus $\mathbf Q=\sum_{r\ge0}\hbar^r Q_r$ preserves the bounded $(n_+,n_-)$-filtration on cochains over $\mathbb K((\hbar))$ while $\star$ respects it additively.
+
+On this bounded filtered differential graded algebra, the initial page is classical cohomology $\mathrm{BPS}_{\hbar^0}\otimes_{\mathbb K}\mathbb K((\hbar))=H(Q_0)\otimes_{\mathbb K}\mathbb K((\hbar))$, the higher spectral-sequence differentials coincide with the homotopy-transfer obstructions $d_r$ of Section~\ref{sec-homotopy-transfer}, and the terminal survivor page $\mathrm{BPS}_{\hbar^\infty}\otimes_{\mathbb K}\mathbb K((\hbar))$ is canonically the associated graded of Laurent quantum cohomology:
+\begin{equation}\label{eq-qf-assoc-graded}
+\begin{gathered}
+\operatorname{gr}_{F}\!\Bigl(H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))\Bigr)
+\;\cong\;\mathrm{BPS}_{\hbar^\infty}\otimes_{\mathbb K}\mathbb K((\hbar)),\\
+\dim_{\mathbb K((\hbar))}\!\Bigl(H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))\Bigr)
+=\dim_{\mathbb K}\mathrm{BPS}_{\hbar^\infty}.
+\end{gathered}
+\end{equation}
+Equation~\eqref{eq-qf-assoc-graded} explains precisely how quantum states contract: perturbative loop corrections never create new states beyond classical cohomology, and the page multiplication~\eqref{eq-2-78}, $[A_0]_{\hbar^{r-1}}[B_0]_{\hbar^{r-1}}=[A_0B_0]_{\hbar^{r-1}}$, is the associated-graded multiplication $\operatorname{gr}_F(\star)$. Nevertheless, a filtered ring need not be isomorphic as a ring to its associated graded: whenever two quantum cocycles have a classically exact leading product, their product vanishes on every page $\mathrm{BPS}_{\hbar^r}$, yet can represent a nonzero class in $H(\mathbf Q)$ supported in strictly higher derivative filtration.
+
+\rthm{\chg{Proposition}}{prop-qf-classical-relation-deformation}{\chg{Multiplicative extensions of classically exact products}}
+\emph{Let $P(\hbar)=\sum_{n\ge0}\hbar^nP_n$ be a $\mathbf Q$-cocycle formed as a linear combination of $\star$-products of $\mathbf Q$-closed operators (such as $P(\hbar)=A\star B$ with $\mathbf QA=\mathbf QB=0$), and suppose its classical term is $Q_0$-exact, $P_0=Q_0K$, for a cochain $K$ at $\hbar^0$.}
+
+(i) \emph{The difference $P(\hbar)-\mathbf QK=\sum_{n\ge1}\hbar^n(P_n-Q_nK)$ is divisible by $\hbar$ on regular cochains, and}
+\begin{equation}\label{eq-qf-divided-remainder}
+\mathcal O:=\frac{P(\hbar)-\mathbf QK}{\hbar}
+=(P_1-Q_1K)+\hbar(P_2-Q_2K)+\cdots
+\end{equation}
+\emph{is a regular $\mathbf Q$-cocycle whose leading term satisfies $Q_0(P_1-Q_1K)=0$ and which obeys the ring relation $[P(\hbar)]_{\mathbf Q}=\hbar[\mathcal O]_{\mathbf Q}$ in $H(\mathbf Q)$.}
+
+(ii) \emph{Replacing $K$ by another classical primitive $K'=K+Z_0$ ($Q_0Z_0=0$) shifts $\mathcal O$ to $\mathcal O'=\mathcal O-\hbar^{-1}\mathbf QZ_0$. Over the Laurent field $\mathbb K((\hbar))$, $\mathcal O'-\mathcal O=-\mathbf Q(\hbar^{-1}Z_0)$ is exact, so the Laurent class $[\mathcal O]_{\mathbf Q}\in H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))$ is completely independent of the choice of $K$. Over regular power series $\mathbb K[[\hbar]]$, $[\mathcal O'-\mathcal O]_{\mathbf Q}$ is at most cohomological $\hbar$-torsion ($\hbar[\mathcal O'-\mathcal O]_{\mathbf Q}=0$), and vanishes identically in $H(\mathbf Q)$ whenever $Z_0$ extends to a closed completion $\widehat Z=Z_0+\sum_{n\ge1}\hbar^nZ_n$ ($\mathbf Q\widehat Z=0$)---in particular, whenever $Z_0=Q_0Y_0$ is $Q_0$-exact or $H(Q_0)=0$ in the grading sector of $K$.}
+
+\begin{v3proofbox}
+\textbf{Proof.} Since $P_0-Q_0K=0$, subtracting $\mathbf QK=\sum_{n\ge0}\hbar^nQ_nK$ from $P(\hbar)$ cancels the $\hbar^0$ term and defines the regular series~\eqref{eq-qf-divided-remainder}. Applying $\mathbf Q$ and using $\mathbf QP(\hbar)=0$ together with $\mathbf Q^2=0$ gives $\hbar\mathbf Q\mathcal O=\mathbf Q(P(\hbar)-\mathbf QK)=0$; because multiplication by $\hbar$ is injective on formal power series of cochains, $\mathbf Q\mathcal O=0$ (whose $\hbar^0$ component reads $Q_0(P_1-Q_1K)=-Q_1P_0+Q_1Q_0K=0$), and rearranged on cohomology $P(\hbar)-\hbar\mathcal O=\mathbf QK$ gives $[P(\hbar)]_{\mathbf Q}=\hbar[\mathcal O]_{\mathbf Q}$.
+
+For~(ii), if $Q_0K'=P_0$, then $Z_0:=K'-K$ satisfies $Q_0Z_0=0$, so $\mathbf QZ_0=\sum_{n\ge1}\hbar^nQ_nZ_0$ has zero $\hbar^0$ term and $\mathcal O'-\mathcal O=-\hbar^{-1}\mathbf QZ_0$ is a regular cochain. Over $\mathbb K((\hbar))$, $\hbar^{-1}Z_0$ is an admissible Laurent cochain with $\mathbf Q(\hbar^{-1}Z_0)=\hbar^{-1}\mathbf QZ_0$, proving $[\mathcal O']_{\mathbf Q}=[\mathcal O]_{\mathbf Q}$. Over $\mathbb K[[\hbar]]$, multiplying by $\hbar$ gives $\hbar(\mathcal O'-\mathcal O)=-\mathbf QZ_0\in\operatorname{im}\mathbf Q$, so $\hbar[\mathcal O'-\mathcal O]_{\mathbf Q}=0$. Finally, if $Z_0$ admits any regular $\mathbf Q$-closed completion $\widehat Z=Z_0+\sum_{n\ge1}\hbar^nZ_n$ (when $Z_0=Q_0Y_0$ is $Q_0$-exact, $\widehat Z:=\mathbf QY_0=Z_0+\sum_{n\ge1}\hbar^nQ_nY_0$ is automatically such a completion), then $0=\mathbf Q\widehat Z=\mathbf QZ_0+\hbar\mathbf Q\bigl(\sum_{n\ge1}\hbar^{n-1}Z_n\bigr)$, whence $-\hbar^{-1}\mathbf QZ_0=\mathbf Q\bigl(\sum_{n\ge1}\hbar^{n-1}Z_n\bigr)$ is a regular $\mathbf Q$-coboundary and $[\mathcal O']_{\mathbf Q}=[\mathcal O]_{\mathbf Q}$ in $H(\mathbf Q)$.~\hfill\qedsymbol
+\end{v3proofbox}
+
+\paragraph{\chg{Minimal differential graded algebra model of a deformed ring relation.}}
+The coexistence of constant weight-by-weight dimensions~\eqref{eq-qf-assoc-graded} with deformed ring multiplication is isolated in its simplest form by the graded-commutative polynomial algebra $\mathcal C=\mathbb Q[[\hbar]][x,y]\otimes\Lambda(K)$, with even generators $x,y$ of cohomological degree~$0$, one odd generator $K$ of degree~$-1$, positive physical weights $\operatorname{wt}(x)=1$, $\operatorname{wt}(y)=\operatorname{wt}(K)=2$ (so every weight space is finite-dimensional), and differential~\cite{StrictFortuity}
+\begin{equation}\label{eq-qf-toy-dga}
+\mathbf Qx=0,\qquad \mathbf Qy=0,\qquad \mathbf QK=x^2-\hbar y.
+\end{equation}
+Since $x^2-\hbar y$ is a monic non-zero-divisor in $\mathbb Q[[\hbar]][x,y]$, Euclidean division in $x$ gives $H^{-1}(\mathbf Q)=0$ and
+\begin{equation*}
+H^0(Q_0)=\mathbb Q[x,y]/(x^2),\qquad
+H^0(\mathbf Q)=\mathbb Q[[\hbar]][x,y]/(x^2-\hbar y)
+\;\cong\;\mathbb Q[[\hbar]][y]\oplus x\,\mathbb Q[[\hbar]][y].
+\end{equation*}
+In every physical weight $2r$ (spanned by $y^r$) and $2r+1$ (spanned by $xy^r$), the cohomology has rank~$1$ both before and after turning on $\hbar$: no states appear or lift ($d_r=0$ for all $r\ge1$). Yet the nilpotent page-ring relation $[x]_{Q_0}^2=0$ deforms in $H^0(\mathbf Q)$ into $[x]_{\mathbf Q}^2=\hbar[y]_{\mathbf Q}\ne0$ (and $[x]_{\mathbf Q}^{2r}=\hbar^r[y]_{\mathbf Q}^r$, $[x]_{\mathbf Q}^{2r+1}=\hbar^r[x]_{\mathbf Q}[y]_{\mathbf Q}^r$), and after inverting $\hbar$ the generator $[y]_{\mathbf Q}=\hbar^{-1}[x]_{\mathbf Q}^2$ lies inside the subalgebra generated by $[x]_{\mathbf Q}$.
+
+\paragraph{\chg{Cohomological $\hbar$-torsion versus relative quotient $\hbar$-torsion.}}
+Working over the regular power-series ring $\mathbb Q[[\hbar]]$ reveals two physically distinct torsion mechanisms that must not be conflated~\cite{QuantumFortuity,StrictFortuity}:
+\begin{enumerate}
+\item \emph{Cohomological $\hbar^r$-torsion inside $H(\mathbf Q)$ itself} ($\hbar^r[\mathcal O]_{\mathbf Q}=0$ with $[\mathcal O]_{\mathbf Q}\ne0$), which encodes perturbative BPS lifting at $r$ loops. Whenever a closed operator $\mathcal O$ ($\mathbf Q\mathcal O=0$, $[\mathcal O(0)]_{\hbar^0}\ne0$) becomes the target of an $r$-loop differential via $\mathbf QX=c\,\hbar^r\mathcal O$ ($c\in\mathbb Q^\times$), its regular class $[\mathcal O]_{\mathbf Q}\in H(\mathbf Q)$ is nonzero (since $X$ has no $\hbar^{-r}$ factor in regular cochains) and annihilated by $\hbar^r$, so it vanishes upon extending scalars to $\mathbb Q((\hbar))$. Concretely, on the orthogonal glueball $S=\operatorname{tr}_D\bigl((\partial_{+\dot+}c)(\partial_{+\dot-}c)\bigr)$ ($\mathbf Q_D(S^p)=0$), take the fourth-power Pfaffian source $O_0\in C^8(1,1,1;3,3)$ ($\deg_\theta O_0=3$, so $Q_{r\ge2,D}O_0=0$) and set $K_D=h_0(Q_{1,D}O_0)|_D$ using the pure-gaugino tree homotopy ($\deg_\theta K_D=0$, so $Q_{r\ge1,D}K_D=0$); in the native trace normalization of~\cite{QuantumFortuity},
+\begin{equation}\label{eq-qf-so7-cohom-torsion}
+\mathbf Q_8(O_0-\hbar K_8)=0,\qquad
+\mathbf Q_7(O_0-\hbar K_7)=-3\hbar S^4,
+\end{equation}
+making $[S^4]_{\mathbf Q_7}\ne0$ a classically monotone regular cohomology class in $H(\mathbf Q_7)$ killed by $\hbar$ (and similarly killed by $\hbar^R$ along the higher-loop chains~\eqref{eq-ch10-d3-chain}--\eqref{eq-ch10-d4-family}).
+\item \emph{Relative (quotient) $\hbar^r$-torsion modulo monotone products}, where $[\mathcal O]_{\mathbf Q}\in H(\mathbf Q)$ is \emph{torsion-free} and survives as a nonzero class in $H(\mathbf Q)\otimes_{\mathbb Q[[\hbar]]}\mathbb Q((\hbar))$, yet $[\mathcal O]_{\mathbf Q}$ lies outside the regular monotone subalgebra while $\hbar^r[\mathcal O]_{\mathbf Q}=[P(\hbar)]_{\mathbf Q}$ ($r\ge1$) is a nonzero regular protected product via~\eqref{eq-qf-divided-remainder}. Such a state is not lifted by $\mathbf Q$; rather, inverting $\hbar$ identifies $[\mathcal O]_{\mathbf Q}=\hbar^{-r}[P(\hbar)]_{\mathbf Q}$ as an element of the quantum monotone subalgebra.
+\end{enumerate}
+
+\subsection{\chg{Failure of naive rank restriction at loop level and universal trace covers}}\label{sec-qf-rank-restriction}
+
+At tree level, embedding $N\times N$ matrices as the upper-left block of $M\times M$ matrices ($M>N$) dualizes on invariant trace polynomials to ordinary block rank restriction $\pi_0:C_M\to C_N$, which satisfies $\pi_0Q_{0,M}=Q_{0,N}\pi_0$ and defines the classical holographic covering~\cite{ChangLinCover}: a class in $H(Q_{0,N})$ is classically monotone if it lies in $\operatorname{im}H(\pi_0)$ for arbitrarily large $M$, and classically fortuitous otherwise. At one loop and beyond, however, Wick contractions producing closed empty colour loops evaluate to the defining dimension of the gauge group, so $\pi_0Q_{1,M}\ne Q_{1,N}\pi_0$. Even allowing arbitrary $\hbar$-order cochain corrections $\pi(\hbar)=\pi_0+\hbar\pi_1+\hbar^2\pi_2+\cdots$ fails in general to restore a chain map.
+
+\rthm{\chg{Proposition}}{prop-qf-rank-restriction-obstruction}{\chg{Homological criterion and orthogonal obstruction to quantum rank restriction}}
+\emph{Let $\pi_0:C_M\to C_N$ ($M>N$) be block matrix restriction between two ranks in the same classical gauge family.}
+
+(i) \emph{A formal series $\pi(\hbar)=\sum_{n\ge0}\hbar^n\pi_n:C_M[[\hbar]]\to C_N[[\hbar]]$ extending $\pi_0$ intertwines the quantum differentials ($\pi(\hbar)\mathbf Q_M=\mathbf Q_N\pi(\hbar)$) if and only if at each order $n\ge1$,}
+\begin{equation}\label{eq-qf-rank-lift-eq}
+Q_{0,N}\pi_n-\pi_nQ_{0,M}
+=\sum_{k=1}^n\bigl(\pi_{n-k}Q_{k,M}-Q_{k,N}\pi_{n-k}\bigr).
+\end{equation}
+\emph{Over $\mathbb Q$ on any finite-dimensional charge block, once $\pi_0,\ldots,\pi_{n-1}$ satisfy~\eqref{eq-qf-rank-lift-eq}, the right-hand side of~\eqref{eq-qf-rank-lift-eq} is a $Q_0$-chain map and $\pi_n$ exists if and only if that right-hand side induces the zero map $H(Q_{0,M})\to H(Q_{0,N})$; in particular, a first-order correction $\pi_0+\hbar\pi_1$ exists if and only if}
+\begin{equation}\label{eq-qf-first-order-criterion}
+H(\pi_0)\,d_{1,M}-d_{1,N}\,H(\pi_0)=0
+\qquad\text{on }H(Q_{0,M}).
+\end{equation}
+
+(ii) \emph{For every integer $p\ge4$, let $O_0\in C^{2p}(1,1,1;p-1,p-1)$ be the odd-trace reversal precursor of the degree-$(p+5)$ polarized Pfaffian in the orthogonal trace complex. Then $Q_{0,D}O_0=0$ at both consecutive defining dimensions $D=p+4$ and $D=p+3$, whereas in the native trace normalization of~\cite{QuantumFortuity} (matching~\eqref{eq-ch10-d1-family} up to the $(D,p)$-independent factor $c_1\in\mathbb Q^\times$),}
+\begin{equation}\label{eq-qf-orthogonal-rank-obstruction}
+\begin{aligned}
+d_{1,D}[O_0]_{\hbar^0}
+&=\frac{2^{p-4}}{(p-4)!}\left(3(D-2)-18-\frac92(p-4)\right)[S^p]_{\hbar^0}\\
+&=\frac{3\,2^{p-5}}{(p-4)!}(2D-3p-4)[S^p]_{\hbar^0},\\
+\bigl(H(\pi_0)\,d_{1,p+4}-d_{1,p+3}\,H(\pi_0)\bigr)[O_0]_{\hbar^0}
+&=\frac{6\,2^{p-5}}{(p-4)!}[S^p]_{\hbar^0}\ne0
+\qquad\text{in }H(Q_{0,p+3}).
+\end{aligned}
+\end{equation}
+\emph{Consequently, ordinary block restriction $SO(p+4)\to SO(p+3)$ ($p\ge4$, starting with $SO(8)\to SO(7)$ at $p=4$) admits no filtered quantum chain-map lift $\pi(\hbar)=\pi_0+O(\hbar)$, either on the $O(D)$-even multitrace subcomplex or on the full orthogonal complex.}
+
+\begin{v3proofbox}
+\textbf{Proof.} Expanding $\pi(\hbar)\mathbf Q_M-\mathbf Q_N\pi(\hbar)=0$ in powers of $\hbar$ gives~\eqref{eq-qf-rank-lift-eq}. Assume inductively that $\pi_0,\ldots,\pi_{n-1}$ solve~\eqref{eq-qf-rank-lift-eq}, and denote the order-$n$ right-hand side by $\Phi_n$. Using the lower equations and $\sum_{i+j=m}Q_{i,\bullet}Q_{j,\bullet}=0$ ($m\le n$) gives $Q_{0,N}\Phi_n+\Phi_nQ_{0,M}=0$ (since $\Phi_n$ has degree~$+1$), so $\Phi_n$ descends to cohomology. Splitting finite-dimensional rational complexes $C_M$ and $C_N$ into $H(Q_0)\oplus B\oplus L$ with $Q_0:L\xrightarrow{\sim}B$ shows that $\Phi_n=Q_{0,N}\pi_n-\pi_nQ_{0,M}$ admits a linear solution $\pi_n$ if and only if $H(\Phi_n)=0$; for $n=1$, $H(\Phi_1)=H(\pi_0)d_{1,M}-d_{1,N}H(\pi_0)$ gives~\eqref{eq-qf-first-order-criterion}.
+
+For~(ii), reversing the odd trace of $O_0$ produces a $Q_0$-variation of Pfaffian degree $p+5$, which vanishes identically at defining dimensions $D\le p+4$ (including both $D=p+4$ and $D=p+3$). In $Q_{1,D}O_0$, the three-letter trace contraction creates a closed colour loop contributing $3(D-2)$, whereas the five-letter trace contractions carry weight $-18-\frac92(p-4)$ independent of $D$ (at $p=4$, $+18-18=0$ for $D=8$ versus $+15-18=-3$ for $D=7$~\cite{QuantumFortuity}), yielding the first line of~\eqref{eq-qf-orthogonal-rank-obstruction}. Since $\pi_0$ evaluates the universal trace expressions $O_0$ and $S^p$ from $p+4$ down to $p+3$ colours, subtracting $D=p+3$ from $D=p+4$ gives the second line of~\eqref{eq-qf-orthogonal-rank-obstruction}, which is nonzero in $H(Q_{0,p+3})$ because $p<(p+3)-2$ lies strictly below the classical orthogonal glueball ceiling $[S^{(p+3)-2}]_{\hbar^0}=0$~\cite{WittenSpSO,EtingofII}. When $D$ is even, $O_0$ and $S^p$ are $O(D)$-reflection-even, and averaging any putative primitive on the full complex over the colour reflection preserves its $Q_0$-boundary, so the obstruction persists on the full complex and under any invertible first-order coupling redefinition.~\hfill\qedsymbol
+\end{v3proofbox}
+
+\paragraph{\chg{Regimes admitting $\hbar$-corrected rank maps.}}
+Proposition~\ref{prop-qf-rank-restriction-obstruction}(i) also pinpoints where $\hbar$-deformed rank maps \emph{do} exist~\cite{QuantumFortuity}:
+\begin{enumerate}
+\item \emph{Exact all-order $2\times2$ mixing on two-letter traces.} In the native trace alphabet $\Psi_{(r,s,S)}$ ($r,s$ denoting Taylor degrees in $z_+,z_-$ and $S\subseteq\{0,1,2\}$ ordered odd labels), consider the two-letter trace $X=\operatorname{Tr}\bigl(\Psi_{(0,0,\{0\})}\Psi_{(0,0,\{1,2\})}\bigr)$ and ordered target basis $\bigl(Q_0X,\,\operatorname{Tr}(\partial_-\Psi\,\partial_+\Psi)\bigr)$. One colour contraction splits $X$ into two arcs of which at most one is empty, making the one-loop coefficient affine in the defining dimension: $\mathbf QX=Q_0X-4(2N-1)\hbar\operatorname{Tr}(\partial_-\Psi\,\partial_+\Psi)$ in $SO(2N+1)$ ($-12,-20,-28$ at $N=2,3,4$) and $\mathbf QX=Q_0X-4(N+1)\hbar\operatorname{Tr}(\partial_-\Psi\,\partial_+\Psi)$ in $\mathrm{USp}(2N)$ ($-12,-16,-20$ at $N=2,3,4$), while $Q_{r\ge2}$ vanishes identically on this three-cochain subcomplex by letter and $\theta$-degree counting. Keeping $X\mapsto X$ and deforming the target map from rank $M$ to $N<M$ by the composable lower-triangular matrices
+\begin{equation}\label{eq-qf-two-letter-mixing}
+\begin{gathered}
+\pi_{SO(2M+1)\to SO(2N+1)}(\hbar)=
+\begin{pmatrix}1&0\\8(M-N)\hbar&1\end{pmatrix},\\[3pt]
+\pi_{\mathrm{USp}(2M)\to\mathrm{USp}(2N)}(\hbar)=
+\begin{pmatrix}1&0\\4(M-N)\hbar&1\end{pmatrix}
+\end{gathered}
+\end{equation}
+solves $\pi(\hbar)\mathbf Q_M=\mathbf Q_N\pi(\hbar)$ to all loop orders on this subcomplex.
+\item \emph{First-order Pfaffian-syzygy repair inside the odd orthogonal tower.} Unlike the $B/D$-alternating pair $SO(p+4)\to SO(p+3)$, take $SO(15)\to SO(13)$ on the cubic scalar-marker determinant source $O_0$ ($p=7$, $Q_0O_0$ of Pfaffian degree~$16$, vanishing at $D=15,13$). Sorting $(Q_{1,15}-Q_{1,13})O_0$ modulo tree commutators across all $257$ multitrace coordinates of weight $(2,2,2;5,5)$ produces $122$ nonzero entries whose canonical section equals $-120\,\operatorname{section}(R)$ for an explicit degree-$14$ Pfaffian trace relation $R$ ($R|_{13}=0$). Applying the first-jet commutator homotopy $h$ ($Q_0h(w)=w-\operatorname{section}(w)$) prior to $13$-colour evaluation gives
+\begin{equation}\label{eq-qf-so15-so13-repair}
+\pi_1O_0=h\bigl((Q_{1,15}-Q_{1,13})O_0+120R\bigr)\big|_{13},\qquad
+Q_{0,13}\pi_1O_0=\pi_0Q_{1,15}O_0-Q_{1,13}\pi_0O_0,
+\end{equation}
+repairing first-order commutativity on $[O_0]_{\hbar^0}$ (whether a global chain map exists on the entire odd orthogonal or symplectic tower remains open).
+\item \emph{All-order lifts from a stable rank.} Whenever $M$ is sufficiently large in the bounded charge block under study that $H(Q_{0,M})$ has a basis represented by universal graviton products $\{P_{M,\alpha}(0)\}$, choosing a $Q_{0,M}$-cycle complement $\{l_\beta\}$ (so $\{Q_{0,M}l_\beta\}$ spans $\operatorname{im}Q_{0,M}$) and setting
+\begin{equation}\label{eq-qf-stable-rank-map}
+l_\beta\longmapsto\pi_0l_\beta,\qquad
+\mathbf Q_Ml_\beta\longmapsto\mathbf Q_N\pi_0l_\beta,\qquad
+P_{M,\alpha}(\hbar)\longmapsto P_{N,\alpha}(\hbar)
+\end{equation}
+extends $\pi_0$ on that block to an all-order $\mathbb Q[[\hbar]]$-cochain map $\pi(\hbar)$ ($\mathbf Q_M^2=0$ and $\mathbf Q_\bullet P_{\bullet,\alpha}(\hbar)=0$ enforce $\pi(\hbar)\mathbf Q_M=\mathbf Q_N\pi(\hbar)$ on all three rows).
+\end{enumerate}
+
+\paragraph{\chg{The universal trace cover and the trace-identity connecting map.}}
+To obtain a canonical all-order covering map without choosing ad hoc cycle complements~\eqref{eq-qf-stable-rank-map}, take the stable formal trace complex $C_\infty[N_F][[\hbar]]$ prior to imposing finite-rank trace identities and retain the defining dimension $N_F$ as a polynomial variable contributed by each empty closed colour loop~\cite{QuantumFortuity}. For each classical gauge group $G_N$ of rank $N$, define the rank-$N$ specialization $\pi_N:C_\infty[N_F][[\hbar]]\twoheadrightarrow C_N[[\hbar]]$ by
+\begin{equation}\label{eq-qf-universal-specialization}
+\pi_N\bigl(f(N_F)w\bigr)=f(D_N)\,w\big|_{G_N},\qquad
+D_N=\begin{cases}
+2N+1 & \text{for }G_N=SO(2N+1),\\
+2N   & \text{for }G_N=\mathrm{USp}(2N)=Sp(N),\\
+N    & \text{for }G_N=SU(N)
+\end{cases}
+\end{equation}
+(and $D_N=2N$ onto the $O(2N)$-even multitrace subcomplex for $SO(2N)$). At every loop order and fixed charge, contracting a Feynman graph in formal traces and then setting $N_F=D_N$ while imposing finite-rank matrix identities agrees word by word with the finite-colour contraction, and each coefficient of $\mathbf Q_\infty^2$ is a polynomial in $N_F$ vanishing at all sufficiently large ranks where the trace words are independent modulo universal identities. Hence $\mathbf Q_\infty^2=0$ and $\pi_N\mathbf Q_\infty=\mathbf Q_N\pi_N$ identically on $C_\infty[N_F][[\hbar]]$: $\pi_N$ induces commuting page squares $E_r(\pi_N)\,d_{r,\infty}=d_{r,N}\,E_r(\pi_N)$ on every page $E_r$ ($r\ge1$), and its surjective cochain short exact sequence yields a connecting obstruction inside the trace-identity complex $\ker\pi_N$:
+\begin{equation}\label{eq-qf-trace-cover-ses}
+\begin{gathered}
+0\longrightarrow\ker\pi_N\longrightarrow C_\infty[N_F][[\hbar]]
+\xrightarrow{\ \pi_N\ }C_N[[\hbar]]\longrightarrow0,\\
+\delta_N:H^\bullet(\mathbf Q_N)\longrightarrow H^{\bullet+1}(\ker\pi_N,\mathbf Q_\infty),\qquad
+\delta_N[\mathcal O]_{\mathbf Q_N}=[\mathbf Q_\infty\widetilde{\mathcal O}],\qquad
+\ker\delta_N=\operatorname{im}H(\pi_N),
+\end{gathered}
+\end{equation}
+where $\widetilde{\mathcal O}\in C_\infty[N_F][[\hbar]]$ is any formal lift obeying $\pi_N\widetilde{\mathcal O}=\mathcal O$. In particular, whenever $\mathcal O=(P_N(\hbar)-\mathbf Q_NK)/\hbar$ arises from~\eqref{eq-qf-divided-remainder} with $P_N(\hbar)=\pi_N\widetilde P(\hbar)$ ($\mathbf Q_\infty\widetilde P(\hbar)=0$) and $\pi_N\widetilde K=K$, the difference $\widetilde P(\hbar)-\mathbf Q_\infty\widetilde K-\hbar\widetilde{\mathcal O}$ lies in $\ker\pi_N$ and satisfies $\mathbf Q_\infty(\widetilde P(\hbar)-\mathbf Q_\infty\widetilde K-\hbar\widetilde{\mathcal O})=-\hbar\,\mathbf Q_\infty\widetilde{\mathcal O}$, furnishing an explicit primitive in $\ker\pi_N$ for $\hbar\,\delta_N[\mathcal O]_{\mathbf Q_N}$ even when $\delta_N[\mathcal O]_{\mathbf Q_N}\ne0$.
+
+\subsection{\chg{Quantum fortuity: intrinsic product saturation, trace covers, and the derivative bound}}\label{sec-v3-product-fortuity}
+
+Because classical products of protected gravitons deform into marked quantum products $\star$ that can absorb classically fortuitous states at order $\hbar^r$ ($r\ge1$), the invariant quantum distinction between monotone and fortuitous states is governed by the completed ring $(H(\mathbf Q),\star)$ after inverting $\hbar$~\cite{StrictFortuity}. Fix a theory satisfying the quantum master equation, its quantum differential $\mathbf Q$, its marked product $\star$, and the subspace $\mathcal G\subset H(\mathbf Q)$ spanned by all $\mathbf Q$-cohomology classes belonging to protected half-BPS single-graviton multiplets together with their $\mathbf Q$-compatible superconformal descendants (represented in the $\mathcal N=4$ trace complex by the single-graviton components of $\operatorname{Tr}(dC)^p$ and their holomorphic derivatives, all satisfying $Q_nG=0$ for $n\ge0$).
+
+\rthm{\chg{Definition}}{def-product-quantum-fortuity}{\chg{Quantum monotone subalgebra and quantum fortuity}}
+\emph{Over the Laurent series field $\mathbb K((\hbar))$ ($\mathbb K=\mathbb Q$ or $\mathbb C$), the \emph{quantum monotone subalgebra} is the unital subalgebra of Laurent quantum cohomology generated by $\mathcal G$ under $\star$:}
+\begin{equation}\label{eq-quantum-monotone-subalgebra}
+\mathcal M_{\mathbb K((\hbar))}
+=\operatorname{span}_{\mathbb K((\hbar))}\Bigl\{[1]_{\mathbf Q},\ [G_1\star\cdots\star G_m]_{\mathbf Q}\ :\ m\ge1,\ [G_i]_{\mathbf Q}\in\mathcal G\Bigr\}
+\subseteq H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar)).
+\end{equation}
+\emph{A nonzero class in $H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))$ is \emph{quantum monotone} if it belongs to $\mathcal M_{\mathbb K((\hbar))}$, and \emph{quantum fortuitous} if its coset in the \emph{quantum fortuitous quotient}}
+\begin{equation}\label{eq-qf-laurent-quotient}
+\mathcal H_{\mathrm{fort},\,\mathbb K((\hbar))}
+:=\Bigl(H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))\Bigr)\Big/\mathcal M_{\mathbb K((\hbar))}
+\end{equation}
+\emph{is nonzero.}
+
+Four structural features of Definition~\ref{def-product-quantum-fortuity} are immediate:
+\begin{enumerate}
+\item \emph{Unique membership versus quotient geometry.} Once $(\mathbf Q,\star,\mathcal G)$ is fixed, membership of any specified nonzero Laurent class in $\mathcal M_{\mathbb K((\hbar))}$ is a canonical yes-or-no invariant (cohomological $\hbar$-torsion classes vanish in $H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))$ prior to classification). Because formal Laurent series carry no canonical positive-definite inner product, quantum fortuity is defined canonically as the quotient~\eqref{eq-qf-laurent-quotient} rather than a chosen complementary subspace (the set of classes with nonzero coset is the complement of $\mathcal M_{\mathbb K((\hbar))}$, so two quantum fortuitous classes can sum to a quantum monotone class).
+\item \emph{Module structure.} Since $[1]_{\mathbf Q}\in\mathcal M_{\mathbb K((\hbar))}$, a proper subalgebra $\mathcal M_{\mathbb K((\hbar))}$ cannot be an ideal of $H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))$; the quantum fortuitous quotient~\eqref{eq-qf-laurent-quotient} is therefore a vector space over $\mathbb K((\hbar))$ and a module over $\mathcal M_{\mathbb K((\hbar))}$, rather than a quotient ring.
+\item \emph{Equivalence to $\hbar$-saturation over regular power series.} Let $\mathcal M_{\mathbb K[[\hbar]]}\subseteq H(\mathbf Q)$ denote the regular $\mathbb K[[\hbar]]$-subalgebra generated by $[1]_{\mathbf Q}$ and $\mathcal G$. Clearing Laurent denominators on one side and dividing by $\hbar^r$ on the other shows that a regular class $[\mathcal O]_{\mathbf Q}\in H(\mathbf Q)$ maps into $\mathcal M_{\mathbb K((\hbar))}$ if and only if
+\begin{equation}\label{eq-quantum-monotone-saturation}
+\hbar^r[\mathcal O]_{\mathbf Q}\in\mathcal M_{\mathbb K[[\hbar]]}
+\qquad\text{for some integer }r\ge0.
+\end{equation}
+Equivalently, inside the torsion-free regular cohomology $H(\mathbf Q)_{\mathrm{tf}}:=H(\mathbf Q)/H(\mathbf Q)_{\hbar\text{-tors}}\hookrightarrow H(\mathbf Q)\otimes_{\mathbb K[[\hbar]]}\mathbb K((\hbar))$, the intersection $\mathcal M_{\mathbb K[[\hbar]]}^{\mathrm{sat}}:=H(\mathbf Q)_{\mathrm{tf}}\cap\mathcal M_{\mathbb K((\hbar))}$ is an $\hbar$-saturated $\mathbb K[[\hbar]]$-subalgebra (if $\hbar^ra,\hbar^sb\in\mathcal M_{\mathbb K[[\hbar]]}$, then $\hbar^{r+s}(a\star b)=(\hbar^ra)\star(\hbar^sb)\in\mathcal M_{\mathbb K[[\hbar]]}$) with $\hbar$-torsion-free quotient $H(\mathbf Q)_{\mathrm{tf}}/\mathcal M_{\mathbb K[[\hbar]]}^{\mathrm{sat}}$.
+\item \emph{Exact finite-block rank formulas.} On any complete finite-dimensional physical-charge block $C^{\mathrm{gh}'}$ with incoming and outgoing differential matrices $\mathbf Q_{\mathrm{in}},\mathbf Q_{\mathrm{out}}$ and complete protected-product column matrix $\mathbf P_\star$ over $\mathbb K((\hbar))$,
+\begin{equation}\label{eq-qf-finite-block-ranks}
+\begin{aligned}
+\dim_{\mathbb K((\hbar))}\!\Bigl(H^{\mathrm{gh}'}(\mathbf Q)\otimes\mathbb K((\hbar))\Bigr)
+&=\dim C^{\mathrm{gh}'}-\operatorname{rank}\mathbf Q_{\mathrm{out}}-\operatorname{rank}\mathbf Q_{\mathrm{in}},\\
+\dim_{\mathbb K((\hbar))}\mathcal M_{\mathbb K((\hbar))}^{\mathrm{gh}'}
+&=\operatorname{rank}[\mathbf Q_{\mathrm{in}}\mid\mathbf P_\star]-\operatorname{rank}\mathbf Q_{\mathrm{in}},\\
+\dim_{\mathbb K((\hbar))}\mathcal H_{\mathrm{fort},\,\mathbb K((\hbar))}^{\mathrm{gh}'}
+&=\dim C^{\mathrm{gh}'}-\operatorname{rank}\mathbf Q_{\mathrm{out}}-\operatorname{rank}[\mathbf Q_{\mathrm{in}}\mid\mathbf P_\star].
+\end{aligned}
+\end{equation}
+In particular, whenever every classical monotone class in $C^{\mathrm{gh}'}$ admits an all-order closed product completion and the one-loop differential already saturates the fortuitous rank bound~\eqref{eq-sum-rank} ($\operatorname{rank}d_1^{\mathrm{gh}'}=\dim H^{\mathrm{gh}'}(Q_0)-\dim\mathcal M_{\hbar^0}^{\mathrm{gh}'}$), $\ker d_1^{\mathrm{gh}'}$ equals the classical monotone subspace and $\mathcal H_{\mathrm{fort},\,\mathbb K((\hbar))}^{\mathrm{gh}'}=0$ without further loop computation.
+\end{enumerate}
+
+\rthm{\chg{Definition}}{def-v3-quantum-fortuity}{\chg{Regular quantum fortuity relative to a universal trace cover}}\label{sec-v3-fortuity}
+\emph{Relative to the universal trace-cover specialization $\pi_N:C_\infty[N_F][[\hbar]]\twoheadrightarrow C_N[[\hbar]]$ of~\eqref{eq-qf-universal-specialization}, a regular quantum class in $H(\mathbf Q_N)$ over $\mathbb Q[[\hbar]]$ is \emph{regular trace-monotone} if it belongs to $\operatorname{im}H(\pi_N)$, and \emph{regular quantum fortuitous} if its coset is nonzero in the completed $\mathbb Q[[\hbar]]$-quotient module}
+\begin{equation}\label{eq-v3-fortuity-quotient}
+H(\mathbf Q_N)\big/\operatorname{im}H(\pi_N)
+\end{equation}
+\emph{(with page-$r$ counterpart $E_r(C_N)/\operatorname{im}E_r(\pi_N)$ on $\mathrm{BPS}_{\hbar^{r-1}}$).}
+
+In~\eqref{eq-v3-fortuity-quotient}, any relative $\hbar$-torsion coset (annihilated by $\hbar^r$ for some $r\ge1$) vanishes upon tensoring with $\mathbb Q((\hbar))$, whereas a free $\mathbb Q[[\hbar]]$-summand persists over $\mathbb Q((\hbar))$. Identifying the $\hbar$-localized trace-cover quotient $\bigl(H(\mathbf Q_N)/\operatorname{im}H(\pi_N)\bigr)\otimes_{\mathbb Q[[\hbar]]}\mathbb Q((\hbar))$ with the intrinsic product quotient~\eqref{eq-qf-laurent-quotient} requires three properties~\cite{StrictFortuity}: (1) $\pi_N\mathbf Q_\infty=\mathbf Q_N\pi_N$ (established in~\eqref{eq-qf-trace-cover-ses}), (2) compatibility of $\pi_N$ with $\star$ on cohomology and lifting of $\mathcal G$ to $H(\mathbf Q_\infty)$, and (3) equality of $\operatorname{im}H(\pi_N)\otimes\mathbb Q((\hbar))$ with $\mathcal M_{\mathbb Q((\hbar))}$. Properties~(2)--(3) hold on every charge block where $H(\mathbf Q_\infty)$ is generated by universal marked graviton products (including all blocks analysed in Section~\ref{sec-qf-archetypes-sduality}); whether $\operatorname{im}H(\pi_N)\otimes\mathbb Q((\hbar))=\mathcal M_{\mathbb Q((\hbar))}$ holds across all higher charges is an explicit structural comparison problem.
+
+\rthm{\chg{Proposition}}{prop-qf-derivative-bound}{\chg{Sharp derivative bound on the quantum absorption exponent}}
+\emph{Let $x\in C_N[[\hbar]]$ be a $\mathbf Q_N$-cocycle homogeneous with respect to the $\hbar$-shifted holomorphic derivative gradings $(n_+-\deg_\hbar,\,n_--\deg_\hbar)$, whose $\hbar^0$ leading term $x_0$ has holomorphic derivative counts $(n_+,n_-)$. Then relative to the universal trace cover~\eqref{eq-qf-universal-specialization},}
+\begin{equation}\label{eq-qf-derivative-bound}
+\Bigl(\exists\,k\ge0:\ \hbar^k[x]_{\mathbf Q_N}\in\operatorname{im}H(\pi_N)\Bigr)
+\quad\Longleftrightarrow\quad
+\hbar^{\min(n_+,n_-)}[x]_{\mathbf Q_N}\in\operatorname{im}H(\pi_N),
+\end{equation}
+\emph{and the identical equivalence holds with $\mathcal M_{\mathbb K[[\hbar]]}$ in place of $\operatorname{im}H(\pi_N)$ whenever $\mathcal M_{\mathbb K[[\hbar]]}$ is spanned in each shifted bi-degree by $\hbar$-homogeneous product cocycles with nonnegative derivative counts at every order in $\hbar$ (as holds for all marked graviton products in $\mathcal N=4$ Yang--Mills theory).}
+
+\begin{v3proofbox}
+\textbf{Proof.} The reverse implication in~\eqref{eq-qf-derivative-bound} is tautological ($k=\min(n_+,n_-)\ge0$). Conversely, suppose $\hbar^k[x]_{\mathbf Q_N}\in\operatorname{im}H(\pi_N)$ for some integer $k>\min(n_+,n_-)$, so there exist a formal cocycle $Z=\sum_{j\ge0}\hbar^jZ_j\in C_\infty[N_F][[\hbar]]$ ($\mathbf Q_\infty Z=0$) and a finite-rank cochain $U=\sum_{j\ge0}\hbar^jU_j\in C_N[[\hbar]]$ obeying $\hbar^kx=\pi_NZ-\mathbf Q_NU$. Because $\mathbf Q_\infty$, $\mathbf Q_N$, and $\pi_N$ preserve the shifted bi-degree $(n_+-\deg_\hbar,\,n_--\deg_\hbar)$ and $\hbar^kx$ carries shifted bi-degree $(n_+-k,\,n_--k)$, we may project both $Z$ and $U$ onto that single shifted bi-degree without breaking $\mathbf Q_\infty Z=0$ or $\hbar^kx=\pi_NZ-\mathbf Q_NU$. At order $\hbar^j$, the coefficients $Z_j$ and $U_j$ then carry holomorphic derivative counts $(n_+-k+j,\,n_--k+j)$. Since $k>\min(n_+,n_-)$, at $j=0$ at least one of $n_+-k$ or $n_--k$ is strictly negative; polynomial local operators have nonnegative derivative counts, forcing $Z_0=0$ and $U_0=0$. Thus $Z=\hbar\widetilde Z$ (with $\hbar\mathbf Q_\infty\widetilde Z=0\implies\mathbf Q_\infty\widetilde Z=0$) and $U=\hbar\widetilde U$; cancelling $\hbar$ on torsion-free cochains yields $\hbar^{k-1}x=\pi_N\widetilde Z-\mathbf Q_N\widetilde U$, i.e.\ $\hbar^{k-1}[x]_{\mathbf Q_N}\in\operatorname{im}H(\pi_N)$. Repeating the descent until $k=\min(n_+,n_-)$ proves~\eqref{eq-qf-derivative-bound}, and replacing $\pi_NZ$ by an $\hbar$-homogeneous protected-product cocycle $P=\sum_{j\ge0}\hbar^jP_j$ proves the $\mathcal M_{\mathbb K[[\hbar]]}$ counterpart verbatim.~\hfill\qedsymbol
+\end{v3proofbox}
+
+\rthm{\chg{Corollary}}{cor-qf-bmn-persistence}{\chg{Persistence of zero-derivative and BMN fortuity}}
+\emph{Let $x=x_0+\sum_{n\ge1}\hbar^nx_n$ be a $\mathbf Q$-closed completion whose leading term $x_0$ has $\min(n_+,n_-)=0$ (in particular, any operator in the zero-derivative BMN sector $n_+=n_-=0$). If $[x_0]_{\hbar^0}$ lies outside the classical graviton-product subalgebra in $H(Q_0)$ (respectively outside $\operatorname{im}H(\pi_N|_{\hbar=0})$), then $[x]_{\mathbf Q}$ is non-torsion and genuinely quantum fortuitous over $\mathbb K((\hbar))$ (respectively generates a nonzero Laurent coset modulo $\operatorname{im}H(\pi_N)$).}
+
+\begin{v3proofbox}
+\textbf{Proof.} By Lemma~\ref{b-00094}, no incoming differential $d_r$ ($r\ge1$) can land in $\min(n_+,n_-)=0$, and setting $Z=0$ in the shifted bi-degree descent of Proposition~\ref{prop-qf-derivative-bound} shows $\hbar^k[x]_{\mathbf Q}=0\implies[x_0]_{\hbar^0}=0$; hence $[x]_{\mathbf Q}$ is $\hbar$-torsion-free and nonzero over $\mathbb K((\hbar))$. If $[x]_{\mathbf Q}$ were quantum monotone,~\eqref{eq-quantum-monotone-saturation} and Proposition~\ref{prop-qf-derivative-bound} at $\min(n_+,n_-)=0$ would give $[x]_{\mathbf Q}\in\mathcal M_{\mathbb K[[\hbar]]}$ (respectively $\operatorname{im}H(\pi_N)$) already at $k=0$, whose $\hbar^0$ coefficient would express $[x_0]_{\hbar^0}$ as a classical graviton-product polynomial (respectively an element of $\operatorname{im}H(\pi_N|_{\hbar=0})$), contradicting classical fortuity of $[x_0]_{\hbar^0}$.~\hfill\qedsymbol
+\end{v3proofbox}
+
+\paragraph{\chg{Completion fibres and unique fixing by a product relation.}}
+Definition~\ref{def-product-quantum-fortuity} classifies a specified quantum class $[\mathcal O]_{\mathbf Q}\in H(\mathbf Q)$, whereas a surviving classical class $[\mathcal O_0]_{\hbar^0}\in\mathrm{BPS}_{\hbar^\infty}$ determines only the affine completion fibre $[\mathcal O]_{\mathbf Q}+\hbar H(\mathbf Q)$ in its conserved-charge block (Theorem~\ref{product-uniqueness-ch9-p01}, equation~\eqref{eq-lift-finite-freedom})~\cite{StrictFortuity}. Two completions $[\mathcal O]_{\mathbf Q}$ and $[\mathcal O+\hbar Z]_{\mathbf Q}$ of the same $[\mathcal O_0]_{\hbar^0}$ share the same quantum monotone/fortuitous status if and only if $\hbar[Z]_{\mathbf Q}\in\mathcal M_{\mathbb K((\hbar))}$; in particular, whenever all $\hbar$-shift cohomology directions in that block lie in $\mathcal M_{\mathbb K[[\hbar]]}$, the quantum monotone/fortuitous verdict is an invariant of the classical class $[\mathcal O_0]_{\hbar^0}$ itself across its entire completion fibre. Moreover, when $\hbar H(\mathbf Q)$ in that block is $\hbar$-torsion-free, any multiplicative relation
+\begin{equation}\label{eq-qf-unique-product-fixing}
+c\,\hbar^r[\mathcal O]_{\mathbf Q}=[P(\hbar)]_{\mathbf Q}\qquad(c\in\mathbb K^\times,\ r\ge1)
+\end{equation}
+for a fixed protected-product cocycle $P(\hbar)$ uniquely selects a single regular quantum cohomology class $[\mathcal O]_{\mathbf Q}$ within the entire affine completion fibre $[\mathcal O]_{\mathbf Q}+\hbar H(\mathbf Q)$.
+
+\subsection{\chg{Three regimes in \texorpdfstring{$\mathcal N=4$}{N=4} Yang--Mills theory and tests of Montonen--Olive S-duality}}\label{sec-qf-archetypes-sduality}
+
+Table~\ref{tab-qf-regimes} summarizes the quantum-ring and quantum-fortuity structure across the canonical test blocks of four-dimensional $\mathcal N=4$ Yang--Mills theory~\cite{QuantumFortuity,OmegaProduct,StrictFortuity}, contrasting genuine zero-derivative free quantum fortuity in $SU(2)=\mathrm{USp}(2)$, quantum-product absorption restoring Montonen--Olive S-duality between $\mathrm{USp}(6)$ and $SO(7)$, intrinsic single-group relative torsion at the threshold of $\mathrm{USp}(4)$, and cohomological $\hbar$-torsion from perturbative lifting in $SO(7)$. In transposed Taylor diagrams $A,B,C,\ldots$ denote row lengths $1,2,3,\ldots$, and the subscript gives the number of letters.
+
+\begin{table}[ht!]
+\centering
+\caption{\chg{Archetypes of regular versus Laurent quantum cohomology and quantum fortuity in four-dimensional $\mathcal N=4$ Yang--Mills theory~\cite{QuantumFortuity,OmegaProduct,StrictFortuity}. Charges are listed as $(E;R_1,R_2,R_3;J_L,J_R)$ with level $2(E+J_L)$, and $\mathcal M$ denotes the regular product image. The $SO(9)/Sp(4)$ row records the torsion in the quotient of $H(\mathbf Q)_{\mathrm{tf}}$ by this image over the full range.}}\label{tab-qf-regimes}
+{\scriptsize\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{2.22cm}|>{\raggedright\arraybackslash}p{2.48cm}|c|c|>{\raggedright\arraybackslash}p{2.88cm}|>{\raggedright\arraybackslash}X|}
+\hline
+Gauge group & Level \& charges & Distinguished slice & $\min n_\pm$ & $H(\mathbf Q)/\mathcal M$ over $\mathbb Q[[\hbar]]$ & Status over $\mathbb Q((\hbar))$\\
+\hline
+$SU(2)=\mathrm{USp}(2)$ & $24$, $(\tfrac{19}2;\tfrac32,\tfrac32,\tfrac32;\tfrac52,0)$ & $\mathcal O_0\in(4,4,4;0,0)_7$ & $0$ & $\mathbb Q[[\hbar]]$ (free; $H\cong\mathbb Q[[\hbar]]^{12}$) & $\mathbb Q((\hbar))$: \textbf{quantum fortuitous}\\
+\hline
+$\mathrm{USp}(6)=Sp(3)$ & $24$, $(11;5,2,2;1,0)$ & $\omega_{\mathrm{low}}\in(5,2,2;1,1)_9$ & $1$ & $\mathbb Q[[\hbar]]/(\hbar)$ ($H\cong\mathbb Q[[\hbar]]^{150}$) & $0$: \textbf{quantum monotone} ($[P]=-112\hbar[\widehat F]$)\\
+\hline
+$SO(7)$ (dual to $Sp(3)$) & $24$, $(11;5,2,2;1,0)$ & $P_0\in(6,3,3;0,0)_{10}$ & $0$ & $0$ ($H\cong\mathbb Q[[\hbar]]^{150}$, one $d_1$-lift) & $0$: \textbf{quantum monotone} (matches $Sp(3)$)\\
+\hline
+$SO(2r+1)/Sp(r)$ ($r\ge4$) & $4r+12$, $(2r+5;2r-1,2,2;1,0)$ & $(2r-1,2,2;1,1)_{2r+3}$ & $1$ & $0$ ($SO$) vs.\ $\mathbb Q[[\hbar]]/(\hbar)$ ($Sp$) & $0$: \textbf{quantum monotone} ($[P]_{Sp(4)}=-960\hbar[\mathcal O]$)\\
+\hline
+\chg{$SO(9)/Sp(4)$ ($j\le33$)} & \chg{$28$--$33$, double zeros at $32,33$} & \chg{$DCCBB_{12}$ / $CBBBBB_{11}$} & \chg{$2$} & \chg{$23\times\mathbb Q[[\hbar]]/(\hbar^2)$ vs.\ $6{,}731\times\mathbb Q[[\hbar]]/(\hbar)$} & \chg{Torsion vanishes. The quotient has dimension $986$ on each side.}\\
+\hline
+$SU(3)$ ($C=+1$ singlet) & $36$, $(15\tfrac12;\tfrac52,\tfrac52,\tfrac52;\tfrac52,0)$ & $(2,2,2;4,4)_9^+$ & $4$ & $\mathbb Q[[\hbar]]/(\hbar)$ (elem.\ div.\ $\hbar$) & $0$: \textbf{quantum monotone} ($13{,}739$ fort.\ in $j\le36$)\\
+\hline
+$\mathrm{USp}(4)\cong\mathrm{Spin}(5)$ & $20$, $(9;3,2,2;1,0)$ & $\pi_4R_1\in(3,2,2;1,1)_7$ & $1$ & $\mathbb Q[[\hbar]]/(\hbar)$ ($H\cong\mathbb Q[[\hbar]]^{23}$) & $0$: absorbed ($\hbar[\mathcal O]=H(\pi_4)[R]$)\\
+\hline
+$SO(7)$ glueball & $24$, $(12;4,4,4;0,0)$ & $S^4\in(0,0,0;4,4)_8$ & $4$ & $0$ ($[S^4]\in\mathcal M$, $\hbar[S^4]=0$ in $H$) & $[S^4]=0$: lifted cohomological $\hbar$-torsion\\
+\hline
+\end{tabularx}}
+\end{table}
+
+\paragraph{\chg{1. Free quantum fortuity: the $SU(2)=\mathrm{USp}(2)$ level-$24$ threshold singlet.}}
+At the fortuitous threshold $2(E+J_L)=24$ of $SU(2)=\mathrm{USp}(2)$, fix the $SL(3)_R\times SL(2)_R$-singlet block $(E;R_1,R_2,R_3;J_L,J_R)=(\tfrac{19}2;\tfrac32,\tfrac32,\tfrac32;\tfrac52,0)$~\cite{QuantumFortuity}. Its five allowed derivative slices $(4-t,4-t,4-t;t,t)_{7-t}$ ($0\le t\le4$) and the four outgoing differential targets $(4-r,4-r,4-r;r,r)_{8-r}$ ($1\le r\le4$) of the zero-derivative threshold core $\mathcal O_0$ ($t=0,Y=7$) have exact rational dimensions:
+\begin{equation*}
+{\footnotesize\setlength{\arraycolsep}{3.4pt}
+\begin{array}{c|c|r|rr|r}
+t & Y & \dim C & \mathrm{rk}_{\mathrm{in}} & \mathrm{rk}_{\mathrm{out}} & \dim H(Q_0)\\ \hline
+0 & 7 &  11 &  4 &   6 & 1\\
+1 & 6 & 124 & 42 &  77 & 5\\
+2 & 5 & 223 & 76 & 147 & 0\\
+3 & 4 &  77 & 11 &  60 & 6\\
+4 & 3 &   3 &  0 &   3 & 0
+\end{array}
+\qquad
+\begin{array}{c|c|r|rr|r}
+r & Y_{\mathrm{out}} & \dim C & \mathrm{rk}_{\mathrm{in}} & \mathrm{rk}_{\mathrm{out}} & \mathrm{rk}(\rho_C|_{\ker Q_0})\\ \hline
+1 & 7 & 116 &  77 &  39 &  0\\
+2 & 6 & 258 & 147 & 100 & 11\\
+3 & 5 & 109 &  60 &  49 &  0\\
+4 & 4 &   8 &   3 &   4 &  1
+\end{array}}
+\end{equation*}
+On all four rows of the right-hand table ($\mathrm{rk}_{\mathrm{in}}:=\operatorname{rank}Q_{0,\mathrm{in}}$, $\mathrm{rk}_{\mathrm{out}}:=\operatorname{rank}Q_{0,\mathrm{out}}$), $\mathrm{rk}_{\mathrm{in}}+\mathrm{rk}_{\mathrm{out}}+\operatorname{rank}(\rho_C|_{\ker Q_0})=\dim C$, proving that Cartan restriction $\rho_C$ is injective on $H(Q_0)$ ($\HQ=\HQC$) in every outgoing target of $\mathcal O_0$; Proposition~\ref{prop-cartan-image-vanishing} therefore forces $d_1=d_2=d_3=d_4=0$ on $[\mathcal O_0]_{\hbar^0}$ over $\mathbb Q$ (higher $r\ge5$ vanish by flavour degree), supplying an all-order closed completion $\mathcal O=\mathcal O_0+\sum_{t=1}^4\hbar^t\mathcal O_t$ ($\mathbf Q\mathcal O=0$). On the left-hand table, explicit quadratic-graviton products have square Cartan minors with nonzero integer determinants $32{,}614{,}907{,}904$ at $t=1$ ($\dim=5$) and $97{,}844{,}723{,}712$ at $t=3$ ($\dim=6$), so all $5+6=11$ positive-derivative classes are Cartan-independent classical monotones equipped with closed marked-product completions. At $t=0$ ($Y=7$ odd, $n_+=n_-=0$), universal symplectic tree cohomology vanishes because every symplectic single-graviton trace has even letter length, while a rational dual functional annihilating all $197$ predecessor traces evaluates to $-20$ on $\mathcal O_0$. By Corollary~\ref{cor-qf-bmn-persistence} (projecting to $t=0$ sends $f(\hbar)[\mathcal O]_{\mathbf Q}\in\operatorname{im}H(\pi_1)$ to $-20f(0)=0$ iteratively, forcing $f(\hbar)=0$), the $11$ graviton-product completions and $[\mathcal O]_{\mathbf Q}$ freely generate the completed block over $\mathbb Q[[\hbar]]$:
+\begin{equation}\label{eq-qf-su2-modules}
+H(\mathbf Q_{SU(2)})\cong\mathbb Q[[\hbar]]^{12},\qquad
+\mathcal M_{\mathbb Q[[\hbar]]}=\operatorname{im}H(\pi_1)\cong\mathbb Q[[\hbar]]^{11},\qquad
+H(\mathbf Q_{SU(2)})\big/\mathcal M_{\mathbb Q[[\hbar]]}\cong\mathbb Q[[\hbar]],
+\end{equation}
+which persists over $\mathbb Q((\hbar))$ as a one-dimensional genuinely quantum fortuitous space.
+
+\paragraph{\chg{2. Quantum-product absorption and S-duality restoration at level $24$ in $\mathrm{USp}(6)$ and $SO(7)$.}}
+Consider now the rank-three S-dual pair $SO(7)$ and $\mathrm{USp}(6)=Sp(3)$ in the level-$24$ highest-weight charge block $(E;R_1,R_2,R_3;J_L,J_R)=(11;5,2,2;1,0)$, whose four derivative slices $(6-k,3-k,3-k;k,k)_{10-k}$ ($k=0,1,2,3$) and multiplicative extension are depicted in Figure~\ref{fig-qf-sduality-absorption}~\cite{QuantumFortuity,OmegaProduct,StrictFortuity}.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[rounded corners=6pt,draw=\vthreeframe,fill=black!3,line width=0.5pt] (-0.25,-0.35) rectangle (15.25,6.45);
+% Column headers
+\node[font=\footnotesize\bfseries] at (3.28,6.00) {$SO(7)$ weak-coupling cusp};
+\node[font=\footnotesize\bfseries] at (7.50,6.00) {Slice $(n_\pm,\,Y)$};
+\node[font=\footnotesize\bfseries] at (11.72,6.00) {$\mathrm{USp}(6)=Sp(3)$ weak-coupling cusp};
+\draw[\vthreeframe,line width=0.4pt] (0.00,5.68)--(15.00,5.68);
+
+% Row k=0: (0, 10)
+\draw[rounded corners=3pt,draw=\vthreeframe,fill=white,line width=0.45pt] (0.02,4.52) rectangle (6.54,5.52);
+\node[font=\scriptsize,align=center] at (3.28,5.02) {$20$ Cartan-visible graviton products\\$\oplus\;1$ Cartan-null product $[P_0]_{\hbar^0}\ne0$ ($21\to21$)};
+\node[font=\scriptsize\bfseries] at (7.50,5.02) {$(0,\,10)$};
+\draw[rounded corners=3pt,draw=\vthreeframe,fill=white,line width=0.45pt] (8.46,4.52) rectangle (14.98,5.52);
+\node[font=\scriptsize,align=center] at (11.72,5.02) {$20$ Cartan-visible graviton products ($20\to20$)\\same recipe has $P_0=Q_0K$ ($[P_0]_{\hbar^0}=0$)};
+
+% Row k=1: (1, 9)
+\draw[rounded corners=3pt,draw=\vthreeframe,fill=white,line width=0.45pt] (0.02,3.00) rectangle (6.54,3.88);
+\node[font=\scriptsize] at (3.28,3.44) {$H(Q_0)=0$ ($0\to0$)};
+\node[font=\scriptsize\bfseries] at (7.50,3.44) {$(1,\,9)$};
+\draw[rounded corners=3pt,draw=\vthreecol!75,fill=white,line width=0.7pt] (8.46,2.92) rectangle (14.98,3.96);
+\node[font=\scriptsize,align=center] at (11.72,3.44) {$1$ classically fortuitous line $[\omega_{\mathrm{low}}]_{\hbar^0}$ ($1\to1$)\\$[P_1-Q_1K]_{\hbar^0}=-112[\omega_{\mathrm{low}}]_{\hbar^0}\ne0$};
+
+% Arrow for 1-loop marked product extension on USp(6) side
+\draw[-{Stealth[length=2.1mm,width=1.5mm]},line width=0.8pt,draw=\vthreecol] (9.60,4.52)--(9.60,3.98);
+\node[anchor=west,font=\scriptsize] at (9.78,4.25) {$P(\hbar)-\mathbf QK=-112\hbar\widehat F$};
+
+% Row k=2: (2, 8)
+\draw[rounded corners=3pt,draw=\vthreeframe,fill=white,line width=0.45pt] (0.02,1.62) rectangle (6.54,2.62);
+\node[font=\scriptsize,align=center] at (3.28,2.12) {$129$ graviton products $\oplus\;1$ lifted by $d_1\ne0$\\($130\to129$)};
+\node[font=\scriptsize\bfseries] at (7.50,2.12) {$(2,\,8)$};
+\draw[rounded corners=3pt,draw=\vthreeframe,fill=white,line width=0.45pt] (8.46,1.62) rectangle (14.98,2.62);
+\node[font=\scriptsize,align=center] at (11.72,2.12) {$129$ protected graviton products ($129\to129$)\\completion fibre $[\widehat F]_{\mathbf Q}+\hbar H(\mathbf Q)$};
+
+% Dashed arrow for completion fibre shift
+\draw[dashed,-{Stealth[length=1.8mm,width=1.3mm]},line width=0.55pt,draw=\vthreecol!75] (11.72,2.92)--(11.72,2.64);
+
+% Bottom summary bar
+\draw[\vthreeframe,line width=0.4pt] (0.00,1.34)--(15.00,1.34);
+\node[font=\scriptsize,align=center] at (3.28,0.50) {Regular $\mathbb Q[[\hbar]]$: $H(\mathbf Q)=\mathcal M_{\mathbb Q[[\hbar]]}\cong\mathbb Q[[\hbar]]^{150}$\\Laurent $\mathbb Q((\hbar))$: $\dim\mathcal M=150,\ \mathcal H_{\mathrm{fort}}=0$};
+\draw[{Stealth[length=2mm,width=1.4mm]}-{Stealth[length=2mm,width=1.4mm]},line width=0.75pt,draw=\vthreecol] (6.64,0.50)--(8.36,0.50);
+\node[font=\scriptsize,align=center] at (7.50,0.90) {invert $\hbar$};
+\node[font=\scriptsize,align=center] at (7.50,0.10) {S-duality};
+\node[font=\scriptsize,align=center] at (11.72,0.50) {Regular $\mathbb Q[[\hbar]]$: $H(\mathbf Q)/\mathcal M_{\mathbb Q[[\hbar]]}\cong\mathbb Q[[\hbar]]/(\hbar)$\\Laurent $\mathbb Q((\hbar))$: $[\widehat F]\in\mathcal M,\ \dim\mathcal M=150,\ \mathcal H_{\mathrm{fort}}=0$};
+\end{tikzpicture}
+\caption{\chg{Slice-by-slice comparison of the level-$24$ charge block $(E;R_1,R_2,R_3;J_L,J_R)=(11;5,2,2;1,0)$ across the S-dual pair $SO(7)$ and $\mathrm{USp}(6)=Sp(3)$ (the fourth slice $(n_\pm,Y)=(3,7)$ has $H(Q_0)=0$ on both sides, with $476-267-209=0$ in $\mathrm{USp}(6)$). The universal graviton-product combination $P(\hbar)$ spans the extra Cartan-invisible monotone line $[P_0]_{\hbar^0}$ at $(0,10)$ in $SO(7)$, whereas in $\mathrm{USp}(6)$ its classical part $P_0=Q_0K$ is exact and its one-loop marked-product remainder absorbs the classically fortuitous line $[\omega_{\mathrm{low}}]_{\hbar^0}$ at $(1,9)$ via $[P(\hbar)]_{\mathbf Q}=-112\hbar[\widehat F]_{\mathbf Q}$.}}\label{fig-qf-sduality-absorption}
+\end{figure}
+
+Across the four slices $k=0,1,2,3$, classical cohomology contracts to the survivor page $\mathrm{BPS}_{\hbar^\infty}$ as $(21,0,130,0)\to(21,0,129,0)$ in $SO(7)$ (total $150$, all $21+129=150$ directions classically monotone) versus $(20,1,129,0)\to(20,1,129,0)$ in $\mathrm{USp}(6)$ (total $150$, comprising $20+129=149$ classical monotones and one classically fortuitous line at $k=1$, where $\min(n_+,n_-)=1$ permits absorption at exponent~$1$ by Proposition~\ref{prop-qf-derivative-bound}). At $k=0$, $(6,3,3;0,0)_{10}$ has rational classical dimensions $1837-1151-665=21$ in $SO(7)$ and $1832-1149-663=20$ in $\mathrm{USp}(6)$, while Weyl-invariant Cartan projection on the three rank-three planes has dimension $732-583-453+230+262-168=20$, spanned on both sides by the same $20$ highest-weight graviton products (with nonzero integer Cartan minor). Subtracting those $20$ Cartan coordinates from a seed product yields a universal $1{,}101$-monomial marked graviton-product linear combination $P(\hbar)=P_0+\hbar P_1+\cdots$ ($\mathbf QP(\hbar)=0$, $1{,}212$ classical trace terms, built from $109$ single-graviton factors each obeying $Q_0=Q_1=0$)~\cite{OmegaProduct,StrictFortuity}:
+\begin{itemize}
+\item \emph{At the $SO(7)$ cusp}, $P_0$ vanishes on the rank-three Cartan subalgebra yet satisfies $\operatorname{rank}(Q_0\mid P_0)-\operatorname{rank}Q_0=1152-1151=1$ over $\mathbb Q$, spanning the unique one-dimensional Cartan-invisible classical monotone line in $(6,3,3;0,0)_{10}$.
+\item \emph{At the $\mathrm{USp}(6)$ cusp}, Cartan restriction is injective on $(6,3,3;0,0)_{10}$, so $P_0=Q_0K$ is $Q_0$-exact for an explicit $8{,}361$-term rational nine-letter primitive $K$. At $k=1$, $(5,2,2;1,1)_9$ has classical dimension $7294-4336-2957=1$ at $N=3$---spanned by $\omega_{\mathrm{low}}$, obtained from the level-$28$ nine-letter fortuitous class $\omega\in(5,0,0;3,3)_9$ by four $Q_0$-commuting $\bar S_0^{\dot a,I}$ substitutions (Appendix~\ref{app-n4-symmetries}) and highest-weight projection---whereas in the universal formal symplectic trace complex $\dim H^9_{\mathrm{formal}}(Q_0)=7760-4492-3268=0$ across all $52$ trace-degree blocks. Although the raw ordered one-loop marked-product cochain $P_1^{\mathrm{marked}}$ from~\eqref{eq-sum-product1} ($15{,}122$ trace terms) is not itself $\mathfrak{sl}(3)_R$ highest-weight prior to projection, the $1{,}101$-monomial polynomial is highest-weight in the free graded-commutative generator algebra; by all-order associativity, graded commutativity, and symmetry equivariance of $(H(\mathbf Q),\star)$, applying the exact highest-weight projector $\Pi_{\mathrm{hw}}$ leaves the quantum class $[P(\hbar)]_{\mathbf Q}$ unchanged, and $\Pi_{\mathrm{hw}}P_1^{\mathrm{marked}}$ differs from the formal highest-weight Ward solution ($Q_0P_1^{\mathrm{Ward}}=-Q_1P_0$, $6{,}711$ terms) by $Q_0B_8$ for an explicit $9{,}638$-term rational eight-letter cochain $B_8$~\cite{StrictFortuity}. Applying Proposition~\ref{prop-qf-classical-relation-deformation}(i) to the projected product $P(\hbar)$ yields
+\begin{equation}\label{eq-v3-omega-lower}
+\mathcal O=\frac{P(\hbar)-\mathbf QK}{\hbar},\qquad
+\mathbf Q\mathcal O=0,\qquad
+[\mathcal O(0)]_{\hbar^0}=[P_1-Q_1K]_{\hbar^0}=-112[\omega_{\mathrm{low}}]_{\hbar^0},
+\end{equation}
+certified over $\mathbb Q$ across all $2{,}689$ coordinates after injective return to $(5,0,0;3,3)_9$ (with $P_1-Q_1K+112\omega_{\mathrm{low}}=Q_0$ of an $8{,}428$-term eight-letter primitive~\cite{OmegaProduct}). Moreover, the incoming $d_1$ source $(6,3,3;0,0)_9$ into $\omega_{\mathrm{low}}$ has classical dimension $1861-712-1149=0$---making $[\mathcal O]_{\mathbf Q}$ independent of the choice of $K$ even in regular cohomology $H(\mathbf Q)$ by Proposition~\ref{prop-qf-classical-relation-deformation}(ii)---while incoming $d_{r\ge2}$ would require negative derivative counts $(1-r,1-r)<0$. Normalizing $\widehat F:=-\mathcal O/112$ gives $[\widehat F(0)]_{\hbar^0}=[\omega_{\mathrm{low}}]_{\hbar^0}$ and $[P(\hbar)]_{\mathbf Q}=-112\hbar[\widehat F]_{\mathbf Q}\ne0$.
+\end{itemize}
+
+Because $\dim H^9_{\mathrm{formal}}(Q_0)=0$, $[\widehat F]_{\mathbf Q}$ admits no regular preimage in $H(\mathbf Q_\infty)$ ($\delta_3[\widehat F]_{\mathbf Q}\ne0$ while $\hbar\,\delta_3[\widehat F]_{\mathbf Q}=0$ in~\eqref{eq-qf-trace-cover-ses}), whereas the $149$ regular graviton products together with $[\widehat F]_{\mathbf Q}$ reduce at $\hbar=0$ to a basis of all $150$ $\mathrm{USp}(6)$ classes and generate $H(\mathbf Q_{\mathrm{USp}(6)})\cong\mathbb Q[[\hbar]]^{150}$ by successive leading-term subtraction. Thus, on the entire charge block $(11;5,2,2;1,0)$,
+\begin{equation}\label{eq-qf-smith-form}
+\begin{gathered}
+H(\mathbf Q_G)\big/\mathcal M_{\mathbb Q[[\hbar]]}\;\cong\;
+\begin{cases}
+0 & G=SO(7),\\
+\mathbb Q[[\hbar]]/(\hbar) & G=\mathrm{USp}(6),
+\end{cases}\\[2pt]
+T_{\mathrm{Smith}}=\operatorname{diag}(\underbrace{1,\ldots,1}_{149},\hbar),\qquad
+\det T=\hbar\,u(\hbar)\quad(u(0)\ne0),
+\end{gathered}
+\end{equation}
+for any regular $\mathbb Q[[\hbar]]$-linear map $T$ carrying the $SO(7)$ monotone lattice onto the $\mathrm{USp}(6)$ monotone lattice (modulo $\hbar^{n+1}$, their rational image dimensions are $150(n+1)$ and $149(n+1)+n=150(n+1)-1$). Inverting $\hbar$ makes $T$ an isomorphism, places $[\widehat F]_{\mathbf Q}=-\frac{1}{112}\hbar^{-1}[P(\hbar)]_{\mathbf Q}$ inside $\mathcal M_{\mathbb Q((\hbar))}$, and brings both quantum monotone subalgebras ($150$-dimensional) and both quantum fortuitous quotients ($0$) into exact S-dual agreement. Finally, across the $\hbar$-correction slices of $[\omega_{\mathrm{low}}]_{\hbar^0}$, $(4,1,1;2,2)_8$ has dimension $4678-2591-1958=129$---spanned over $\mathbb Q$ by $129$ Cartan-independent protected graviton products---and $(3,0,0;3,3)_7$ has dimension $476-267-209=0$ (higher slices vanish by flavour weight): consequently, the homogeneous completions of $[\omega_{\mathrm{low}}]_{\hbar^0}$ form a $129$-dimensional affine space $[\widehat F]_{\mathbf Q}+\hbar H(\mathbf Q)_{(4,1,1;2,2)_8}$ in which \emph{every} completion is quantum monotone under Definition~\ref{def-product-quantum-fortuity}, while $-112\hbar[\widehat F]_{\mathbf Q}=[P(\hbar)]_{\mathbf Q}$ uniquely pins down $[\widehat F]_{\mathbf Q}$ via~\eqref{eq-qf-unique-product-fixing}~\cite{StrictFortuity}.
+
+This $r=3$ threshold extends to an infinite family across every rank $r\ge3$ for $SO(2r+1)$ and $Sp(r)=\mathrm{USp}(2r)$ at highest-weight charges $(E;R_1,R_2,R_3;J_L,J_R)=(2r+5;2r-1,2,2;1,0)$ and level $4r+12$ (flavour representation $(2r,3,3)$ of dimension $(r-1)(2r-1)$)~\cite{SOSpAllRank20261221}: for every $r\ge4$, $d_1$ removes two excess classical copies in $SO(2r+1)$ while $d_{k\ge1}=0$ in $Sp(r)$ (leaving $526,1414,3287,6933,13633$ common survivors per flavour component at $r=4,5,6,7,8$), the Laurent evaluation kernels of all universal marked graviton products coincide ($16$ independent relations at $r=3$ and $17$ for every $r\ge4$), and one classical $Sp(r)$ primitive is absorbed by a simple $\hbar$-zero of a universal product $P(\hbar)$---yielding per-component regular quotients $0$ for $SO(2r+1)$ versus $\mathbb Q[[\hbar]]/(\hbar)$ for $Sp(r)$ and determinant $\hbar^{(r-1)(2r-1)}$ across the full flavour multiplet (at $r=4$, level $28$, an explicit $34$-product combination satisfies $[P]_{SO(9)}\bmod\hbar\ne0$ and $[P]_{Sp(4)}=-960\hbar[\mathcal O_0+\hbar\mathcal O_1+\hbar^2\mathcal O_2]_{\mathbf Q}$, with all $441$ homogeneous completion directions spanned by protected products).
+
+\emph{From one charge to the full ring.}
+We now include the unit, all letter numbers and all holomorphic derivatives through the stated levels. We use the marked product and the two Taylor substitution identities on its cohomology classes~\cite{SOSpAllRank20261221,FullJetExtensions}. For $SO(7)$ and $Sp(3)$ through level $29$, the first differential removes the $1{,}312$ classical discrepancies among $44{,}348$ physical charge positions. The number of survivors and the ranks of the protected products are
+\begin{equation*}
+\begin{aligned}
+12{,}423{,}506-2(2{,}139+3{,}144)&=12{,}412{,}940,\\
+12{,}412{,}274+345=12{,}409{,}644+2{,}975&=12{,}412{,}619,\\
+12{,}412{,}940-12{,}412{,}619&=321=3+18+72+228 .
+\end{aligned}
+\end{equation*}
+In the second line the two additions count simple zeros of orthogonal and symplectic products, respectively. The four terms in the last line give the dimensions of~\eqref{eq-qf-laurent-quotient} at levels $26$--$29$, starting with the triplet of highest weight $(12;4,3,3;1,0)$. Identifying the polarized defining traces and their translations gives the same $15{,}428{,}507-12{,}412{,}619=3{,}015{,}888$ independent relations on both sides~\cite{FullJetExtensions}.
+
+For $SO(9)$ and $Sp(4)$ through level $33$, the first differential removes all $4{,}120$ discrepancies in the \emph{total} classical cohomology dimensions among $79{,}579$ physical charges~\cite{SOSpAllRank20261221}. Each orthogonal pair has one source outside the stable image and one target inside it. Hence
+\begin{equation*}
+\begin{aligned}
+\operatorname{rank}d_1&=14{,}118+58{,}276+3{,}866=76{,}260,\\
+119{,}001{,}336-2\cdot76{,}260&=118{,}848{,}816, &
+77{,}269-76{,}260&=1{,}009 .
+\end{aligned}
+\end{equation*}
+The last number counts survivors outside the \emph{leading} product image. Table~\ref{tab-qf-division} compares the two quotient dimensions at each charge as we successively divide vanishing products by $\hbar$ and $\hbar^2$ in~\eqref{eq-quantum-monotone-saturation}. The operation enlarges the product image at fixed survivor dimension.
+
+\begin{table}[!ht]
+\centering
+\ifredline\color{v3red}\fi
+\caption{\chg{Quotients by protected products for $SO(9)$ and $Sp(4)$ through $j=2(E+J_L)=33$~\cite{SOSpMarked20261221,CommonRelations}. The last two columns count unequal dimensions at fixed $(E;R_1,R_2,R_3;J_L,J_R)$ and unequal multiplicities after decomposition into $SU(3)_R\times SU(2)_R$ representations, respectively.}}\label{tab-qf-division}
+{\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrr}
+\hline
+& \multicolumn{2}{c}{Quotient dimension} & \multicolumn{2}{c}{Discrepancies}\\
+Product image & $SO(9)$ & $Sp(4)$ & Weights & Highest weights\\
+\hline
+Classical, before lifting & $77{,}269$ & $7{,}717$ & $2{,}941$ & $340$\\
+Leading, after lifting & $1{,}009$ & $7{,}717$ & $1{,}047$ & $59$\\
+Including simple zeros & $1{,}009$ & $986$ & $17$ & $3$\\
+Including double zeros & $986$ & $986$ & $0$ & $0$\\
+\hline
+\end{tabular}}
+\end{table}
+
+Of the $1{,}047$ unequal weights after lifting, $909$ were already unequal and $138$ become unequal upon lifting. Simple zeros resolve $1{,}047-17=1{,}030$ of them. The remaining $17$ comprise three weights at level $32$ and fourteen at level $33$. For example, in the compact highest-weight sector
+\begin{equation*}
+(j,2R_1+2J_L,2R_2+2J_L,2R_3+2J_L,2J_R,2J_L)=(32,12,10,10,0,2)
+\end{equation*}
+both leading ranks are $678$ among $681$ survivors. A simple zero raises the $Sp(4)$ rank to $679$. A double zero raises the $SO(9)$ rank to $679$, leaving $681-679=2$ copies on each side.
+
+Thus the Laurent product image has dimension $118{,}847{,}830$ on each side. The quantum fortuitous quotient has dimension
+\begin{equation*}
+118{,}848{,}816-118{,}847{,}830=986=10+60+228+688
+\end{equation*}
+at levels $30$--$33$ combined, with zero quotient through level $29$. The quotient is supported at $318$ distinct physical weights and decomposes into $1+2+9+17=29$ copies of compact representations with $23$ distinct highest-weight labels. These dimensions count weight components, including descendants. Counting superconformal generators would require a further quotient by descendants.
+
+Alongside the $965$ components of the five matched leading types ($420$ from $FCCB_{12}\leftrightarrow EBBBB_{11}$, $105$ from $GCCB_{12}\leftrightarrow FBBBB_{11}$, $105$ from $FDCB_{12}\leftrightarrow ECBBB_{11}$, $20$ from $FCCBA_{12}\leftrightarrow EBBBBA_{11}$, and $315$ from the identical even type $GCCAA_{12}\leftrightarrow GCCAA_{12}$), the remaining $21$ components ($3$ at level $32$ and $18$ at level $33$) sit at $DCCBB_{12}\leftrightarrow CBBBBB_{11}$, where $DCCBB_{12}$ has $10$ survivors and $8$ leading marked copies in $SO(9)$ with one extra copy absorbed by dividing a finite-colour trace relation at $FEE_{14}$ \emph{twice} ($\hbar^2$-absorption, while the dual symplectic $CBBBBB_{11}$ inputs lift with zero remainder).
+
+Over regular power series $\mathbb Q[[\hbar]]$, the quotient of $H(\mathbf Q)_{\mathrm{tf}}$ by the regular product image has $23$ copies of second-order torsion $\mathbb Q[[\hbar]]/(\hbar^2)$ in $SO(9)$ ($2$ from $EEEA_{14}\to DDDBA_{13}\to CCCBBA_{12}$ and $21$ from $FEE_{14}\to EDDB_{13}\to DCCBB_{12}$) versus $6{,}731$ simple $\hbar$-zeros $\mathbb Q[[\hbar]]/(\hbar)$ in $Sp(4)$ ($5{,}460$ translations of $GBBB_{11}$, $1{,}008$ quadratic multiplications at length $13$, and $21+168+54+20=263$ from $FEE_{14}\to EDDB_{13}$, $GFC_{14}\to FEBB_{13}$, $GECA_{14}\to FDBBA_{13}$, and $FFCA_{14}\to EEBBA_{13}$). Thus
+\begin{equation*}
+\begin{aligned}
+SO(9)\colon\quad &1{,}009-2-21=986,\\
+Sp(4)\colon\quad &7{,}717-5{,}460-1{,}008-263=986.
+\end{aligned}
+\end{equation*}
+
+\emph{Equality of the relations.}
+Acting on lifted relations by the quartic superfield bracket with $\frac14\int d^3\theta\,\operatorname{Tr}\bigl(C(\partial_{\theta_k}C)^3\bigr)$ and $\frac14\int d^3\theta\,\theta_h\operatorname{Tr}\bigl(C(\partial_{\theta_k}C)^3\bigr)$ ($h\ne k$) on $HDAA_{12}\to GECA_{14}$ accounts for $29$ common liftable relations at $FEE_{14}$ (where both groups exhibit nonzero remainders on the remaining direction). At the compact highest weight $(33,11,11,11,1,2)$ the symplectic leading rank exceeds the orthogonal one. The second-order orthogonal and first-order symplectic contributions now give~\cite{SOSpMarked20261221}
+\begin{equation*}
+404+2=405+1=406,\qquad 407-406=1 .
+\end{equation*}
+
+Equality of ranks alone would leave the multiplication undetermined. At $FEE_{14}$ the two leading kernels each have dimension $66-36=30$, but their sum has dimension $31$. Their intersection has dimension $30+30-31=29$, exactly the common liftable space. At $FFCA_{14}$ both liftable spaces have dimension $84$ inside the $254-169=85$ diagonal relations. Deleting a quadratic trace sends both into the $106$-dimensional space of orthogonal classical relations at $FDCA_{12}$, using the first-order correction to restriction on the symplectic side. Adjoining the deletions of all diagonal relations raises the rank to $107$. The common condition therefore leaves at most $85-(107-106)=84$ directions, forcing the two spaces to coincide~\cite{CommonRelations}.
+
+Together with the translated and multiplied relations this identifies the same $127{,}344{,}996-118{,}847{,}830=8{,}497{,}166$ independent constant relations among the marked products~\cite{CommonRelations}. At ranks three and four every positive-level factor has $j\ge4$, whereas the respective quotients start at $26$ and $30$. Since
+\begin{equation*}
+26+4>29,\qquad 30+4>33,
+\end{equation*}
+multiplication of a complementary class by any positive-level class vanishes in each truncation. Any charge-preserving linear identification of the complements therefore extends the marked identification to an isomorphism of the truncated Laurent rings. Its action on those complements is noncanonical.
+
+Quantum-product absorption also occurs inside $SU(N)$~\cite{SUQuantum20261221}. In $SU(3)$ through level $36$, one $C=-1$ singlet $d_1$-lift $(6,6,6;0,0)_{11}^-\to(5,5,5;1,1)_{11}^-$ reduces $248{,}278{,}033$ classical classes to $248{,}278{,}031$ survivors. At the same level a $C=+1$ ten-letter product relation in $(3,3,3;3,3)_{10}^+$ ($2J_L=5$) has nonzero divided remainder $(P(\hbar)-\mathbf QK)/\hbar$ spanning the unique classically fortuitous nine-letter line in $(2,2,2;4,4)_9^+$ ($1481-958-522=1$), contributing one elementary divisor $\hbar$ to the torsion-free regular product span and fixing the Laurent quantum fortuitous dimension to $13{,}739$ in $SU(3)$ ($j\le36$: $1,6,18,40,75,120,181,288,486,886,1719,3372,6547$ at levels $24,\ldots,36$).
+
+In $SU(4)$ through level $29$, all $30{,}681{,}131$ classical classes survive. The $30{,}681{,}131-30{,}681{,}089=42$ components outside the Laurent product image belong to a single length-nine Taylor type $(4,2,2,2,2)$ with $C=-1$~\cite{FullJetExtensions}. The flavour diagram $(4,2,2)$ gives six components at level $28$. At level $29$ the two flavour diagrams $(3,2,2)$ and $(4,2,1)$ each carry a dotted doublet, giving
+\begin{equation*}
+2\left(\frac{2\cdot1\cdot3}{2}+\frac{3\cdot2\cdot5}{2}\right)=36 .
+\end{equation*}
+
+\paragraph{\chg{3. Intrinsic single-group quotient torsion at the level-$20$ threshold of $\mathrm{USp}(4)$.}}
+Relative $\mathbb Q[[\hbar]]/(\hbar)$ torsion is not merely a two-group comparison feature: it occurs intrinsically within a single gauge group from the universal completion of a finite-rank trace identity~\cite{QuantumFortuity}. At the first fortuitous level $2(E+J_L)=20$ of self-dual $\mathrm{USp}(4)\cong\mathrm{Spin}(5)$, consider the highest-weight block $(E;R_1,R_2,R_3;J_L,J_R)=(9;3,2,2;1,0)$. Writing $I_4:=\ker\pi_4|_{D=4}$ for the four-dimensional symplectic trace-relation kernel, $(4,3,3;0,0)_8$ has $\dim I_4^8=112$ and $\operatorname{rank}(Q_0|_{I_4^8})=58$ ($54$ closed eight-letter trace relations), while $(3,2,2;1,1)_7$ has $\dim I_4^7=211$ and $\operatorname{rank}(Q_0|_{I_4^7})=134$. An explicit $2{,}139$-term closed trace relation $R_0\in\ker(Q_0|_{I_4^8})$ ($Q_0R_0=0$, $\pi_4R_0=0$) obeys $\lambda(Q_{1,4}R_0)=160\ne0$ for a linear functional $\lambda$ annihilating $Q_0(I_4^7)$, and extends in the universal formal symplectic complex $C_\infty[D][[\hbar]]$ (for indeterminate defining dimension $D$) to an exact cubic cocycle
+\begin{equation}\label{eq-qf-usp4-cubic}
+R(\hbar,D)=R_0+\hbar R_1(D)+\hbar^2R_2(D)+\hbar^3R_3(D),\qquad
+\mathbf Q_DR(\hbar,D)=0.
+\end{equation}
+Indeed, any $r+1$ active letters of $R_t(D)\in(4-t,3-t,3-t;t,t)_{8-t}$ supply at most $r+3<3r$ flavour slots for $r\ge2$ (killing $Q_{r\ge2,D}R_t(D)$) and $R_3(D)\in(1,0,0;3,3)_5$ satisfies $Q_{1,D}R_3(D)=0$, reducing $\mathbf Q_DR(\hbar,D)=0$ to the three formal identities $Q_0R_t(D)=-Q_{1,D}R_{t-1}(D)$ ($t=1,2,3$, polynomial of degree $\le t$ in $D$ across formal spaces of dimensions $816,427,35$, certified by exact evaluation at $D=2,4,6,8$). Because $\pi_4R_0=0$ identically on cochains, dividing $\pi_4R(\hbar,4)$ by $\hbar$ produces a regular $\mathrm{USp}(4)$ cocycle whose leading seven-letter class in $(3,2,2;1,1)_7$ has nonzero tree connecting class ($\lambda(Q_0R_1(4))=-\lambda(Q_{1,4}R_0)=-160\ne0$, radial harmonic norm squared $\|[\pi_4R_1(4)]\|_{\mathrm{tree}}^2=\frac{105{,}890{,}866{,}339{,}246{,}195{,}200{,}000}{2{,}650{,}480{,}996{,}547{,}989}>0$) and zero incoming $d_1$ source ($162-59-103=0$ in $(4,3,3;0,0)_7$):
+\begin{equation}\label{eq-qf-usp4-quotient}
+\begin{gathered}
+\mathcal O=\frac{\pi_4R(\hbar,4)}{\hbar},\qquad
+\mathbf Q_{\mathrm{USp}(4)}\mathcal O=0,\qquad
+\hbar[\mathcal O]_{\mathbf Q}=H(\pi_4)[R(\hbar,D)]_{\mathbf Q_D},\\
+H(\mathbf Q_{\mathrm{USp}(4)})\big/\operatorname{im}H(\pi_4)\cong\mathbb Q[[\hbar]]/(\hbar)
+\end{gathered}
+\end{equation}
+across the $23$-dimensional highest-weight block ($22$ regular graviton-product classes of multiplicities $0,21,0,1$ at lengths $5,6,7,8$, plus $[\mathcal O]_{\mathbf Q}$).
+
+The isomorphic Lie algebras of $SO(5)$ and $Sp(2)$ allow a further test with two different defining traces~\cite{FullJetExtensions,RankTwoDivision}. Through level $32$ the first differential pairs $1+6+18$ components at levels $30,31,32$, and $d_{r\ge2}=0$. In the two trace presentations the Laurent products obey the same $49{,}962{,}625$ independent relations. Thus
+\begin{equation*}
+25{,}476{,}393-2(1+6+18)=25{,}476{,}343,\qquad
+25{,}476{,}343-25{,}472{,}083=4{,}260 .
+\end{equation*}
+Here products with a quantum fortuitous factor span $120$ further directions modulo protected products. The dimension outside all proper products and protected single traces is consequently $4{,}260-120=4{,}140$. This distinguishes the quotient~\eqref{eq-qf-laurent-quotient} from the count modulo all products.
+
+On the common input modulo Laurent relations, each leading kernel has dimension $35{,}673$. Their intersection first occurs at level $32$, with dimension $6+2\cdot15=36$ from $FFD_{12}$ and $HDD_{12}$. These common divisions cancel in the comparison of saturated lattices. Matching identical trace labels gives $35{,}673-36=35{,}637$ simple poles, as many simple zeros and $25{,}472{,}083-2\cdot35{,}637=25{,}400{,}809$ units. The Lie algebra isomorphism changes the defining traces.
+
+The first image $EEE_{10}\to DDDB_{10}$ also tests the direct two-loop fan~\cite{RankTwoDivision}. For either presentation by products with even or odd numbers of harmonic quartics, take $P_0=Q_1\mathcal O_0+Q_0K$ with $Q_0\mathcal O_0=0$. Subtracting the full boundary gives
+\begin{equation*}
+\begin{aligned}
+P(\hbar)-\mathbf Q(\hbar^{-1}\mathcal O_0+K)
+ &=\hbar(P_1-Q_1K-Q_2\mathcal O_0)+O(\hbar^2),\\
+Q_0(P_1-Q_1K)&=-Q_1^2\mathcal O_0=Q_0Q_2\mathcal O_0\ne0 .
+\end{aligned}
+\end{equation*}
+The nonzero cochain is evaluated on the cycle of~\cite{RankTwoDivision}. Both presentations vanish in Laurent cohomology, and both directions in $CCCBB_9$ survive. Hence $[P_1-Q_1K-Q_2\mathcal O_0]_{Q_0}=0$ in the full target of dimension $7{,}839-4{,}716-3{,}121=2$. Here $Q_2$ is required for closure even though the second differential vanishes.
+
+\paragraph{\chg{4. Exact S-duality covariance on the conformal manifold.}}
+At a finite coupling $\tau$ in the interior of the $\mathcal N=4$ conformal manifold (where no weak-coupling expansion parameter $\hbar$ is singled out), let $\mathcal H_G^{\mathrm{BPS}}(\tau)$ denote the exact ring of $Q$-cohomology classes of local operators under the protected operator product, and let $\mathcal H_G^{\mathrm{mon}}(\tau)\subseteq\mathcal H_G^{\mathrm{BPS}}(\tau)$ be the unital subalgebra generated under that product by all $Q$-cohomology classes belonging to half-BPS superconformal multiplets (including their $Q$-compatible descendants)~\cite{KapustinWitten,QuantumFortuity,StrictFortuity}.
+
+\rthm{\chg{Proposition}}{prop-qf-sduality-covariance}{\chg{S-duality covariance of the quantum monotone/fortuitous decomposition}}
+\emph{Suppose that Montonen--Olive S-duality furnishes a linear equivalence $S:\mathcal H_{SO(2N+1)}^{\mathrm{BPS}}(\tau)\xrightarrow{\sim}\mathcal H_{\mathrm{USp}(2N)}^{\mathrm{BPS}}(S\tau)$ intertwining the chosen nilpotent supercharge up to a nonzero scalar, compatible with the superconformal representation structure, and preserving the protected operator product. Then $S$ maps the monotone subalgebra onto the dual monotone subalgebra and induces an isomorphism of exact quantum fortuitous quotient modules:}
+\begin{equation}\label{eq-qf-sduality-iso}
+\begin{gathered}
+S\!\left(\mathcal H_{SO(2N+1)}^{\mathrm{mon}}(\tau)\right)
+=\mathcal H_{\mathrm{USp}(2N)}^{\mathrm{mon}}(S\tau),\\
+\mathcal H_{SO(2N+1)}^{\mathrm{BPS}}(\tau)\big/\mathcal H_{SO(2N+1)}^{\mathrm{mon}}(\tau)
+\;\xrightarrow{\ \sim\ }\;
+\mathcal H_{\mathrm{USp}(2N)}^{\mathrm{BPS}}(S\tau)\big/\mathcal H_{\mathrm{USp}(2N)}^{\mathrm{mon}}(S\tau).
+\end{gathered}
+\end{equation}
+
+\begin{v3proofbox}
+\textbf{Proof.} Because half-BPS superconformal multiplets are characterized intrinsically by $\mathfrak{psu}(2,2|4)$ shortening conditions independent of any weak-coupling trace presentation, any superconformal equivalence $S$ intertwining $Q$ (up to a nonzero scalar) carries half-BPS $Q$-cohomology classes at $(SO(2N+1),\tau)$ into half-BPS $Q$-cohomology classes at $(\mathrm{USp}(2N),S\tau)$~\cite{KapustinWitten}. Since $S$ preserves the unit and the protected operator product, it sends all finite linear combinations of iterated products of half-BPS classes into $\mathcal H_{\mathrm{USp}(2N)}^{\mathrm{mon}}(S\tau)$, giving $S(\mathcal H_{SO(2N+1)}^{\mathrm{mon}}(\tau))\subseteq\mathcal H_{\mathrm{USp}(2N)}^{\mathrm{mon}}(S\tau)$. Applying the same argument to $S^{-1}$ gives the reverse inclusion, establishing the first equality in~\eqref{eq-qf-sduality-iso} and descending to the module isomorphism on quotients.~\hfill\qedsymbol
+\end{v3proofbox}
+Notice that Proposition~\ref{prop-qf-sduality-covariance} compares two points $\tau$ and $S\tau$ at strong/weak inverse couplings rather than identifying two weak-coupling free radial metrics directly: indeed, for the surviving three-scalar Gram determinant $\det T$ ($T_{IJ}=B(\gamma^I,\gamma^J)$, $1\le I,J\le3$), the normalized free radial harmonic norm squared $\|[\det T]\|_0^2/\|T_{11}\|_0^6$ evaluates to $\frac{3(n-2)(n-1)(n+1)(2n-3)(2n+3)(2n+5)}{n^2(2n+1)(4n^3-15n+1)}$ in $SO(2n+1)$ ($99/56$ in $SO(7)$) versus $\frac{3(n-2)(n-1)(n+2)(2n-1)(2n+3)(2n+5)}{n(2n+1)^2(2n^3+3n^2-6n-4)}$ in $Sp(n)$ ($4950/2891$ in $Sp(3)$, ratio $413/400$; and $\frac{3(N-3)(N-2)(N+2)(N+3)}{(N-1)(N+1)(N^2-3)}$ in $SU(N)$, $N\ge4$)~\cite{SOSpAllRank20261221}, so the algebraic comparison of the two perturbative rings alone cannot identify these free radial norms.
+\endgroup

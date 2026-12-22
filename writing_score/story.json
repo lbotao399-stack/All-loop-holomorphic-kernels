@@ -1,0 +1,8 @@
+[
+  {"id":"kernels","claim":"Network reduction determines the full perturbative kernels for the supercharge and the product.","files":["00_title_abstract"],"all":["Schwinger","fan","spider","product-forest"],"window":12},
+  {"id":"product","claim":"The marked product defines multiplication on quantum cohomology.","files":["ch06_quantum_product"],"all":["associativ","commutativ","unit"],"window":65},
+  {"id":"fortuity","claim":"Quantum fortuity is measured by the quotient by the completed graviton products over Laurent series.","files":["ch10_quantum_fortuity_ring"],"all":["quantum fortuit","Laurent","graviton","eq-qf-laurent-quotient"],"window":26},
+  {"id":"two-loop","claim":"The direct two-loop contribution is essential in the exceptional-group example.","files":["ch10_glueball_exceptional"],"all":["Q_2","d_2","G_2","36"],"window":30},
+  {"id":"comparison","claim":"The charge-wise quotient comparison requires dividing products to second order.","files":["ch10_quantum_fortuity_ring"],"all":["SO\\(9\\)","Sp\\(4\\)","986","second-order","Laurent"],"window":40},
+  {"id":"covariance","claim":"The statement at finite coupling assumes equivalence of protected products and superconformal representations.","files":["ch10_quantum_fortuity_ring"],"all":["Suppose","superconformal","preserving the protected operator product","eq-qf-sduality-iso"],"window":20}
+]
