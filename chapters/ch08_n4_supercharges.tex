@@ -1,0 +1,224 @@
+\section{Quantum supercharges and \texorpdfstring{$\mathcal N=4$}{N=4} Yang--Mills theory}\label{sec-supercharge}
+
+Combining the scalar graph kernels of Sections~\ref{sec-BV}--\ref{sec-fans} with the BV fibre contractions yields the loop-corrected supersymmetry transformation in any holomorphically twisted $\mathcal N=1$ gauge theory. Let $W_\Gamma[\mathcal I_1,\ldots,\mathcal I_{n+1},\mathcal O]$ denote the ordered Wick contraction~\eqref{eq-W-fibre-explicit} of $n+1$ interaction vertices $\mathcal I_1,\ldots,\mathcal I_{n+1}$ with a local operator $\mathcal O(x)$, including Koszul signs and with edge displacements $z_e$ acting on input letters as in~\eqref{eq-W-jet-edge}. Restoring the scalar propagator normalization~\eqref{eq-1-7} gives
+\begin{equation}\label{eq-2-3}
+\begin{aligned}
+Q_n\mathcal O
+={}&\frac{(-1)^n}{(n+1)!\,(8\pi^2)^n}
+\sum_{\substack{\Gamma\ \mathrm{labelled,\ rooted,\ Laman}}}
+\Bigl[\mathcal I_\Gamma(\lambda;z)\,
+W_\Gamma[\mathcal I_1,\ldots,\mathcal I_{n+1},\mathcal O]\Bigr].
+\end{aligned}
+\end{equation}
+At $n=0$, the single-edge tree gives $Q_0\mathcal O=\{\mathcal I,\mathcal O\}$, reproducing the classical supersymmetry transformation.
+
+Whenever the interaction $\mathcal I$ contains no holomorphic derivatives (including nonrenormalizable higher-degree superpotentials $\bar W$), $Q_n$ obeys a sharp derivative selection rule. Under the independent rescaling $\lambda_{v,+\dot a}\mapsto \kappa\,\lambda_{v,+\dot a}$ and $z_e^{+\dot a}\mapsto \kappa^{-1}z_e^{+\dot a}$ ($\kappa>0$) at fixed $\dot a\in\{\dot+,\dot-\}$, the displacement exponential in~\eqref{eq-operatope} is invariant while the current $2n$-form scales by $\kappa^n$ in each dotted spinor index~\eqref{eq-derivative-homogeneity}. Because each factor of $\lambda_{v,+\dot a}$ differentiates an output field and each $-\partial/\partial z_e^{+\dot a}$ removes a derivative from an input letter, $Q_n$ increases the counts $(d_{\dot+},d_{\dot-})$ of $(\partial_{+\dot+},\partial_{+\dot-})$ derivatives by $(n,n)$, and hence raises the total holomorphic derivative count by $2n$ (an analogous homogeneity argument holds in arbitrary even dimension). Consequently, a local operator carrying $(d_{\dot+},d_{\dot-})$ holomorphic derivatives can lie in the image of $Q_n$ only if $n\le\min(d_{\dot+},d_{\dot-})$; when the homotopy retracts preserve both derivative counts, Lemma~\ref{b-00094} imposes the same bound $n\le\min(d_{\dot+},d_{\dot-})$ for a class in $\mathrm{BPS}_{\hbar^{n-1}}$ to be $d_n$-exact (Corollary~\ref{b-00758}).
+
+We now specialize~\eqref{eq-2-3} to our primary non-abelian application: the all-order anomalous supersymmetry transformation in four-dimensional $\mathcal N=4$ Yang--Mills theory. For the holomorphic twist with respect to $Q_-^4$, the gauge fields and the three adjoint chiral multiplets assemble into a single superfield $C^A(x,\theta)$ on $\mathbb C^{2|3}$~\cite[Section 2]{ChangYin}, \cite[Eq.~(3.52)]{BK}, whose component expansion~\eqref{eq-A-13} and cubic Chern--Simons-type \chg{BV} action~\eqref{eq-A-15} are reviewed in Appendix~\ref{sec-N4-superfield}. Functional derivatives at displaced insertion points are normalized by
+\begin{equation}\label{eq-2-10}
+\frac{\delta C^B(y,\theta')}{\delta C^A(y',\theta)}=\delta_A{}^B\,\delta^{(4)}(y-y')\prod_{I=1}^3(\theta_I-\theta'_I).
+\end{equation}
+
+\subsection{The all-order anomalous SUSY transformation}\label{the-all-order-operator}
+
+\rthm{Theorem}{b-00431}{All-loop quantum supercharge in $\mathcal N=4$ Yang--Mills theory} \emph{For the \chg{$\mathcal N=4$ superfield BV} action~\eqref{eq-A-15} and any local operator inserted at $x$, the $n$-loop supercharge for $n\ge1$ is}
+\begin{equation}\label{eq-2-8}
+\begin{aligned}
+Q_n={}&\frac{(-1)^ni^{n+1}}{2(32\pi^2)^n}
+\int_{\eqref{eq-1-37}}dr_1\cdots dr_{2n}\,
+\left[\prod_{j=1}^{n-1}r_{2j-1}^{n-j}r_{2j}(1-r_{2j})^{j-1}\right]r_{2n}^{n-1}
+\int d^3\theta\int\prod_{j=1}^{n+1}d^4z_j\\
+&\times C_{A_1DR_1}
+\left(\prod_{j=2}^{n}C_{A_jR_{j-1}R_j}\right)C_{A_{n+1}R_nE}\\
+&\times\big(\partial_{+\dot a_1}\cdots\partial_{+\dot a_n}C^D\big)(x+x_1(r,z),\theta)
+\big(\partial_+{}^{\dot a_1}\cdots\partial_+{}^{\dot a_n}C^E\big)(x+x_{n+1}(r,z),\theta)\\
+&\times\frac{\delta}{\delta C^{A_1}(x+z_1,\theta)}\cdots
+\frac{\delta}{\delta C^{A_{n+1}}(x+z_{n+1},\theta)},
+\end{aligned}
+\end{equation}
+\emph{where the endpoint superfields $C^D,C^E$ are differentiated before evaluation at the translated positions $x+x_1(r,z)$ and $x+x_{n+1}(r,z)$ given in~\eqref{eq-fan-output-points} (and Taylor-expanded to all derivative orders in~\eqref{eq-fan-full-taylor}).}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/figures-n4_three_fans.pdf}
+\caption{One-, two- and three-loop supercharge fans in $\mathcal N=4$ Yang--Mills theory. The spoke labelled $A_j,z_j$ contracts an input $C^{A_j}(x+z_j,\theta)$ at $\mathcal O(x)$. The interaction path contracts the adjoint colour indices $R_1,\ldots,R_n$ and leaves the two endpoint superfields $C^D,C^E$ carrying output momenta $\lambda_1,\lambda_{n+1}$.}
+\label{fig-n4-supercharge-fans}
+\end{figure}
+
+\begin{proofbox}
+\textbf{Proof.} Because the interaction~\eqref{eq-A-15} is strictly cubic, Corollary~\ref{b-00247} restricts the connected $n$-loop graphs of $Q_n$ in~\eqref{eq-2-3} to rooted $n$-loop fans (Figure~\ref{fig-n4-supercharge-fans}). Each cubic vertex contributes $iC_{ABC}$ (summing the $3!$ leg assignments), the $(n+1)!$ vertex relabelings cancel the prefactor $1/(n+1)!$ in~\eqref{eq-2-3}, and reversing the interaction path $1\leftrightarrow n+1$ divides by the fan automorphism factor $2$.
+
+The $n+1$ spokes attach to $\mathcal O(x)$ through the displaced functional derivatives in~\eqref{eq-2-8}, while the $n$ path edges contract the internal colour indices $R_1,\ldots,R_n$ in the order $C_{A_1DR_1}(\prod_{j=2}^n C_{A_jR_{j-1}R_j})C_{A_{n+1}R_nE}$. Only the two endpoint vertices $1$ and $n+1$ carry uncontracted output superfields $C^D$ and $C^E$, so $\lambda_2=\cdots=\lambda_n=0$. Substituting the operator rule~\eqref{eq-D-lambda} into the endpoint fan kernel~\eqref{eq-1-41}--\eqref{eq-fan-output-translation}, with $\partial_{1,+\dot a}$ and $\partial_{n+1,+\dot a}$ acting on $C^D(x,\theta)$ and $C^E(x,\theta)$ respectively and $\partial/\partial x^{+\dot a}=-\tfrac12\partial_{+\dot a}$, gives
+\begin{equation*}
+\begin{aligned}
+(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n
+&\longmapsto 4^{-n}
+\partial_{1,+\dot a_1}\cdots\partial_{1,+\dot a_n}
+\partial_{n+1,+}{}^{\dot a_1}\cdots\partial_{n+1,+}{}^{\dot a_n},\\
+e^{\lambda_{1,+\dot a}x_1^{+\dot a}(r,z)+
+\lambda_{n+1,+\dot a}x_{n+1}^{+\dot a}(r,z)}
+C^D(x,\theta)C^E(x,\theta)
+&\longmapsto
+C^D(x+x_1(r,z),\theta)C^E(x+x_{n+1}(r,z),\theta).
+\end{aligned}
+\end{equation*}
+Collecting the numerical prefactors,
+\begin{equation*}
+\underbrace{\frac12}_{\text{path reversal}}\quad
+\underbrace{i^{n+1}}_{\text{cubic vertices}}\quad
+\underbrace{(-8\pi^2)^{-n}}_{\text{scalar-kernel normalization}}\quad
+\underbrace{4^{-n}}_{\text{output derivatives}}
+=\frac{(-1)^ni^{n+1}}{2(32\pi^2)^n},
+\end{equation*}
+and inserting the reduced fan density~\eqref{eq-1-41} yields~\eqref{eq-2-8}.\hfill\qedsymbol
+\end{proofbox}
+
+In explicit gauge groups such as $SU(N)$, $SO(N)$, and $Sp(N)$, the adjoint colour chain in~\eqref{eq-2-8} simplifies further via trace and completeness identities~\cite{Repo}.
+
+When $\mathcal O(x)$ is built purely from undifferentiated letters ($\partial_{+\dot a}=0$ on all inputs), only the $z=0$ term of~\eqref{eq-2-8} contributes; substituting the zero-displacement fan integral~\eqref{eq-1-42} reduces~\eqref{eq-2-8} to the purely algebraic differential operator
+\begin{equation}\label{eq-Qnzero}
+\begin{aligned}
+Q_n\big|_{\text{no input derivatives}}
+={}&\frac{(-1)^ni^{n+1}}{2(32\pi^2)^n(n!)^3(n+1)}
+\int d^3\theta\,
+C_{A_1DR_1}\left(\prod_{j=2}^nC_{A_jR_{j-1}R_j}\right)
+C_{A_{n+1}R_nE}\\
+&\times(\partial_{+\dot a_1}\cdots\partial_{+\dot a_n}C^D)
+(\partial_+{}^{\dot a_1}\cdots\partial_+{}^{\dot a_n}C^E)
+\prod_{j=1}^{n+1}\frac{\delta}{\delta C^{A_j}(\theta)}.
+\end{aligned}
+\end{equation}
+At $n=1$, rewriting $C_{A_1DR}=-C_{A_1RD}$ in~\eqref{eq-2-8} directly reproduces the one-loop operator $Q_1$ displayed in~\eqref{eq-2-16}, while~\eqref{eq-Qnzero} gives its zero-displacement prefactor $-1/(128\pi^2)\,C_{A_1RD}C_{A_2RE}$.
+
+\subsection{One-, two- and three-loop examples in \texorpdfstring{$\mathcal N=4$}{N=4} Yang--Mills theory}\label{examples-in-mathcal-n4-yangmills-theory}
+
+To make the general-$n$ operator~\eqref{eq-2-8} concrete, we display its two-loop specialization $Q_2$---whose explicit form has recently been sought in the holomorphic-twist literature~\cite[Section 3.2.3]{semichiral}---and its three-loop specialization $Q_3$, and evaluate representative component transformations at one, two and three loops. Setting $n=2$ in~\eqref{eq-2-8} and~\eqref{eq-fan-output-points} gives
+\begin{equation}\label{eq-2-17}
+\begin{aligned}
+Q_2={}&-\frac{i}{2(32\pi^2)^2}
+\int_0^1dr_1\int_0^1dr_2\int_0^1dr_4
+\int_0^{1-r_4}dr_3\,r_1r_2r_4\int d^3\theta\int\prod_{j=1}^{3}d^4z_j\\
+&\times C_{A_1DR}C_{A_2RS}C_{A_3SE}\,
+(\partial_{+\dot a}\partial_{+\dot b}C^D)
+\big(x+x_1(r,z),\theta\big)
+(\partial_+{}^{\dot a}\partial_+{}^{\dot b}C^E)
+\big(x+x_3(r,z),\theta\big)\\
+&\times\frac{\delta}{\delta C^{A_1}(x+z_1,\theta)}
+\frac{\delta}{\delta C^{A_2}(x+z_2,\theta)}
+\frac{\delta}{\delta C^{A_3}(x+z_3,\theta)},
+\end{aligned}
+\end{equation}
+where
+\begin{equation*}
+\begin{aligned}
+x_1^{+\dot a}(r,z)
+&=(1-r_1)z_1^{+\dot a}
++r_1(1-r_3)\big[(1-r_2)z_1^{+\dot a}+r_2z_2^{+\dot a}\big]
++r_1r_3z_3^{+\dot a},\\
+x_3^{+\dot a}(r,z)
+&=r_4\big[(1-r_2)z_1^{+\dot a}+r_2z_2^{+\dot a}\big]
++(1-r_4)z_3^{+\dot a}.
+\end{aligned}
+\end{equation*}
+Likewise, setting $n=3$ in~\eqref{eq-2-8} and~\eqref{eq-fan-output-points} gives the explicit three-loop supercharge
+\begin{equation}\label{eq-Q3-explicit}
+\begin{aligned}
+Q_3={}&-\frac{1}{2(32\pi^2)^3}
+\int_0^1dr_1\int_0^1dr_2\int_0^1dr_3\int_0^1dr_4\int_0^1dr_6
+\int_0^{1-r_6}dr_5\,r_1^2r_2r_3r_4(1-r_4)r_6^2\\
+&\times\int d^3\theta\int\prod_{j=1}^{4}d^4z_j\,
+C_{A_1DR}C_{A_2RS}C_{A_3ST}C_{A_4TE}\\
+&\times(\partial_{+\dot a}\partial_{+\dot b}\partial_{+\dot c}C^D)
+\big(x+x_1(r,z),\theta\big)
+(\partial_+{}^{\dot a}\partial_+{}^{\dot b}\partial_+{}^{\dot c}C^E)
+\big(x+x_4(r,z),\theta\big)\\
+&\times\frac{\delta}{\delta C^{A_1}(x+z_1,\theta)}
+\frac{\delta}{\delta C^{A_2}(x+z_2,\theta)}
+\frac{\delta}{\delta C^{A_3}(x+z_3,\theta)}
+\frac{\delta}{\delta C^{A_4}(x+z_4,\theta)},
+\end{aligned}
+\end{equation}
+with translated output positions
+\begin{equation*}
+\begin{aligned}
+x_1^{+\dot a}(r,z)
+={}&(1-r_1)z_1^{+\dot a}
++r_1(1-r_3)\big[(1-r_2)z_1^{+\dot a}+r_2z_2^{+\dot a}\big]\\
+&+r_1r_3(1-r_5)\Bigl\{(1-r_4)\big[(1-r_2)z_1^{+\dot a}+r_2z_2^{+\dot a}\big]+r_4z_3^{+\dot a}\Bigr\}
++r_1r_3r_5z_4^{+\dot a},\\
+x_4^{+\dot a}(r,z)
+={}&r_6\Bigl\{(1-r_4)\big[(1-r_2)z_1^{+\dot a}+r_2z_2^{+\dot a}\big]+r_4z_3^{+\dot a}\Bigr\}
++(1-r_6)z_4^{+\dot a}.
+\end{aligned}
+\end{equation*}
+
+On operators built from undifferentiated component letters, substituting the superfield expansion~\eqref{eq-A-13} and component functional derivative~\eqref{eq-A-16} into~\eqref{eq-Qnzero} immediately yields explicit loop anomalies. At one loop ($n=1$), $(\partial_{+\dot a}C^D)(\partial_+{}^{\dot a}C^E)$ is symmetric in $D\leftrightarrow E$:
+\begin{itemize}
+\item Acting on $\delta^{AA'}(\gamma^1)_{A'}(\beta_1)^B$, the $\gamma^1$- and $\beta_1$-derivatives in~\eqref{eq-A-16} supply $(-\theta_2\theta_3)(-\theta_1)=+\theta_1\theta_2\theta_3$ for both assignments $(A_1,A_2)=(A,B)$ and $(B,A)$, saturating $\int d^3\theta$ and selecting the $\theta=0$ component $C^D|_{\theta=0}=\chg{-i\,}c^D$ on both output legs:
+\begin{equation}\label{eq-2-26}
+Q_1\big(\delta^{AA'}(\gamma^1)_{A'}(\beta_1)^B\big)=\frac{\chg{1}}{64\pi^2}C_{ARD}C_{BRE}(\partial_{+\dot a}c^D)(\partial_+{}^{\dot a}c^E).
+\end{equation}
+\item Acting on $(\beta_1)^A(\beta_2)^B$, both assignments $(A_1,A_2)=(A,B)$ and $(B,A)$ produce $+\theta_1\theta_2$, so $\int d^3\theta$ selects one $\theta=0$ factor $\chg{-i\,}\partial_{+\dot a}c$ and one $\theta_3$ factor $\theta_3\delta^{EF}\partial_+{}^{\dot a}(\gamma^3)_F$ from the two symmetric output legs:
+\begin{equation}\label{eq-2-27}
+Q_1\big((\beta_1)^A(\beta_2)^B\big)=\chg{-\frac{i}{64\pi^2}}(C_{ARD}C_{BRE}+C_{BRD}C_{ARE})(\partial_{+\dot a}c^D)\,\delta^{EF}\partial_+{}^{\dot a}(\gamma^3)_F.
+\end{equation}
+\end{itemize}
+Equations~\eqref{eq-2-26} and~\eqref{eq-2-27} agree, up to field normalization, with equations~(3.66) and~(3.67) of Budzik and Kulp~\cite{BK}.\footnote{On the physical Lagrangian subspace, with $\delta^{AB}(\gamma^I)_B\leftrightarrow\bar\phi_I{}^A$, $(\beta_I)^A\leftrightarrow-\frac{i}{\sqrt2}\psi_+^{IA}$, $\delta^{AB}b_B\leftrightarrow\chg{-\frac1{4g^2}}f_{++}^A$, $\partial_{+\dot a}c^A\leftrightarrow\chg{-}2\bar\lambda_{\dot a}^A$, and $\partial_{+\dot a}\partial_{+\dot b}c^A\leftrightarrow\chg{-}2\nabla_{+(\dot a}\bar\lambda_{\dot b)}^A$, equation~\eqref{eq-2-26} reads $Q_1(\bar\phi_1{}^A\psi_+^{1B})=\frac{\chg{i\sqrt2}}{16\pi^2}C^A{}_{RD}C^{BR}{}_E\,\bar\lambda_{\dot a}^D\bar\lambda^{E\dot a}$, the component form of the Konishi anomaly~\cite{Konishi}.}
+
+At two loops ($n=2$),~\eqref{eq-Qnzero} carries prefactor $-i/[48(32\pi^2)^2]$ and three Grassmann-even functional derivatives $\delta/\delta C^{A_j}(\theta)$. Acting on the three-fermion composite $(\beta_1)^{A_1}(\beta_2)^{A_2}(\beta_3)^{A_3}$---which has $\deg_\theta=6$ and can receive a two-loop ghost-descendant variation because $\deg_\theta(Q_2\mathcal O)=\deg_\theta\mathcal O-6=0$ by~\eqref{eq-graviton-differential-degree}---each permutation $\sigma\in S_3$ of the three spokes contributes $-\theta_1\theta_2\theta_3$, selecting $C^D|_{\theta=0}=\chg{-i\,}c^D$ and $C^E|_{\theta=0}=\chg{-i\,}c^E$ on the twice-differentiated endpoints:
+\begin{equation}\label{eq-2-28}
+Q_2\big((\beta_1)^{A_1}(\beta_2)^{A_2}(\beta_3)^{A_3}\big)=-\frac{\chg{i}}{48(32\pi^2)^2}\sum_{\sigma\in S_3}C_{A_{\sigma(1)}DR}C_{A_{\sigma(2)}RS}C_{A_{\sigma(3)}SE}(\partial_{+\dot a}\partial_{+\dot b}c^D)(\partial_+{}^{\dot a}\partial_+{}^{\dot b}c^E).
+\end{equation}
+In physical BPS letters,~\eqref{eq-2-28} gives the explicit two-loop anomalous supersymmetry variation
+\begin{equation*}
+Q_2\bigl(\psi_+^{1A_1}\psi_+^{2A_2}\psi_+^{3A_3}\bigr)
+=-\frac{\chg{\sqrt2}}{6(32\pi^2)^2}\sum_{\sigma\in S_3}
+C_{A_{\sigma(1)}DR}C_{A_{\sigma(2)}RS}C_{A_{\sigma(3)}SE}
+\bigl(\nabla_{+(\dot a}\bar\lambda_{\dot b)}^D\bigr)
+\bigl(\nabla_+^{(\dot a}\bar\lambda^{\dot b)E}\bigr),
+\end{equation*}
+mapping three chiral fermions directly into a pair of covariantly differentiated antichiral gauginos.
+
+At three loops ($n=3$),~\eqref{eq-Qnzero} carries prefactor $-1/[1728(32\pi^2)^3]$ and four Grassmann-even functional derivatives. Acting on $\delta^{A_1B}b_B(\beta_1)^{A_2}(\beta_2)^{A_3}(\beta_3)^{A_4}$ ($\deg_\theta=9$), the $b$-derivative supplies $\chg{+i}$ and the three $\beta_I$-derivatives supply $-\theta_1\theta_2\theta_3$ for each permutation $\sigma\in S_4$, selecting $C^D|_{\theta=0}=\chg{-i\,}c^D$ and $C^E|_{\theta=0}=\chg{-i\,}c^E$ on the thrice-differentiated endpoints:
+\begin{equation}\label{eq-Q3-component}
+\begin{aligned}
+Q_3\bigl(\delta^{A_1B}b_B(\beta_1)^{A_2}(\beta_2)^{A_3}(\beta_3)^{A_4}\bigr)
+={}&\chg{-\frac{i}{1728(32\pi^2)^3}}\sum_{\sigma\in S_4}
+C_{A_{\sigma(1)}DR}C_{A_{\sigma(2)}RS}C_{A_{\sigma(3)}ST}C_{A_{\sigma(4)}TE}\\
+&\times(\partial_{+\dot a}\partial_{+\dot b}\partial_{+\dot c}c^D)
+(\partial_+{}^{\dot a}\partial_+{}^{\dot b}\partial_+{}^{\dot c}c^E).
+\end{aligned}
+\end{equation}
+In physical BPS letters, with $\partial_{+\dot a}\partial_{+\dot b}\partial_{+\dot c}c^D\leftrightarrow\chg{-}2\nabla_{+(\dot a}\nabla_{+\dot b}\bar\lambda_{\dot c)}^D$, equation~\eqref{eq-Q3-component} reads
+\begin{equation*}
+\begin{aligned}
+Q_3\bigl(f_{++}^{A_1}\psi_+^{1A_2}\psi_+^{2A_3}\psi_+^{3A_4}\bigr)
+={}&\frac{\sqrt2\,\chg{g^2}}{54(32\pi^2)^3}\sum_{\sigma\in S_4}
+C_{A_{\sigma(1)}DR}C_{A_{\sigma(2)}RS}C_{A_{\sigma(3)}ST}C_{A_{\sigma(4)}TE}\\
+&\times\bigl(\nabla_{+(\dot a}\nabla_{+\dot b}\bar\lambda_{\dot c)}^D\bigr)
+\bigl(\nabla_+^{(\dot a}\nabla_+^{\dot b}\bar\lambda^{\dot c)E}\bigr),
+\end{aligned}
+\end{equation*}
+mapping a self-dual field strength and three chiral fermions into a pair of twice-differentiated antichiral gauginos.
+
+\subsection{\chg{An ordinary product detecting each fan order}}\label{sec-v3-detector}
+
+\chg{For $SU(N)$ with $N\ge2$, the highest differential order $n+1$ in~\eqref{eq-2-8} is attained on gauge-invariant operators built as ordinary products of protected factors. For $n\ge2$, consider the ordinary product of $n+1$ single-graviton components of $\operatorname{Tr}(dC)^2$~\cite{FanTest}:}
+\begin{equation}\label{eq-v3-test-input}
+\chg{\operatorname{Tr}(\beta_1\gamma^2)\operatorname{Tr}(\beta_2\gamma^3)
+\operatorname{Tr}(\beta_3\gamma^1)
+\left[\operatorname{Tr}(b\gamma^1+i\beta_2\beta_3)\right]^{n-2}.}
+\end{equation}
+\chg{Each factor is individually annihilated by $\mathbf Q$ by Section~\ref{sec-graviton-closure} (for instance, the last factor is $-\tfrac{i}2$ times the $\theta_2\theta_3$ coefficient of $\operatorname{Tr}((\partial_{\theta_1}C)^2)$). At the insertion point, set $b=\beta=0$ and $\gamma^I=X$ for a fixed traceless matrix $X$, choose independent odd Grassmann amplitudes $\eta_1,\eta_2$ and traceless matrices $D,E$, and evaluate on the ghost plane wave
+\begin{equation*}
+c(x)=\eta_1D\bigl(e^{-p_{+\dot a}x^{+\dot a}/2}-1\bigr)+\eta_2E\bigl(e^{-q_{+\dot a}x^{+\dot a}/2}-1\bigr),
+\end{equation*}
+where $p_{+\dot a},q_{+\dot a}$ are the eigenvalues of $\partial_{+\dot a}$ acting on the two waves. If $j$ factors supply their $\beta_2\beta_3$ term and $a$ additional scalar letters contract, a fan at loop order $k$ requires $k+1=n+1+j+a$ spokes, while its Berezin degree for a two-ghost output is $3+2j+2a$. Integrating over $d^3\theta$ therefore forces $j=a=0$ and $k=n$, with each of the $n+1$ spokes hitting a distinct trace factor.}
+
+\chg{Writing $\operatorname{Tr}(t_A t_B)=\tau\delta_{AB}$ in the fundamental representation and $\operatorname{ad}_X(D)=[X,D]$, the $\eta_1\eta_2$ coefficient of $\mathbf Q$ acting on~\eqref{eq-v3-test-input} is}
+\begin{equation}\label{eq-v3-test-coefficient}
+\chg{-\frac{\hbar^n(-i\tau)^n}{(32\pi^2)^n(n!)^2}
+(p_{+\dot a}q_+{}^{\dot a})^n\operatorname{Tr}\!\bigl((\operatorname{ad}_X)^{n+1}(D)\,E\bigr).}
+\end{equation}
+\chg{Indeed, the zero-displacement fan contributes~\eqref{eq-Qnzero}: the three $\beta$ derivatives, the $n-2$ derivatives in $b$, and the two endpoint ghost components contribute $-i^{n-2}(-i)^2$, with $(n+1)!$ assignments of the differentiated letters to the spokes. Closing the colour chain gives $\tau^n i^{-(n+1)}$ times the trace in~\eqref{eq-v3-test-coefficient}, and exchanging the two endpoints contributes $(-1)^{n+1}(-1)^n(-1)=+1$ from the trace, the spinor contraction, and the odd amplitudes, cancelling the factor $\tfrac12$ from path reversal. Choosing $X=\operatorname{diag}(\tfrac12,-\tfrac12,0,\ldots,0)$ and matrix units $D=E_{12}$, $E=E_{21}$ gives $[X,D]=D$ and $\operatorname{Tr}(DE)=1$, so~\eqref{eq-v3-test-coefficient} is nonzero whenever $p_{+\dot a}q_+{}^{\dot a}\ne0$. Because every subtraction term in the $(n+1)$-fold iterated graded commutator contains at least one undifferentiated trace factor of~\eqref{eq-v3-test-input}, which vanishes at $b=\beta=0$, the $(n+1)$-fold commutator with multiplication by the factors of~\eqref{eq-v3-test-input} is nonzero, confirming that $Q_n$ has differential order exactly $n+1$ on gauge-invariant operators. At $n=1$, the pair $\operatorname{Tr}((\gamma^1)^2)\operatorname{Tr}(\beta_1\gamma^2)$ similarly yields coefficient $\hbar/(32\pi^2)$ at unit spinor contraction and $\tau=\tfrac12$~\cite{FanTest}; replacing the ordinary products in~\eqref{eq-v3-test-input} by the marked product $\star$ of Section~\ref{sec-product} restores $\mathbf Q$-closure at all orders.}
+

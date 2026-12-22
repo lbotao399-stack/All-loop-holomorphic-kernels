@@ -1,0 +1,513 @@
+\section{Fan kernels}\label{sec-fans}
+
+In Section~\ref{sec-BV}, homotopy transfer eliminated all $Q_-$-exact terms from the physical $\mathcal N=1$ action, leaving the cubic gauge ($bcc$) and matter ($c\gamma\beta$) interaction vertices together with the antichiral superpotential $\bar W(\gamma,w)$ in~\eqref{eq-B-10}. In four dimensions, every renormalizable $\mathcal N=1$ supersymmetric gauge theory (massless or massive, with constant gauge coupling) has $\deg\bar W\le3$, so every interaction vertex in \chg{$S_{\mathrm{BV}}$} is at most cubic. By Corollary~\ref{b-00222}, the fan graphs of Figure~\ref{fig-general-fan} therefore determine \emph{every} perturbative loop correction $Q_n$ ($n\ge1$) to the supersymmetry transformation in renormalizable theories, as well as all one- and two-loop quantum-product graphs (Section~\ref{sec-product-loops}).
+
+We state the complete all-loop fan theorem first and then build its circuit proof step by step: Section~\ref{the-one-loop-triangle-diagram} solves the base one-loop triangle; Section~\ref{sec-B-local-reduction} formulates local series, parallel, and series--parallel moves as variable changes on Schwinger space; Sections~\ref{sec-fan-step} and~\ref{sec-fan-positive} iterate $n-1$ series--parallel eliminations to prove~\eqref{eq-1-40}--\eqref{eq-1-39}; and Section~\ref{endpoint-sources-and-taylor-expansion} specializes to endpoint sources to prove~\eqref{eq-1-41}--\eqref{eq-1-42} and the all-order Taylor expansion~\eqref{eq-fan-full-taylor}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.91\linewidth]{figures/figures-circuits-fan_general.pdf}
+\caption{The $n$-loop fan circuit: a path of $n+1$ cubic interactions joined to the insertion $n+2$. The resistors carry Schwinger resistances $t_{vw}$, and external arrows inject currents $\lambda_v$. Short stubs and central ellipses indicate omitted intermediate vertices.}
+\label{fig-general-fan}
+\end{figure}
+
+\rthm{Theorem}{thm-fan-kernel}{Fan kernel at every loop order} \emph{Let $\Gamma$ be the $n$-loop fan of Figure~\ref{fig-general-fan} ($n\ge1$): a directed path $1\to2\to\cdots\to n+1$ of interaction vertices, each joined to the insertion $n+2$ by a spoke $(i,n+2)$ oriented towards $n+2$. Let the path vertices carry arbitrary external sources $\lambda_1,\ldots,\lambda_{n+1}$ (with $\lambda_{n+2}=-\sum_{v<n+2}\lambda_v$) and the edges carry arbitrary displacements $z_e$. On the $(2n-2)$-cube times two-simplex}
+\begin{equation}\label{eq-1-37}
+0<r_j<1\quad(1\leq j\leq2n-2),\qquad r_{2n-1}>0,\quad r_{2n}>0,\quad r_{2n-1}+r_{2n}<1,
+\end{equation}
+\emph{the operatope kernel~\eqref{eq-operatope} equals}
+\begin{equation}\label{eq-1-40}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&\int_{\eqref{eq-1-37}}d^{2n}r\,
+\prod_{i=1}^{n-1}\underbrace{r_{2i}
+\left[\sum_{j=1}^{i}\left(\prod_{k=j}^{i-1}r_{2k-1}\right)
+\lambda_{j,+\dot a_i}\right]
+(\lambda_{i+1,+}{}^{\dot a_i}-y_{i+1,i+2,+}{}^{\dot a_i}(r))}_{\text{kernel factor from eliminating vertex }i}\\
+&\times\underbrace{\left[\sum_{j=1}^{n}
+\left(\prod_{k=j}^{n-1}r_{2k-1}\right)\lambda_{j,+\dot b}\right]
+\lambda_{n+1,+}{}^{\dot b}}_{\text{final triangle factor}}
+\,e^{-\sum_e y_{e,+\dot a}(r)z_e^{+\dot a}}.
+\end{aligned}
+\end{equation}
+\emph{Every edge current $y_e(r)$ is a polynomial in $r$: along the interaction path,}
+\begin{equation}\label{eq-1-38}
+\begin{aligned}
+y_{n,n+1,+\dot a}
+&=r_{2n-1}\sum_{j=1}^{n}
+\left(\prod_{k=j}^{n-1}r_{2k-1}\right)\lambda_{j,+\dot a}
+-r_{2n}\lambda_{n+1,+\dot a},\\
+y_{i,i+1,+\dot a}
+&=r_{2i-1}r_{2i}\sum_{j=1}^{i}
+\left(\prod_{k=j}^{i-1}r_{2k-1}\right)\lambda_{j,+\dot a}\\
+&\quad-(1-r_{2i})\lambda_{i+1,+\dot a}
++(1-r_{2i})y_{i+1,i+2,+\dot a},\qquad1\le i<n,
+\end{aligned}
+\end{equation}
+\emph{and on the spokes, by current conservation,}
+\begin{equation}\label{eq-1-39}
+\begin{aligned}
+y_{1,n+2,+\dot a}&=\lambda_{1,+\dot a}-y_{12,+\dot a},\\
+y_{i,n+2,+\dot a}&=\lambda_{i,+\dot a}+y_{i-1,i,+\dot a}-y_{i,i+1,+\dot a},
+\qquad2\le i\le n,\\
+y_{n+1,n+2,+\dot a}&=\lambda_{n+1,+\dot a}+y_{n,n+1,+\dot a}.
+\end{aligned}
+\end{equation}
+\emph{For the source and displacement pattern of $Q_n$ in a renormalizable theory ($\lambda_2=\cdots=\lambda_n=0$, $z_{i,i+1}=0$, and $z_{i,n+2}=-z_i$), the measure factorizes into a single monomial:}
+\begin{equation}\label{eq-1-41}
+\begin{aligned}
+&\mathcal I_\Gamma(\lambda;z)
+\big|_{\lambda_2=\cdots=\lambda_n=0,
+\ z_{i,i+1}=0,\ z_{i,n+2}=-z_i}\\
+&=(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n
+\int_{\eqref{eq-1-37}}d^{2n}r\,
+\left[\prod_{j=1}^{n-1}r_{2j-1}^{n-j}r_{2j}(1-r_{2j})^{j-1}\right]
+r_{2n}^{n-1}
+e^{\sum_j y_{j,n+2,+\dot a}z_j^{+\dot a}}.
+\end{aligned}
+\end{equation}
+\emph{At zero displacement ($z=0$), this integral evaluates in closed form to}\footnote{For $n=1,2,3$, \eqref{eq-1-42} agrees with the operatope values \cite[Equations (4.20), (4.44), (4.67)]{operatope} (publicly implemented in \cite{LamanLoopstrap}) and with the fan weights of Gui, Wang, and Williams \cite[Sections 4.4--4.6]{GWW}; at $n=1$ it reproduces \cite[Equation (2.48)]{BK}.}
+\begin{equation}\label{eq-1-42}
+\left.\mathcal I_\Gamma(\lambda;0)\right|_{\lambda_{2,+\dot a}=\cdots=\lambda_{n,+\dot a}=0}
+=\frac{(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n}{(n!)^3(n+1)},
+\end{equation}
+\emph{and for arbitrary edge displacements at $\lambda_2=\cdots=\lambda_n=0$, every Taylor coefficient is given explicitly by the finite factorial sum~\eqref{eq-fan-full-taylor}.}
+
+Each coordinate $r_j$ in~\eqref{eq-1-37} has a direct electrical meaning: for $1\le i\le n-1$, $r_{2i-1}\in(0,1)$ is the fraction of the accumulated source at vertex $i$ passed forward to $i+1$ during series elimination, while $r_{2i}\in(0,1)$ is the fraction of the merged spoke current carried by the original spoke $(i+1,n+2)$ after parallel merging; the final pair $(r_{2n-1},r_{2n})\in\Delta^2$ parameterizes the remaining one-loop triangle as in~\eqref{eq-1-25}. Because all currents $y_e(r)$ are polynomial in $r$---eliminating the spanning-tree denominators of the global Kirchhoff solution (Appendix~\ref{sec-B-spanning})---every Taylor coefficient in $z$ reduces to an elementary Beta and simplex integral on~\eqref{eq-1-37}. Although $\lambda_2=\cdots=\lambda_n=0$ in $Q_n$ for renormalizable theories (where interior cubic vertices have all three legs contracted), keeping $\lambda_1,\ldots,\lambda_{n+1}$ general in~\eqref{eq-1-40} simultaneously covers both two-loop quantum products (Section~\ref{sec-product-loops}) and higher-degree superpotential vertices (where at most one interior vertex carries a nonzero source by Propositions~\ref{b-00225} and~\ref{b-00240}).
+
+\subsection{The one-loop triangle diagram}\label{the-one-loop-triangle-diagram}
+
+We begin with the base $n=1$ triangle on vertices $\{1,2,3\}$ with the insertion at $3$ (Figure~\ref{fig-low-fans}).
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.92\linewidth]{figures/figures-circuits-fans_low.pdf}
+\caption{The one- and two-loop fan circuits. Dots are interaction vertices and the square is the local insertion. Each edge carries a resistor $t_{vw}$; $\lambda_v$ is the current injected at vertex $v$.}
+\label{fig-low-fans}
+\end{figure}
+
+Normalizing the projective resistances by $t_{12}+t_{13}+t_{23}=1$, current conservation at vertices $1,2$ and Kirchhoff's loop law $t_{12}y_{12}+t_{23}y_{23}-t_{13}y_{13}=0$ determine all three edge currents:\footnote{When $\lambda_2=0$, $\lambda_1$ enters at $1$ and exits at $3$ across two parallel branches of resistances $t_{13}$ and $t_{12}+t_{23}$, so branch $1\to2\to3$ carries fraction $t_{13}/(t_{12}+t_{13}+t_{23})=t_{13}$; superposing the symmetric $\lambda_2$ flow gives $y_{12}$.}
+\begin{equation}\label{eq-triangle-current}
+\begin{aligned}
+y_{12,+\dot a}&=t_{13}\lambda_{1,+\dot a}-t_{23}\lambda_{2,+\dot a},\\
+y_{13,+\dot a}&=\lambda_{1,+\dot a}-y_{12,+\dot a},\\
+y_{23,+\dot a}&=\lambda_{2,+\dot a}+y_{12,+\dot a}.
+\end{aligned}
+\end{equation}
+Passing to simplex coordinates $(t_{12},t_{13},t_{23})=(1-r_1-r_2,r_1,r_2)$ on $\Delta^2=\{r_1,r_2>0,\,r_1+r_2<1\}$, taking $T=\{13,23\}$ as the spanning tree in~\eqref{eq-operatope} gives the chord Jacobian
+\begin{equation}\label{b-00267}
+-dy_{12,+\dot+}\wedge dy_{12,+\dot-}
+=(\lambda_{1,+\dot a}\lambda_{2,+}{}^{\dot a})\,dr_1\wedge dr_2,
+\end{equation}
+and hence the one-loop triangle kernel
+\begin{equation}\label{eq-1-25}
+\mathcal I_\triangle(\lambda;z)
+=(\lambda_{1,+\dot a}\lambda_{2,+}{}^{\dot a})
+\int_0^1dr_1\int_0^{1-r_1}dr_2\,
+e^{-\sum_e y_{e,+\dot b}z_e^{+\dot b}}.
+\end{equation}
+Substituting $y_{13}=\lambda_1-y_{12}$ and $y_{23}=\lambda_2+y_{12}$ regroups the exponent into $-\lambda_{1,+\dot b}z_{13}^{+\dot b}-\lambda_{2,+\dot b}z_{23}^{+\dot b}-(r_1\lambda_1-r_2\lambda_2)_{+\dot b}(z_{12}+z_{23}-z_{13})^{+\dot b}$. Expanding in powers of $r_1,r_2$ and integrating term by term via $\int_{\Delta^2}r_1^ir_2^j\,dr_1\,dr_2=\frac{i!\,j!}{(i+j+2)!}$ cancels $i!\,j!$ and yields the complete displacement expansion~\cite[Eq.~(2.47)]{BK}:
+\begin{equation}\label{eq-1-46}
+\begin{aligned}
+\mathcal I_\triangle(\lambda;z)
+={}&(\lambda_{1,+\dot a}\lambda_{2,+}{}^{\dot a})\,
+ e^{-\lambda_{1,+\dot a}z_{13}^{+\dot a}-\lambda_{2,+\dot a}z_{23}^{+\dot a}}\\
+&\times\sum_{i,j\ge0}
+\frac{[-\lambda_{1,+\dot b}(z_{12}+z_{23}-z_{13})^{+\dot b}]^i
+[\lambda_{2,+\dot c}(z_{12}+z_{23}-z_{13})^{+\dot c}]^j}{(i+j+2)!}.
+\end{aligned}
+\end{equation}
+
+\subsection{Local reductions as kernel operators}\label{sec-B-local-reduction}\label{sec-network}
+
+We now express local circuit reductions as integral-differential operators acting on the kernel $\mathcal I_{\Gamma^{\mathrm{red}}}$ of a smaller graph $\Gamma^{\mathrm{red}}$ (indicated by superscript $\mathrm{red}$). Because Ohm's and Kirchhoff's laws are local, each move changes variables only on the edges incident to the reduced subcircuit without ever invoking the global spanning-tree denominator (Appendix~\ref{sec-B-spanning}).
+
+\subsubsection{Series elimination}\label{local-B-series-heading}
+
+Suppose a vertex $v$ has degree two in $\Gamma$, incident only to $vu$ and $vw$. We eliminate $v$ while transferring its injected source $\lambda_v$ to its neighbours $u$ and $w$ (Figure~\ref{fig-series-resistors}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/b3-series-resistors-20261107.pdf}
+\caption{Series elimination: the source $\lambda_v$ at a degree-two vertex $v$ is transferred to $u,w$ by~\eqref{eq-1-64}, leaving the loop number unchanged.}
+\label{fig-series-resistors}
+\end{figure}
+
+Current conservation at $v$ and the total potential drop from $u$ to $w$ give
+\begin{equation}\label{eq-B-series-derivation}
+\begin{aligned}
+y_{vu,+\dot a}+y_{vw,+\dot a}&=\lambda_{v,+\dot a},\\
+\frac{(x_u-x_w)^-_{\dot a}}2
+&=-t_{vu}y_{vu,+\dot a}+t_{vw}y_{vw,+\dot a}
+=t_{vw}\lambda_{v,+\dot a}-(t_{vu}+t_{vw})y_{vu,+\dot a}.
+\end{aligned}
+\end{equation}
+Setting $r_j=t_{vw}/(t_{vu}+t_{vw})\in(0,1)$ replaces $(vu,vw)$ by a single directed series edge $u\to w$ with resistance, transferred sources, and reconstructed currents
+\begin{equation}\label{eq-1-64}
+\begin{gathered}
+r_j=\frac{t_{vw}}{t_{vu}+t_{vw}},\qquad
+t_{uw}^{\mathrm{red}}=t_{vu}+t_{vw},\\
+\lambda_{u,+\dot a}^{\mathrm{red}}
+=\lambda_{u,+\dot a}+r_j\lambda_{v,+\dot a},\qquad
+\lambda_{w,+\dot a}^{\mathrm{red}}
+=\lambda_{w,+\dot a}+(1-r_j)\lambda_{v,+\dot a},\\
+y_{vu,+\dot a}=r_j\lambda_{v,+\dot a}-y_{uw,+\dot a}^{\mathrm{red}},\qquad
+y_{vw,+\dot a}=(1-r_j)\lambda_{v,+\dot a}+y_{uw,+\dot a}^{\mathrm{red}}.
+\end{gathered}
+\end{equation}
+
+\subsubsection{Parallel merge}\label{local-B-parallel-heading}
+
+When series elimination (or star--triangle reduction in Section~\ref{sec-forests}) produces $q>1$ parallel edges between $u$ and $w$, orient all $q$ branches $u\to w$ ($j=1,\ldots,q$). Sharing the same potential drop, their conductances add:
+\begin{equation}\label{eq-B-parallel-derivation}
+t_{uw}^{(j)}y_{uw,+\dot a}^{(j)}
+=\frac{(x_u-x_w)^-_{\dot a}}2,\qquad
+y_{uw,+\dot a}^{\mathrm{red}}
+=\sum_{j=1}^q y_{uw,+\dot a}^{(j)}
+=\left(\sum_{j=1}^q\frac1{t_{uw}^{(j)}}\right)
+\frac{(x_u-x_w)^-_{\dot a}}2,
+\end{equation}
+giving the merged resistance and current-division fractions
+\begin{equation}\label{eq-1-63}
+\begin{gathered}
+\frac1{t_{uw}^{\mathrm{red}}}=\sum_{j=1}^q\frac1{t_{uw}^{(j)}},\qquad
+r_j=\frac{t_{uw}^{\mathrm{red}}}{t_{uw}^{(j)}},\qquad\sum_{j=1}^q r_j=1,\qquad
+y_{uw,+\dot a}^{(j)}=r_jy_{uw,+\dot a}^{\mathrm{red}}.
+\end{gathered}
+\end{equation}
+
+\subsubsection{The series--parallel move}\label{sec-B-kernel-recursion}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/b3-series-parallel-resistors-20261107.pdf}
+\caption{Series--parallel reduction: eliminating a degree-two vertex $v$ merges the series branch (orange) with the existing edge $uw$ (blue), reducing the loop number by one.}
+\label{fig-series-parallel-resistors}
+\end{figure}
+
+\rthm{Theorem}{b-01142}{Series--parallel reduction} \emph{Let $\Gamma$ be a Laman graph containing a degree-two vertex $v$ with oriented incident edges $vu,vw$ and base edge $uw$ (Figure~\ref{fig-series-parallel-resistors}), ordered with $(vu,vw)$ first and all remaining edges (including the merged edge $uw$) retaining their relative order in $\Gamma^{\mathrm{red}}$. Setting}
+\begin{equation*}
+\begin{gathered}
+r_1=\frac{t_{vw}}{t_{vu}+t_{vw}}\in(0,1),\qquad
+r_2=\frac{t_{vu}+t_{vw}}{t_{vu}+t_{vw}+t_{uw}}\in(0,1),\\
+\lambda_u^{\mathrm{red}}=\lambda_u+r_1\lambda_v,\qquad
+\lambda_w^{\mathrm{red}}=\lambda_w+(1-r_1)\lambda_v,\\
+z_{uw}^{\mathrm{red}}=r_2z_{uw}+(1-r_2)(z_{vw}-z_{vu}),\qquad
+z_e^{\mathrm{red}}=z_e\quad(e\ne uw),
+\end{gathered}
+\end{equation*}
+\emph{the reduced graph $\Gamma^{\mathrm{red}}$ is again Laman, and the operatope kernel~\eqref{eq-operatope} satisfies}
+\begin{equation}\label{eq-kernel-series-parallel}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&\int_0^1dr_1\int_0^1dr_2\,
+e^{-\lambda_{v,+\dot a}(r_1z_{vu}+(1-r_1)z_{vw})^{+\dot a}}
+\underbrace{r_2\lambda_{v,+\dot a}\left(-\epsilon^{\dot a\dot b}
+\frac{\partial}{\partial z_{uw}^{\mathrm{red},+\dot b}}\right)}_{\text{local current Jacobian}}
+\mathcal I_{\Gamma^{\mathrm{red}}}
+(\lambda^{\mathrm{red}};z^{\mathrm{red}})\\[4pt]
+={}&\int_0^1dr_1\int_0^1dr_2
+\int_{\substack{y^{\mathrm{red}}\in\Delta_{\Gamma^{\mathrm{red}}}\\
+\sum_{e:e(0)=v'}y_e^{\mathrm{red}}-\sum_{e:e(1)=v'}y_e^{\mathrm{red}}=\lambda_{v'}^{\mathrm{red}}}}
+r_2\lambda_{v,+\dot a}y_{uw,+}^{\mathrm{red}}{}^{\dot a}\\
+&\qquad\times e^{-\sum_{e\in I}y_{e,+\dot b}z_e^{+\dot b}}
+\bigwedge_{e\in I^{\mathrm{red}}\setminus T^{\mathrm{red}}}(-d^2y_e^{\mathrm{red}}),
+\end{aligned}
+\end{equation}
+\emph{where $T^{\mathrm{red}}$ is any spanning tree of $\Gamma^{\mathrm{red}}$ containing $uw$, the wedge product is taken at fixed $(r_1,r_2)$, and the original edge currents in the exponent are reconstructed polynomially by~\eqref{b-01151}.}
+
+\begin{proofbox}
+\textbf{Proof.} Combining the series elimination~\eqref{eq-1-64} ($r_j=r_1$) with the two-branch parallel merge~\eqref{eq-1-63} (where the series branch $u\to v\to w$ and original edge $uw$ carry fractions $1-r_2$ and $r_2$ of $y_{uw}^{\mathrm{red}}$) gives
+\begin{equation}\label{b-01151}
+y_{uw}=r_2y_{uw}^{\mathrm{red}},\qquad
+y_{vu}=r_1\lambda_v-(1-r_2)y_{uw}^{\mathrm{red}},\qquad
+y_{vw}=\lambda_v-y_{vu},
+\end{equation}
+so the displacement pairing splits into
+\begin{equation*}
+\sum_{e\in I}y_{e,+\dot a}z_e^{+\dot a}
+=\lambda_{v,+\dot a}(r_1z_{vu}+(1-r_1)z_{vw})^{+\dot a}
++\sum_{e\in I^{\mathrm{red}}}
+y_{e,+\dot a}^{\mathrm{red}}z_e^{\mathrm{red},+\dot a}.
+\end{equation*}
+Lift the spanning tree $T^{\mathrm{red}}\ni uw$ of $\Gamma^{\mathrm{red}}$ to $T=T^{\mathrm{red}}\cup\{vw\}$ of $\Gamma$, so $vu\notin T$ is the eliminated chord. At fixed external sources $\lambda$, Kirchhoff conservation makes $d(y_{uw,+\dot a}^{\mathrm{red}}-r_1\lambda_{v,+\dot a})$ a linear combination of the retained chord differentials $\{dy_e^{\mathrm{red}}:e\in I^{\mathrm{red}}\setminus T^{\mathrm{red}}\}$; writing $\equiv$ for equality modulo those differentials,
+\begin{equation*}
+\begin{aligned}
+dy_{vu,+\dot a}
+&=r_2\lambda_{v,+\dot a}dr_1+y_{uw,+\dot a}^{\mathrm{red}}dr_2
+-(1-r_2)d\!\left(y_{uw,+\dot a}^{\mathrm{red}}-r_1\lambda_{v,+\dot a}\right)\\
+&\equiv r_2\lambda_{v,+\dot a}dr_1+y_{uw,+\dot a}^{\mathrm{red}}dr_2,\\
+-dy_{vu,+\dot+}\wedge dy_{vu,+\dot-}
+&\equiv -r_2\left(\lambda_{v,+\dot a}y_{uw,+}^{\mathrm{red}}{}^{\dot a}\right)
+ dr_1\wedge dr_2.
+\end{aligned}
+\end{equation*}
+Since the inverse resistance map $t_{vu}=(1-r_1)t_{uw}^{\mathrm{red}}/(1-r_2)$, $t_{vw}=r_1t_{uw}^{\mathrm{red}}/(1-r_2)$, $t_{uw}=t_{uw}^{\mathrm{red}}/r_2$ reverses orientation,\footnote{Explicitly, $d(t_{vu}/t_{uw})\wedge d(t_{vw}/t_{uw})=-\frac{r_2}{(1-r_2)^3}\,dr_1\wedge dr_2$, cancelling the minus sign in $-dy_{vu,+\dot+}\wedge dy_{vu,+\dot-}$ on $(0,1)^2$.} the oriented integral over $0<r_1,r_2<1$ acquires $+r_2(\lambda_{v,+\dot a}y_{uw,+}^{\mathrm{red}}{}^{\dot a})\,dr_1\wedge dr_2$. Finally,
+\begin{equation*}
+\lambda_{v,+\dot a}\left(-\epsilon^{\dot a\dot b}
+\frac{\partial}{\partial z_{uw}^{\mathrm{red},+\dot b}}\right)
+e^{-\sum_{e\in I^{\mathrm{red}}}y_{e,+\dot c}^{\mathrm{red}}z_e^{\mathrm{red},+\dot c}}
+=(\lambda_{v,+\dot a}y_{uw,+}^{\mathrm{red}}{}^{\dot a})
+e^{-\sum_{e\in I^{\mathrm{red}}}y_{e,+\dot c}^{\mathrm{red}}z_e^{\mathrm{red},+\dot c}},
+\end{equation*}
+proving both lines of~\eqref{eq-kernel-series-parallel}.~\hfill\qedsymbol
+\end{proofbox}
+
+\subsection{One elimination step}\label{sec-fan-step}
+
+\rthm{Proposition}{prop-fan-step}{One fan-elimination step}
+\emph{After path vertices $1,\ldots,i-1$ ($1\le i<n$) of the $n$-loop fan have been eliminated, vertex $i$ has degree two with accumulated source $\lambda_i^{\mathrm{red}}$ and spoke resistance $t_{i,n+2}^{\mathrm{red}}$ (equal to $\lambda_1$ and $t_{1,n+2}$ at $i=1$). Setting}
+\begin{equation}\label{eq-fan-local-ratios}
+\begin{aligned}
+r_{2i-1}&=\frac{t_{i,n+2}^{\mathrm{red}}}{t_{i,i+1}+t_{i,n+2}^{\mathrm{red}}},
+&r_{2i}&=\frac{t_{i,i+1}+t_{i,n+2}^{\mathrm{red}}}
+{t_{i,i+1}+t_{i,n+2}^{\mathrm{red}}+t_{i+1,n+2}},\\
+t_{i+1,n+2}^{\mathrm{red}}
+&=\left[\frac1{t_{i,i+1}+t_{i,n+2}^{\mathrm{red}}}
++\frac1{t_{i+1,n+2}}\right]^{-1},
+\end{aligned}
+\end{equation}
+\emph{eliminating vertex $i$ via Theorem~\ref{b-01142} transfers its source to $i+1$ and $n+2$,}
+\begin{equation}\label{eq-fan-source-transfer}
+\begin{aligned}
+\lambda_{i+1,+\dot a}^{\mathrm{red}}
+&=\lambda_{i+1,+\dot a}+r_{2i-1}\lambda_{i,+\dot a}^{\mathrm{red}},\\
+\left.\lambda_{n+2,+\dot a}^{\mathrm{red}}\right|_{\text{after }i}
+&=\lambda_{n+2,+\dot a}
++\sum_{\substack{1\le j\le i\\\mathrm{eliminated\ vertices}}}
+(1-r_{2j-1})\lambda_{j,+\dot a}^{\mathrm{red}},
+\end{aligned}
+\end{equation}
+\emph{reconstructs the stage-$i$ currents backward from $y_{i+1,i+2}$ by}
+\begin{equation}\label{eq-fan-step-currents}
+\begin{aligned}
+y_{i+1,n+2,+\dot a}^{\mathrm{red}}
+&=\lambda_{i+1,+\dot a}^{\mathrm{red}}-y_{i+1,i+2,+\dot a},\\
+y_{i,i+1,+\dot a}
+&=r_{2i-1}\lambda_{i,+\dot a}^{\mathrm{red}}
+-(1-r_{2i})y_{i+1,n+2,+\dot a}^{\mathrm{red}},\\
+y_{i,n+2,+\dot a}^{\mathrm{red}}
+&=\lambda_{i,+\dot a}^{\mathrm{red}}-y_{i,i+1,+\dot a},\qquad
+y_{i+1,n+2,+\dot a}=r_{2i}y_{i+1,n+2,+\dot a}^{\mathrm{red}},
+\end{aligned}
+\end{equation}
+\emph{and multiplies the current integrand by the local Jacobian factor}
+\begin{equation}\label{b-00282}
+r_{2i}\lambda_{i,+\dot a}^{\mathrm{red}}y_{i+1,n+2,+}^{\mathrm{red}}{}^{\dot a}
+=r_{2i}\lambda_{i,+\dot a}^{\mathrm{red}}
+\bigl(\lambda_{i+1,+}{}^{\dot a}-y_{i+1,i+2,+}{}^{\dot a}\bigr).
+\end{equation}
+
+\begin{proofbox}
+\textbf{Proof.} Apply Theorem~\ref{b-01142} to $(v,u,w)=(i,i+1,n+2)$ with $(r_1,r_2)=(r_{2i-1},r_{2i})$, noting that the edge $i\to i+1$ is already oriented from $v$ to $u$ (replacing $t_{vu},t_{vw},t_{uw}$ by $t_{i,i+1},t_{i,n+2}^{\mathrm{red}},t_{i+1,n+2}$). Conservation at vertex $i+1$ in the reduced fan (where $i$ has been removed, so only $i+1\to i+2$ and the merged spoke $(i+1,n+2)$ meet $i+1$) gives the first line of~\eqref{eq-fan-step-currents}, while~\eqref{b-01151} gives the remaining lines. Substituting $y_{i+1,n+2}^{\mathrm{red}}=\lambda_{i+1}+r_{2i-1}\lambda_i^{\mathrm{red}}-y_{i+1,i+2}$ into $r_{2i}\lambda_{i,+\dot a}^{\mathrm{red}}y_{i+1,n+2,+}^{\mathrm{red}}{}^{\dot a}$ and using $\lambda_{i,+\dot a}^{\mathrm{red}}\lambda_{i,+}^{\mathrm{red}}{}^{\dot a}=0$ yields~\eqref{b-00282}.~\hfill\qedsymbol
+\end{proofbox}
+
+\subsection{Polynomial reconstruction of the fan}\label{sec-fan-positive}\label{sec-B-fan-reduction}
+
+Iterating Proposition~\ref{prop-fan-step} for $i=1,\ldots,n-1$ reduces the $n$-loop fan to the final one-loop triangle on $\{n,n+1,n+2\}$, whose currents reconstruct the entire fan polynomially in reverse order (Figure~\ref{local-B4-fan-chain}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (img) at (0,0) {\includegraphics[width=0.96\linewidth]{figures/b4-general-fan-chain-20261108.pdf}};
+\begin{scope}[x={(img.south east)},y={(img.north west)}]
+\node[fill=white,inner sep=1pt,minimum width=0.066\linewidth,minimum height=2.4ex,font=\footnotesize,text=black] at (0.5004,0.7889) {\eqref{eq-kernel-series-parallel}};
+\node[fill=white,inner sep=1pt,minimum width=0.072\linewidth,minimum height=2.4ex,font=\footnotesize,text=black] at (0.4733,0.5397) {\eqref{eq-kernel-series-parallel},};
+\node[fill=white,inner sep=1pt,minimum width=0.066\linewidth,minimum height=2.4ex,font=\footnotesize,text=black] at (0.5004,0.1824) {\eqref{eq-kernel-series-parallel}};
+\end{scope}
+\end{tikzpicture}
+\caption{Successive series--parallel moves remove vertices $1,2,\ldots,n-1$. Sources pass towards the final triangle; its currents reconstruct the fan backwards by \eqref{eq-B-fan-general-fractions}.}
+\label{local-B4-fan-chain}
+\end{figure}
+
+\begin{proofbox}
+\textbf{Proof of Theorem~\ref{thm-fan-kernel} (equations~\eqref{eq-1-40}--\eqref{eq-1-39}).} Solving the forward source recurrence~\eqref{eq-fan-source-transfer} (with empty products equal to $1$) gives
+\begin{equation}\label{eq-B-fan-first-cycle}
+\lambda_{i,+\dot a}^{\mathrm{red}}
+=\sum_{\substack{1\le j\le i\\\mathrm{vertices}}}
+\left(\prod_{k=j}^{i-1}r_{2k-1}\right)\lambda_{j,+\dot a},
+\qquad 1\le i\le n.
+\end{equation}
+On the final triangle $\{n,n+1,n+2\}$ in simplex coordinates $(r_{2n-1},r_{2n})\in\Delta^2$, equation~\eqref{eq-triangle-current} determines $y_{n,n+1}$ and initiates the backward recurrence from~\eqref{eq-fan-step-currents}:
+\begin{equation}\label{eq-B-fan-general-fractions}
+\begin{aligned}
+y_{n,n+1,+\dot a}
+&=r_{2n-1}\lambda_{n,+\dot a}^{\mathrm{red}}
+-r_{2n}\lambda_{n+1,+\dot a},\\
+y_{i,i+1,+\dot a}
+&=r_{2i-1}r_{2i}\lambda_{i,+\dot a}^{\mathrm{red}}
+-(1-r_{2i})\lambda_{i+1,+\dot a}
++(1-r_{2i})y_{i+1,i+2,+\dot a},
+\qquad i=n-1,\ldots,1,
+\end{aligned}
+\end{equation}
+which establishes~\eqref{eq-1-38} (and~\eqref{eq-1-39} by vertex conservation). Multiplying the $n-1$ local Jacobians~\eqref{b-00282} leaves the reduced triangle integral
+\begin{equation}\label{eq-fan-operator-product}
+\begin{aligned}
+\mathcal I_\Gamma(\lambda;z)
+={}&\int_{(0,1)^{2n-2}}\prod_{j=1}^{2n-2}dr_j
+\int_{\substack{y^{\mathrm{red}}\in\Delta_\triangle\\
+\text{current conservation at }\lambda^{\mathrm{red}}}}
+\prod_{i=1}^{n-1}
+\left(r_{2i}\lambda_{i,+\dot a_i}^{\mathrm{red}}
+y_{i+1,n+2,+}^{\mathrm{red}}{}^{\dot a_i}\right)\\
+&\qquad\times e^{-\sum_{e\in I}y_{e,+\dot b}(r)z_e^{+\dot b}}
+\,(-d^2y_{n,n+1}),
+\end{aligned}
+\end{equation}
+where $T_\triangle=\{(n,n+2),(n+1,n+2)\}$ is the spanning tree of the final triangle and its chord two-form~\eqref{b-00267} is
+\begin{equation}\label{eq-B-fan-second-merge}
+-d^2y_{n,n+1}
+=\bigl(\lambda_{n,+\dot a}^{\mathrm{red}}\lambda_{n+1,+}{}^{\dot a}\bigr)
+dr_{2n-1}\wedge dr_{2n}.
+\end{equation}
+Combining $(0,1)^{2n-2}$ with $\Delta^2$ gives the domain~\eqref{eq-1-37}, and substituting~\eqref{b-00282} and~\eqref{eq-B-fan-first-cycle} yields~\eqref{eq-1-40} (reducing at $n=1$ to~\eqref{eq-1-25}).~\hfill\qedsymbol
+\end{proofbox}
+
+\subsection{Final Taylor expansion \chg{and chamber form}}\label{endpoint-sources-and-taylor-expansion}
+
+We now specialize Theorem~\ref{thm-fan-kernel} to $\lambda_2=\cdots=\lambda_n=0$ and prove~\eqref{eq-1-41}, \eqref{eq-1-42}, and~\eqref{eq-fan-full-taylor}. When $\lambda_2=\cdots=\lambda_n=0$, equation~\eqref{eq-B-fan-first-cycle} collapses to $\lambda_i^{\mathrm{red}}=\bigl(\prod_{k=1}^{i-1}r_{2k-1}\bigr)\lambda_1$. Because $\lambda_{1,+\dot a}\lambda_{1,+}{}^{\dot a}=0$, only the $\lambda_{n+1}$ piece of $y_{i+1,i+2}$ in~\eqref{eq-1-38}---namely $-r_{2n}\bigl(\prod_{k=i+1}^{n-1}(1-r_{2k})\bigr)\lambda_{n+1}$---survives when contracted against $\lambda_i^{\mathrm{red}}$ in~\eqref{eq-1-40}. Multiplying the $n-1$ elimination factors with the final triangle factor $(\prod_{k=1}^{n-1}r_{2k-1})(\lambda_{1,+\dot b}\lambda_{n+1,+}{}^{\dot b})$ collects powers of each $r_j$ and establishes~\eqref{eq-1-41} (where for $Q_n$ in renormalizable theories the interaction vertices carry no derivatives, so $z_{i,i+1}=0$ and $z_{i,n+2}=-z_i$).
+
+In~\eqref{eq-1-41}, the spoke-displacement exponent translates the two endpoint output fields: substituting~\eqref{eq-1-38}--\eqref{eq-1-39} gives
+\begin{equation}\label{eq-fan-output-translation}
+\sum_{j=1}^{n+1}y_{j,n+2,+\dot a}(r)z_j^{+\dot a}
+=\lambda_{1,+\dot a}x_1^{+\dot a}(r,z)
++\lambda_{n+1,+\dot a}x_{n+1}^{+\dot a}(r,z),
+\end{equation}
+with the explicit polynomial translation vectors
+\begin{equation}\label{eq-fan-output-points}
+\begin{aligned}
+x_1^{+\dot a}(r,z)
+={}&\sum_{j=1}^{n}(1-r_{2j-1})
+\left(\prod_{k=1}^{j-1}r_{2k-1}\right)\\
+&\times\left[
+\left(\prod_{k=1}^{j-1}(1-r_{2k})\right)z_1^{+\dot a}
++\sum_{i=2}^{j}r_{2i-2}
+\left(\prod_{k=i}^{j-1}(1-r_{2k})\right)z_i^{+\dot a}
+\right]\\
+&+\left(\prod_{k=1}^{n}r_{2k-1}\right)z_{n+1}^{+\dot a},\\[3pt]
+x_{n+1}^{+\dot a}(r,z)
+={}&r_{2n}\left[
+\left(\prod_{k=1}^{n-1}(1-r_{2k})\right)z_1^{+\dot a}
++\sum_{i=2}^{n}r_{2i-2}
+\left(\prod_{k=i}^{n-1}(1-r_{2k})\right)z_i^{+\dot a}
+\right]\\
+&+(1-r_{2n})z_{n+1}^{+\dot a}.
+\end{aligned}
+\end{equation}
+
+Every monomial integral over the product domain~\eqref{eq-1-37} factorizes into elementary interval and two-simplex Beta integrals:
+\begin{equation}\label{eq-1-44}
+\int_{\eqref{eq-1-37}}dr_1\cdots dr_{2n}\,\prod_{j=1}^{2n}r_j^{m_j}=\frac{m_{2n-1}!\,m_{2n}!}{(m_{2n-1}+m_{2n}+2)!}\prod_{j=1}^{2n-2}\frac1{m_j+1}.
+\end{equation}
+In particular, at zero displacement ($z=0$), integrating~\eqref{eq-1-41} via~\eqref{eq-1-44} (and $\int_0^1 r_{2j}(1-r_{2j})^{j-1}\,dr_{2j}=\frac{1}{j(j+1)}$) yields~\eqref{eq-1-42} immediately:
+\begin{equation*}
+\begin{aligned}
+\left.\mathcal I_\Gamma(\lambda;0)\right|_{\lambda_2=\cdots=\lambda_n=0}
+&=(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n
+\left(\prod_{j=1}^{n-1}\frac{1}{n-j+1}\right)
+\left(\prod_{j=1}^{n-1}\frac{1}{j(j+1)}\right)
+\frac{0!\,(n-1)!}{(n+1)!}\\
+&=(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n
+\cdot\frac{1}{n!}\cdot\frac{1}{(n-1)!\,n!}\cdot\frac{1}{n(n+1)}
+=\frac{(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n}{(n!)^3(n+1)}.
+\end{aligned}
+\end{equation*}
+
+More generally, keeping arbitrary displacements $(z_{i,i+1},z_{j,n+2})$ on all $2n+1$ edges at $\lambda_2=\cdots=\lambda_n=0$, spoke conservation~\eqref{eq-1-39} rewrites the exponent $-\sum_{e\in I}y_{e,+\dot b}z_e^{+\dot b}$ in terms of the path currents $y_{i,i+1}$ and cycle combinations $(z_{i,i+1}+z_{i+1,n+2}-z_{i,n+2})$:
+\begin{equation*}
+-\sum_{e\in I}y_{e,+\dot b}z_e^{+\dot b}
+=-\lambda_{1,+\dot b}z_{1,n+2}^{+\dot b}
+-\lambda_{n+1,+\dot b}z_{n+1,n+2}^{+\dot b}
+-\sum_{i=1}^n y_{i,i+1,+\dot b}(z_{i,i+1}+z_{i+1,n+2}-z_{i,n+2})^{+\dot b}.
+\end{equation*}
+By~\eqref{eq-1-38}, each $y_{i,i+1}$ is a sum of $n-i+1$ positive $\lambda_1$ monomials (indexed by $k=i,\ldots,n$) and one negative $\lambda_{n+1}$ monomial. Expanding the exponential with multinomial exponents $r_0,s_0\ge0$, $r_{ik}\ge0$ ($1\le i\le k\le n$), and $s_i\ge0$ ($1\le i\le n$) at total derivative degree $m$, and integrating each factored $(r_1,\ldots,r_{2n})$ Beta/simplex integrand via~\eqref{eq-1-44}, gives the explicit all-order Taylor expansion used in our computer census:
+\begin{equation}\label{eq-fan-full-taylor}
+\begin{aligned}
+&\left.\mathcal I_\Gamma(\lambda;z)
+\right|_{\lambda_2=\cdots=\lambda_n=0}\\
+&=(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n
+\sum_{m=0}^{\infty}
+\sum_{\substack{r_0,s_0,r_{ik},s_i\ge0\\
+r_0+s_0+\sum_{i=1}^ns_i+\sum_{k=1}^n\sum_{i=1}^kr_{ik}=m}}\\
+&\quad\times
+\frac{[-\lambda_{1,+\dot b}z_{1,n+2}^{+\dot b}]^{r_0}
+[-\lambda_{n+1,+\dot c}z_{n+1,n+2}^{+\dot c}]^{s_0}}
+{r_0!s_0!}\\
+&\quad\times\prod_{1\le i\le k\le n}
+\frac{\left[-\lambda_{1,+\dot d}
+(z_{i,i+1}+z_{i+1,n+2}-z_{i,n+2})^{+\dot d}\right]^{r_{ik}}}
+{r_{ik}!}\\
+&\quad\times\prod_{i=1}^n
+\frac{\left[\lambda_{n+1,+\dot e}
+(z_{i,i+1}+z_{i+1,n+2}-z_{i,n+2})^{+\dot e}\right]^{s_i}}
+{s_i!}\\
+&\quad\times
+\frac{\left(\sum_{i=1}^nr_{in}\right)!
+\left(n-1+\sum_{i=1}^ns_i\right)!}
+{\left(n+1+\sum_{i=1}^nr_{in}+\sum_{i=1}^ns_i\right)!}\\
+&\quad\times\prod_{j=1}^{n-1}
+\frac{1}{n-j+1+\sum_{k=j}^{n}\sum_{i=1}^{k}r_{ik}}\\
+&\quad\times\prod_{j=1}^{n-1}
+\frac{
+\left(1+\sum_{i=1}^{j}r_{ij}\right)!
+\left(j-1+\sum_{i=1}^{j}\left[s_i+\sum_{k=j+1}^{n}r_{ik}\right]\right)!}
+{\left(j+1+\sum_{i=1}^{j}\left[s_i+\sum_{k=j}^{n}r_{ik}\right]\right)!},
+\end{aligned}
+\end{equation}
+whose $m=0$ term ($r_0=s_0=r_{ik}=s_i=0$) reproduces~\eqref{eq-1-42}.
+
+\rthm{\chg{Proposition}}{rev-s57-prop}{\chg{Chamber form of the endpoint fan}}
+\chg{\emph{At $\lambda_2=\cdots=\lambda_n=0$, let $a_j$ and $b_j$ be the fractions of the unit currents injected at $1$ and at $n+1$ that leave through the spoke $(j,n+2)$, so that $y_{j,n+2}=a_j\lambda_1+b_j\lambda_{n+1}$ and, by~\eqref{eq-fan-output-translation}, $x_1=\sum_{j=1}^{n+1}a_jz_j$ and $x_{n+1}=\sum_{j=1}^{n+1}b_jz_j$ (Figure~\ref{rev-s57-fig}). Then $r\mapsto(a,b)$ maps the domain~\eqref{eq-1-37} bijectively onto the ratio-ordered chamber}}
+\begin{equation}\label{rev-s57-eq1}
+\chg{\begin{gathered}
+\mathcal C_n=\Bigl\{(a,b)\in\Delta^n\times\Delta^n:\ \frac{a_1}{b_1}>\frac{a_2}{b_2}>\cdots>\frac{a_{n+1}}{b_{n+1}}\Bigr\},\\
+\Delta^n=\Bigl\{a\in\mathbb R_{>0}^{n+1}:\ \sum_{j=1}^{n+1}a_j=1\Bigr\},
+\end{gathered}}
+\end{equation}
+\chg{\emph{and carries the measure of~\eqref{eq-1-41} to Lebesgue measure $d^na\,d^nb=\prod_{j=1}^n da_j\,db_j$ in the $2n$ independent spoke currents:}}
+\begin{equation}\label{rev-s57-eq2}
+\chg{\left.\mathcal I_\Gamma(\lambda;z)\right|_{\substack{\lambda_2=\cdots=\lambda_n=0\\z_{i,i+1}=0,\ z_{j,n+2}=-z_j}}
+=(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n
+\int_{\mathcal C_n}d^na\,d^nb\,
+\exp\!\Bigl[\sum_{j=1}^{n+1}\bigl(a_j\lambda_{1,+\dot b}+b_j\lambda_{n+1,+\dot b}\bigr)z_j^{+\dot b}\Bigr].}
+\end{equation}
+\chg{\emph{At $z=0$ the $(n+1)!$ orderings of the ratios $a_j/b_j$ partition $\Delta^n\times\Delta^n$ into equal volumes, giving $\operatorname{vol}\mathcal C_n=1/[(n!)^2(n+1)!]=1/[(n!)^3(n+1)]$ in agreement with~\eqref{eq-1-42}, while the first spoke-displacement derivative for every $1\le j\le n+1$ is}}
+\begin{equation}\label{eq-fan-first-moment}
+\chg{\left.\frac{\partial}{\partial z_j^{+\dot b}}
+\Bigl(\left.\mathcal I_\Gamma(\lambda;z)\right|_{\substack{\lambda_2=\cdots=\lambda_n=0\\z_{i,i+1}=0,\ z_{k,n+2}=-z_k}}\Bigr)\right|_{z=0}
+=\frac{2(\lambda_{1,+\dot a}\lambda_{n+1,+}{}^{\dot a})^n}{(n!)^3(n+1)^2(n+2)}
+\bigl[(n+2-j)\lambda_{1,+\dot b}+j\lambda_{n+1,+\dot b}\bigr].}
+\end{equation}
+
+\begin{figure}[ht!]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/fan-chamber.pdf}
+\caption{\chg{Chamber coordinates of the endpoint fan ($n=3$). Left: the spoke $(j,5)$ carries $y_{j5}=a_j\lambda_1+b_j\lambda_4$. Right: the vectors $c_j=(a_j,b_j)$, placed head to tail, form a convex chain from $(0,0)$ to $(1,1)$ below the diagonal; the left turn at each corner is the ratio inequality~\eqref{rev-s57-eq1}, equivalent to $t_{j,j+1}>0$.}}
+\label{rev-s57-fig}
+\end{figure}
+
+\begin{v3proofbox}
+\textbf{Proof.} With $A_j=\sum_{k\le j}a_k$ and $B_j=\sum_{k\le j}b_k$, Ohm's law on the path edge $(j,j+1)$ for the two unit endpoint sources reads
+\begin{equation*}
+\begin{gathered}
+t_{j,n+2}a_j-t_{j+1,n+2}a_{j+1}=t_{j,j+1}(1-A_j),\qquad
+t_{j+1,n+2}b_{j+1}-t_{j,n+2}b_j=t_{j,j+1}B_j\\[2pt]
+\Longleftrightarrow\quad
+t_{j,n+2}=\frac{\kappa}{H_j},\qquad
+t_{j,j+1}=\kappa\,\frac{a_jb_{j+1}-a_{j+1}b_j}{H_jH_{j+1}},\qquad
+H_j=B_{j-1}a_j+(1-A_{j-1})b_j>0,
+\end{gathered}
+\end{equation*}
+for a common scale $\kappa>0$. Hence $t_{j,j+1}>0$ is equivalent to $a_j/b_j>a_{j+1}/b_{j+1}$: every positive projective resistance tuple gives a point of $\mathcal C_n$, and every point of $\mathcal C_n$ is the Kirchhoff solution of a unique projective resistance tuple, which~\eqref{eq-fan-local-ratios} and the triangle coordinates of~\eqref{eq-1-25} identify bijectively with~\eqref{eq-1-37}. Writing $L_j=\prod_{k<j}r_{2k-1}$, the coefficients of $z_j$ in~\eqref{eq-fan-output-points} satisfy
+\begin{equation*}
+\begin{gathered}
+B_j=r_{2n}\prod_{k=j}^{n-1}(1-r_{2k}),\qquad b_{n+1}=1-r_{2n},\\
+a_j=b_j\sum_{k=j}^{n}\frac{L_k-L_{k+1}}{B_k}\quad(j\le n),\qquad a_{n+1}=L_{n+1},\\
+d^na\,d^nb=\prod_{j=2}^{n}\frac{b_j}{B_j}\,\prod_{j=1}^{n}L_j\,\prod_{j=2}^{n}B_j\;d^{2n}r
+=\Bigl[\prod_{j=1}^{n-1}r_{2j-1}^{n-j}r_{2j}(1-r_{2j})^{j-1}\Bigr]r_{2n}^{n-1}\,d^{2n}r,
+\end{gathered}
+\end{equation*}
+where the three factors are the triangular Jacobians of $(a_2,\ldots,a_{n+1})$ in $(L_2,\ldots,L_{n+1})$ at fixed $b$ (diagonal $\partial a_j/\partial L_j=b_j/B_j$, with $d^na=da_2\cdots da_{n+1}$), of $(L_2,\ldots,L_{n+1})$ in $(r_1,r_3,\ldots,r_{2n-1})$, and of $(B_1,\ldots,B_n)$ in $(r_2,r_4,\ldots,r_{2n})$, on which alone $B$ depends. This matches the density of~\eqref{eq-1-41}, whose exponent is $\lambda_{1,+\dot b}x_1^{+\dot b}+\lambda_{n+1,+\dot b}x_{n+1}^{+\dot b}$ by~\eqref{eq-fan-output-translation}, proving~\eqref{rev-s57-eq2}. Simultaneous permutations of $(a_j,b_j)$ preserve $d^na\,d^nb$ and permute the $(n+1)!$ ratio orderings, so $\operatorname{vol}\mathcal C_n=(n!)^{-2}/(n+1)!$. Finally, realizing $(a,b)\in\Delta^n\times\Delta^n$ uniformly by $a_k=X_k/\sum_m X_m$ and $b_k=Y_k/\sum_m Y_m$ for independent unit exponential variables $X_k,Y_k$, the sums $S_k=X_k+Y_k\sim\operatorname{Gamma}(2,1)$ are independent of the uniform ratios $U_k=X_k/(X_k+Y_k)\sim\operatorname{Unif}(0,1)$, and $a_1/b_1>\cdots>a_{n+1}/b_{n+1}$ is $U_1>\cdots>U_{n+1}$; since $\sum_m X_m\sim\operatorname{Gamma}(n+1,1)$ is independent of $a$, conditioning on $U_1>\cdots>U_{n+1}$ gives $(n+1)\mathbb E[a_j\mid\mathcal C_n]=\mathbb E[S_jU_j\mid U_1>\cdots>U_{n+1}]=2(n+2-j)/(n+2)$ and similarly $(n+1)\mathbb E[b_j\mid\mathcal C_n]=2j/(n+2)$, which multiplied by $\operatorname{vol}\mathcal C_n$ yields~\eqref{eq-fan-first-moment}.\hfill\qedsymbol
+\end{v3proofbox}
+
